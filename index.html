@@ -581,6 +581,20 @@ table{font-size:13px}
 @media(max-width:700px){#home:not(.tpo):not(.fo){grid-template-columns:1fr 1fr}#home:not(.tpo):not(.fo)>#p{grid-column:1/-1}#home:not(.tpo):not(.fo) .tile{white-space:normal;text-align:center}}
 .rpd summary{cursor:pointer;font-weight:bold;padding:6px 0;list-style:none}.rpd summary::before{content:"\25B8  "}.rpd[open] summary::before{content:"\25BE  "}
 .rpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;align-items:end;max-width:560px}.rpg select{margin:0;font-size:14px;padding:6px}.rpg .btn{margin:0;padding:6px 12px}
+
+/* v8: banner text, live cards 3 per view */
+#tbn{background:linear-gradient(135deg,#fffdf5,#fff1cc);border:2px solid #e6c36a}
+.tbt{font-size:clamp(32px,7vw,52px);font-weight:900;letter-spacing:4px;margin:10px 0 4px;line-height:1.1;background:linear-gradient(90deg,#c0392b,#e08a00 50%,#1f3a8a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.tbx{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px;white-space:normal;font-size:16px}
+.tbl{display:inline-block;padding:6px 20px;border-radius:999px;font-weight:800;letter-spacing:1.5px;color:#fff;font-size:clamp(14px,3.6vw,20px);box-shadow:0 2px 6px rgba(0,0,0,.2);text-transform:uppercase}
+.tbl.c0{font-size:clamp(16px,4.2vw,24px);padding:8px 26px;background:linear-gradient(90deg,#1f3a8a,#2f5fd0)}
+.tbl.c1{background:linear-gradient(90deg,#c0392b,#e67e22)}
+.tbl.c2{background:linear-gradient(90deg,#0b7a4b,#2ecc71)}
+.tbl.c3{background:linear-gradient(90deg,#6b3fa0,#c0398b)}
+.tbl.c4{background:linear-gradient(90deg,#0a6ebd,#00b3b3)}
+.cbtrack .cbc{flex:0 0 calc((100% - 24px)/3)}
+@media(max-width:900px){.cbtrack .cbc{flex:0 0 calc((100% - 12px)/2)}}
+@media(max-width:560px){.cbtrack .cbc{flex:0 0 78%}}
 </style></head><body data-tab="p"><div id="pw" class="pwo hide"><div class="pwb"><div id="pwt" style="font-weight:bold;margin-bottom:8px"></div><input id="pwi" type="password" autocomplete="off"><div id="pwm"></div><button class="btn" id="pwok">OK</button> <button class="btn s" id="pwc">Cancel</button></div></div>
 <div class="w">
 <header class="topbar" id="topbar">
@@ -648,6 +662,7 @@ table{font-size:13px}
   <div class="aset2"><div><label>Total points budget (per team)</label><input id="abud" type="number" min="1" step="1000"></div><div><label>Max players (per team)</label><input id="amaxp" type="number" min="1" step="1"></div></div>
   <button class="btn ok" id="aseto">Save settings</button><div id="asetm" class="mu"></div></div>
 <div class="card" id="tadm"></div>
+ <div class="card" id="clrall"><h2>Clear all data</h2><div class="mu">Deletes every player, purchase, ICON player, team name and owner, match, score, photo and team login. The tournament banner, budget and max players stay. Needs the same password as Clear all data in Enrolled players.</div><button class="btn rej" id="clrallb">Clear all data</button><div id="clrallm" class="mu" style="margin-top:6px"></div></div>
  <div class="ag2">
   <div class="card"><h2>Auction player pool <span class="chip" id="apc">0</span></h2>
    <div class="mu">Only approved players appear here. Approve players under Player approvals above.</div>
@@ -691,8 +706,8 @@ table{font-size:13px}
   <div class="card"><h2>Points table (win = 2 points)</h2><div class="sc"><table id="ptb"></table></div><div class="mu2" style="margin-top:8px">Net RR = runs scored per over minus runs given per over. Points and Net RR update automatically when a match is completed in the Score Edit tab.</div></div>
   <div class="card"><h2>Semi finals and Final</h2><div id="semi"></div></div>
  </div>
- <div class="card"><h2>Scheduled matches and who won</h2><div id="fxl"></div></div>
-  <div class="card"><h2>Notes</h2><textarea id="nt" placeholder="Write notes here"></textarea></div>
+ <div class="card"><h2>Match results</h2><div class="mu2" style="margin-bottom:6px">Only finished matches are listed here.</div><div id="fxl"></div></div>
+  <div class="card hide"><h2>Notes</h2><textarea id="nt" placeholder="Write notes here"></textarea></div>
 </section>
 
 <section id="s" class="hide">
@@ -972,6 +987,18 @@ $("unsel").onclick=function(){if(needOrg())return;S.selected=null;BID=null;BTEAM
 var clrT=null;$("clr").onclick=function(){var b=this;if(clrT){clearTimeout(clrT);clrT=null;b.textContent="Clear all data";S={players:[],selected:null,purchases:[],icons:[]};save();$("msg").textContent="";render();return}
  askPw("Enter password to clear all data","clear",function(){b.textContent="Password OK - click again to delete everything";clrT=setTimeout(function(){clrT=null;b.textContent="Clear all data"},8000)})};
 var EDP=-1,EDV="";
+var clrAllT=null;
+function clearEverything(){
+ S={players:[],selected:null,purchases:[],icons:[]};
+ TEAMS=["Team-A","Team-B","Team-C","Team-D","Team-E","Team-F","Team-G","Team-H","Team-I","Team-J"];
+ OWN=["","","","","","","","","",""];ACT=[false,false,false,false,false,false,false,false,false,false];
+ FX=[];MN=0;HIST=[];SC={};NOTES="";TL={};
+ var keep={};if(PH["~tlogo"])keep["~tlogo"]=PH["~tlogo"];PH=keep;
+ BID=null;BTEAM=-1;LASTSALE="";EDP=-1;lastK=-1;editOK=-1;TOSS="";
+ save();render()}
+$("clrallb").onclick=function(){if(needOrg())return;var b=this,m=$("clrallm");
+ if(clrAllT){clearTimeout(clrAllT);clrAllT=null;b.textContent="Clear all data";clearEverything();m.textContent="All data cleared.";toast("All data cleared.");return}
+ askPw("Enter password to clear all data","clear",function(){b.textContent="Password OK - tap again within 8 seconds to delete everything";m.textContent="";clrAllT=setTimeout(function(){clrAllT=null;b.textContent="Clear all data"},8000)})};
 $("pt").oninput=function(e){if(e.target.id==="pe")EDV=e.target.value};
 $("pt").onclick=function(e){var t=e.target,ed=t.getAttribute("data-e"),sv=t.getAttribute("data-sv");
  if(t.getAttribute("data-cx")!==null){EDP=-1;render();return}
@@ -1034,7 +1061,8 @@ function mtRender(){
  var dn=lg.filter(function(k){return res(k)}).length,all=lg.length>0&&dn===lg.length;
  $("ptb").innerHTML='<thead><tr><th>#</th><th>Team</th><th>Played</th><th>Won</th><th>Lost</th><th>Tied</th><th>NR</th><th>Points</th><th>Net RR</th></tr></thead><tbody>'+(st.length?st.map(function(x,k){return'<tr><td>'+(k+1)+'</td><td>'+tl(x.i)+(OWN[x.i]?' <span class="mu2">('+esc(OWN[x.i])+')</span>':'')+' <span class="mu2">- '+x.tot+' matches</span>'+(k===0&&dn?'<span class="top">'+(all?'TABLE TOPPER':'LEADING')+'</span>':'')+(k>0&&k<4&&dn&&st.length>4?'<span class="mu2"> Top 4</span>':'')+'</td><td>'+x.p+' / '+x.tot+'</td><td>'+x.w+'</td><td>'+x.l+'</td><td>'+x.t+'</td><td>'+x.nr+'</td><td><b>'+x.pt+'</b></td><td>'+(x.nrr>=0?'+':'')+x.nrr.toFixed(3)+'</td></tr>'}).join(""):'<tr><td colspan="10">Add teams on the Final Teams tab.</td></tr>')+'</tbody>';
  $("semi").innerHTML=sfBlock();
- $("fxl").innerHTML=FX.length?FX.map(function(f,k){return'<div class="fr"><span class="fn">Match '+(k+1)+'</span><span class="fv">'+tl(f.a)+' &nbsp;vs&nbsp; '+tl(f.b)+' <span class="mu2">'+esc(stg(f))+'</span></span><span class="'+(res(k)?'how':'mu2')+'" style="flex:1;min-width:200px">'+esc(status(k))+'</span></div>'}).join(""):'<div class="mu2">No matches yet. Add matches on the Score Edit tab.</div>';
+ var dn2=[];FX.forEach(function(f,k){if(res(k))dn2.push(k)});
+ $("fxl").innerHTML=dn2.length?dn2.map(function(k){var f=FX[k],t=how(k),m=/^(.+?) won by (.+)$/.exec(t),line=m?"Won "+m[1]+" by "+m[2]:t;return'<div class="fr"><span class="fn">Match '+(k+1)+'</span><span class="fv">'+tl(f.a)+' &nbsp;vs&nbsp; '+tl(f.b)+' <span class="mu2">'+esc(stg(f))+'</span></span><span class="how" style="flex:1;min-width:200px">: '+esc(line)+'</span></div>'}).join(""):'<div class="mu2">No completed matches yet. Each result appears here when a match ends.</div>';
  $("mnow").textContent=MN?"Each team plays "+MN+" match(es). Win = 2 points. Enter results in the Score Edit tab.":"Matches per team not set. Click Edit matches, or add matches manually in the Score Edit tab."}
 
 function addTeamCore(n,o){
@@ -1538,7 +1566,7 @@ function tgKeys(){return Object.keys(PH).filter(function(k){return k.indexOf("~t
 function tbRender(){var el=$("tbn");if(!el)return;var u=PH["~tlogo"]||"",tx=(TBTXT||"").trim();
  var t=$("tbtx");if(t&&document.activeElement!==t&&t.value!==TBTXT)t.value=TBTXT;
  if(!u&&!tx){el.classList.add("hide");el.innerHTML="";return}
- el.innerHTML=(u?'<img class="tlogo" src="'+u+'" alt="">':"")+'<div class="tbt">'+esc(BRAND)+'</div>'+(tx?'<div class="tbx">'+esc(tx)+'</div>':"");el.classList.remove("hide")}
+ el.innerHTML=(u?'<img class="tlogo" src="'+u+'" alt="">':"")+'<div class="tbt">'+esc(BRAND)+'</div>'+(tx?'<div class="tbx">'+tx.split(/\n+/).map(function(l){return l.trim()}).filter(Boolean).map(function(l,i){return'<span class="tbl c'+(i%5)+'">'+esc(l)+'</span>'}).join("")+'</div>':"");el.classList.remove("hide")}
 var TASIG="";
 function tbAdmRender(force){var el=$("tadm");if(!el)return;var u=PH["~tlogo"]||"",old=tgKeys(),sig=u.length+"|"+old.join(",");if(!force&&sig===TASIG)return;TASIG=sig;
  el.innerHTML='<h2>Tournament banner</h2><div class="mu">Shown at the top of the main page for everyone. One image (max 10 MB) and your own text. Both are optional.</div>'
@@ -1741,7 +1769,7 @@ function dlRows(k){var R=[];
   R.push([]);R.push(["Semi finals and Final"]);R.push(["Stage","Teams","Status / result"]);
   ["Semi-final 1","Semi-final 2","Final"].forEach(function(s){var i=fi(s);R.push([s,i>=0?TEAMS[FX[i].a]+" vs "+TEAMS[FX[i].b]:"Not decided yet",i>=0?status(i):""])});
   var kf=fi("Final");if(kf>=0&&res(kf)&&winner(kf)>=0){R.push([]);R.push(["CHAMPION: "+TEAMS[winner(kf)]])}
-  R.push([]);R.push(["Notes"]);R.push([NOTES||"(none)"])}
+  }
  if(k==="s"){R.push(["Match schedule"]);R.push(["Match","Stage","Team 1","Team 2","Venue","Date / time","Status / result"]);
   FX.forEach(function(f,i){R.push([i+1,stg(f),TEAMS[f.a],TEAMS[f.b],f.venue||"",(f.dt||"").replace("T"," "),status(i)])});
   FX.forEach(function(f,i){if(f.started||f.r){R.push([]);cardRows(i).forEach(function(r){R.push(r)})}})}
