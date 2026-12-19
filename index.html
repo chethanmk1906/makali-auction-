@@ -576,7 +576,7 @@ button.prow strong{color:#0b7a4b;white-space:nowrap}
 .mo .mdl{max-width:96vw}
 table{font-size:13px}
 }
-#home:not(.tpo):not(.fo){grid-template-columns:minmax(280px,340px) auto auto;justify-content:start;gap:12px;align-items:start}
+#home:not(.tpo):not(.fo){grid-template-columns:minmax(280px,340px) auto auto minmax(0,1fr);justify-content:start;gap:12px;align-items:start}
 #home:not(.tpo):not(.fo) .tile{margin-top:0;align-self:start}
 @media(max-width:700px){#home:not(.tpo):not(.fo){grid-template-columns:1fr 1fr}#home:not(.tpo):not(.fo)>#p{grid-column:1/-1}#home:not(.tpo):not(.fo) .tile{white-space:normal;text-align:center}}
 .rpd summary{cursor:pointer;font-weight:bold;padding:6px 0;list-style:none}.rpd summary::before{content:"\25B8  "}.rpd[open] summary::before{content:"\25BE  "}
@@ -595,6 +595,31 @@ table{font-size:13px}
 .cbtrack .cbc{flex:0 0 calc((100% - 24px)/3)}
 @media(max-width:900px){.cbtrack .cbc{flex:0 0 calc((100% - 12px)/2)}}
 @media(max-width:560px){.cbtrack .cbc{flex:0 0 78%}}
+
+/* v9 */
+.edet2{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13px;color:#3b2f1d;align-items:center}
+.lvtabs{display:flex;gap:4px;overflow-x:auto;border-bottom:3px solid #009270;margin:0 0 12px;background:#fff;border-radius:10px 10px 0 0;position:sticky;top:0;z-index:5}
+.lvtabs button{flex:none;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-3px;padding:12px 16px;font:inherit;font-weight:bold;font-size:15px;color:#444;cursor:pointer;white-space:nowrap}
+.lvtabs button.on{color:#009270;border-bottom-color:#009270}
+#fxc{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:200}
+.bnc{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:190;font-weight:900;text-shadow:0 6px 24px rgba(0,0,0,.45)}
+.bnc.hide{display:none}
+.bnc .bn{font-size:min(46vw,300px);line-height:1;-webkit-text-stroke:4px #fff}
+.bnc .bw{font-size:min(12vw,64px);letter-spacing:6px;-webkit-text-stroke:2px #fff}
+.bnc.four{color:#1faa59}.bnc.six{color:#b13ad6}.bnc.out{color:#e53935}.bnc.out .bn{font-size:min(30vw,220px)}.bnc.out .bw{font-size:min(6vw,30px);letter-spacing:2px;-webkit-text-stroke:1px #fff;text-align:center;padding:0 12px}
+.bnc.go .bn,.bnc.go .bw{animation:bnpop 2.2s ease-out forwards}
+@keyframes bnpop{0%{transform:scale(.2);opacity:0}15%{transform:scale(1.25);opacity:1}30%{transform:scale(1)}85%{opacity:1}100%{transform:scale(1.05);opacity:0}}
+.cel{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.cel.hide{display:none}
+.celc{background:#fff;color:#1d2330;border-radius:22px;padding:26px 34px;text-align:center;max-width:92vw;z-index:2;box-shadow:0 10px 40px rgba(0,0,0,.5);animation:celpop .6s ease-out}
+.celh{font-size:clamp(22px,5vw,34px);font-weight:900;color:#c0392b}
+.celt{display:inline-block;margin:12px 0 6px;padding:8px 22px;border-radius:12px;font-size:clamp(22px,5vw,34px);font-weight:900}
+.celp{font-size:clamp(18px,4vw,26px)}
+.celv{font-size:clamp(20px,4.6vw,30px);font-weight:900;color:#0b7a4b;margin-top:4px}
+@keyframes celpop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.coin{position:absolute;top:-40px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2a8,#f5b700 55%,#b8860b);color:#8a5a00;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.4);animation:coinfall linear infinite}
+@keyframes coinfall{0%{transform:translateY(0) rotateY(0)}100%{transform:translateY(115vh) rotateY(720deg)}}
+#tbn{order:9}
 </style></head><body data-tab="p"><div id="pw" class="pwo hide"><div class="pwb"><div id="pwt" style="font-weight:bold;margin-bottom:8px"></div><input id="pwi" type="password" autocomplete="off"><div id="pwm"></div><button class="btn" id="pwok">OK</button> <button class="btn s" id="pwc">Cancel</button></div></div>
 <div class="w">
 <header class="topbar" id="topbar">
@@ -606,6 +631,7 @@ table{font-size:13px}
  <div class="menus">
   <button class="ddb" data-dd="m">Matches &#9662;</button>
   <button class="ddb" data-dd="r">Rank list &#9662;</button>
+  <button class="ddb lob" id="snd" title="Sound on / off" aria-label="Sound on or off">&#128266;</button>
   <button class="ddb lob" id="lo">Logout</button>
  </div>
  <div class="ddp hide" id="dd_m"></div><div class="ddp hide" id="dd_s"></div><div class="ddp hide" id="dd_r"></div>
@@ -907,7 +933,7 @@ function pick(i){if(!ORG){toast("Only the organiser can select players for the a
  $("apd").open=false;AF=false;S.selected=S.players[i];BID=null;BTEAM=-1;$("aq").value="";save();go("pu")}
 
 function render(){
- setFill();tbRender();tbAdmRender();var a=availIdx();AV={};a.forEach(function(i){AV[i]=1});
+ celCheck();setFill();tbRender();tbAdmRender();var a=availIdx();AV={};a.forEach(function(i){AV[i]=1});
  var ns=0,nsold=0,nic=0,npe=0,nre=0,ik2={};(S.icons||[]).forEach(function(x){ik2[x.name.toLowerCase()]=1});
  S.players.forEach(function(p,i){var ps=pst(p);if(ps==="p"){npe++;return}if(ps==="r"){nre++;return}if(AV[i])return;if(ik2[p.name.toLowerCase()])nic++;else if(S.selected&&same(p,S.selected))ns++;else nsold++});
  var parts=[];if(npe)parts.push(npe+" waiting for approval");if(ns)parts.push(ns+" selected in Auction");if(nsold)parts.push(nsold+" sold");if(nre)parts.push(nre+" rejected");
@@ -1400,40 +1426,43 @@ function lvOvers(k){var h="";[2,1].forEach(function(n){var g=inn(k,n);if(!g||!g.
  return h||'<div class="mu2">No overs bowled yet.</div>'}
 function lvDetail(k){var f=FX[k],own=function(t){return OWN[t]?" ("+esc(OWN[t])+")":""},ci=function(l,v){return'<div class="cbrow"><span>'+l+'</span><b>'+v+'</b></div>'},
  h='<button class="btn cbback" data-lvback>&larr; All matches</button><h1 class="cbh1">'+esc(TEAMS[f.a])+' vs '+esc(TEAMS[f.b])+', Match '+(k+1)+', '+esc(stg(f))+' - Live Score</h1><div class="cbmeta"><b>Series:</b> '+esc(BRAND)+(f.venue?' &bull; <b>Venue:</b> '+esc(f.venue):'')+' &bull; <b>Date &amp; Time:</b> '+esc(lvWhen(f))+'</div>',
- tossTxt=f.toss!=null?esc(TEAMS[f.toss])+" won and chose to "+(f.dec==="bowl"?"bowl":"bat"):"Not done yet";
+ tossTxt=f.toss!=null?esc(TEAMS[f.toss])+" won and chose to "+(f.dec==="bowl"?"bowl":"bat"):"Not done yet";var L="",O="",SP="",R="",I="";
  if(!f.started){h+='<div class="cbscore"><div class="cbcur">'+tl(f.a)+' vs '+tl(f.b)+'</div><div class="cbstat" style="color:#b7791f">Match yet to start - '+esc(lvWhen(f))+'</div></div>'}
  else{var c=lvCtx(k),g1=inn(k,1),sc="",lg=0,ovn=-1,over=[],gb=function(nm){return c.sm.bat.filter(function(x){return x.n===nm})[0]};
   c.g.balls.forEach(function(b){var o=Math.floor(lg/6);if(o!==ovn){ovn=o;over=[]}over.push(b);lg+=b.l});
   if(c.n===2&&g1){var t1=sTot(g1);sc+='<div class="cbp">'+esc(TEAMS[g1.bat])+' '+t1.r+' - '+t1.w+' ('+t1.ov+')</div>'}
   sc+='<div class="cbcur">'+esc(TEAMS[c.bt])+' '+c.T.r+' - '+c.T.w+' ('+c.T.ov+(f.ov?'/'+f.ov:'')+') <small>CRR: <b>'+rr(c.T.r,c.T.l)+'</b>'+(c.n===2?' &nbsp; REQ: <b>'+c.rrr+'</b>':'')+'</small></div><div class="cbstat'+(f.r?' ok':'')+'">'+esc(c.ms)+'</div>';
   h+='<div class="cbscore">'+sc+'</div>';
-  h+='<div class="cbinfo">'+[["Match status",esc(c.ms)],["Current run rate",rr(c.T.r,c.T.l)],["Required run rate",c.n===2?c.rrr:"-"],["Toss",tossTxt],["Batting team",esc(TEAMS[c.bt])],["Bowling team",esc(TEAMS[c.bl])]].map(function(x){return'<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join("")+'</div>';
+  L+='<div class="cbinfo">'+[["Match status",esc(c.ms)],["Current run rate",rr(c.T.r,c.T.l)],["Required run rate",c.n===2?c.rrr:"-"],["Toss",tossTxt],["Batting team",esc(TEAMS[c.bt])],["Bowling team",esc(TEAMS[c.bl])]].map(function(x){return'<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join("")+'</div>';
   var br=function(nm,star){if(!nm)return"";var x=gb(nm)||{r:0,b:0,f4:0,s6:0};return'<tr><td>'+avh(nm)+esc(nm)+(star?' *':'')+'</td><td><b>'+x.r+'</b></td><td>'+x.b+'</td><td>'+x.f4+'</td><td>'+x.s6+'</td><td>'+(x.b?(x.r*100/x.b).toFixed(2):"0.00")+'</td></tr>'};
   var brs=br(c.g.st,1)+br(c.g.ns,0),lw=c.sm.fow.length?c.sm.fow[c.sm.fow.length-1]:null;
-  h+='<div class="cbtwo"><div><div class="cbbox"><h3>Batsmen</h3><table class="cbtbl"><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody>'+(brs||'<tr><td colspan="6">Waiting for batsmen</td></tr>')+'</tbody></table>'
+  L+='<div class="cbtwo"><div><div class="cbbox"><h3>Batsmen</h3><table class="cbtbl"><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody>'+(brs||'<tr><td colspan="6">Waiting for batsmen</td></tr>')+'</tbody></table>'
    +'<h3>Bowlers</h3><table class="cbtbl"><thead><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>ECO</th></tr></thead><tbody>'+(c.sm.bw.map(function(x){return'<tr><td>'+avh(x.n)+esc(x.n)+(x.n===c.g.bw?' *':'')+'</td><td>'+Math.floor(x.l/6)+'.'+(x.l%6)+'</td><td>'+x.md+'</td><td>'+x.r+'</td><td><b>'+x.w+'</b></td><td>'+rr(x.r,x.l)+'</td></tr>'}).join("")||'<tr><td colspan="6">No bowler yet</td></tr>')+'</tbody></table><h3>Current over</h3><div>'+(over.map(lvBall).join("")||"-")+'</div></div></div>'
    +'<div class="cbkey"><div class="kh">Key Stats</div><div class="kb"><p><b>Partnership:</b> '+c.sm.cur.r+'('+c.sm.cur.b+')</p>'+(f.toss!=null?'<p><b>Toss:</b> '+esc(TEAMS[f.toss])+' ('+(f.dec==="bowl"?'Bowling':'Batting')+')</p>':'')+(lw?'<p><b>Last wkt:</b> '+esc(lw.n)+' '+lw.s+'-'+lw.w+' ('+lw.o+' ov)</p>':'')+(c.n===2?'<p><b>Target:</b> '+tgt(k)+'</p>':'')+'<p><b>Last 6 balls:</b> '+(c.g.balls.slice(-6).map(lvBall).join("")||"-")+'</p></div></div></div>'}
-  h+=lvLatest(k);
- h+='<div class="cbbox"><h3>Over Summary</h3>'+lvOvers(k)+'</div>';
- h+='<div class="cbbox"><h3>Match Scorecard</h3>'+(innHtml(k,1)+innHtml(k,2)||'<div class="mu2">The scorecard will appear when the match starts.</div>')+'</div>';
+  L+=lvLatest(k);
+ O+='<div class="cbbox"><h3>Over Summary</h3>'+lvOvers(k)+'</div>';
+ SP+='<div class="cbbox"><h3>Match Scorecard</h3>'+(innHtml(k,1)+innHtml(k,2)||'<div class="mu2">The scorecard will appear when the match starts.</div>')+'</div>';
  var pm=pomTxt(k);
- h+='<div class="cbbox"><h3>Match Result</h3>'+(f.r?'<div class="cbstat ok">'+esc(rtxt(k)||status(k))+'</div>'+(pm?'<div style="margin-top:8px">Player of the Match: <b>'+esc(pm)+'</b></div>':''):'<div class="mu2">'+(f.started?"Match in progress. The result will show here when it ends.":"The result will show here after the match.")+'</div>')+'</div>';
- h+='<div class="cbbox"><h3>Match Information</h3>'+ci("Match",esc(TEAMS[f.a])+' vs '+esc(TEAMS[f.b]))+ci("Stage",esc(stg(f))+' (Match '+(k+1)+')')+ci("Series",esc(BRAND))+ci("Venue",esc(f.venue||"To be announced"))+ci("Date &amp; Time",esc(lvWhen(f)))+ci("Toss",tossTxt)+ci("Overs per innings",f.ov?f.ov:"-")+(f.mo?ci("Max overs per bowler",f.mo):"")+ci("Teams",esc(TEAMS[f.a])+own(f.a)+' &nbsp;|&nbsp; '+esc(TEAMS[f.b])+own(f.b))
+ R+='<div class="cbbox"><h3>Match Result</h3>'+(f.r?'<div class="cbstat ok">'+esc(rtxt(k)||status(k))+'</div>'+(pm?'<div style="margin-top:8px">Player of the Match: <b>'+esc(pm)+'</b></div>':''):'<div class="mu2">'+(f.started?"Match in progress. The result will show here when it ends.":"The result will show here after the match.")+'</div>')+'</div>';
+ I+='<div class="cbbox"><h3>Match Information</h3>'+ci("Match",esc(TEAMS[f.a])+' vs '+esc(TEAMS[f.b]))+ci("Stage",esc(stg(f))+' (Match '+(k+1)+')')+ci("Series",esc(BRAND))+ci("Venue",esc(f.venue||"To be announced"))+ci("Date &amp; Time",esc(lvWhen(f)))+ci("Toss",tossTxt)+ci("Overs per innings",f.ov?f.ov:"-")+(f.mo?ci("Max overs per bowler",f.mo):"")+ci("Teams",esc(TEAMS[f.a])+own(f.a)+' &nbsp;|&nbsp; '+esc(TEAMS[f.b])+own(f.b))
   +[f.a,f.b].map(function(t){return'<div style="margin-top:10px"><b>'+esc(TEAMS[t])+' - Playing XI</b><div class="mu2">'+(xiOf(k,t).map(esc).join(", ")||"No players yet")+'</div></div>'}).join("")+'</div>';
- return h}
+ var T=[["live","Live"],["sc","Scorecard"],["ov","Over Summary"],["rs","Match Result"],["info","Match Info"]],P={live:L||'<div class="cbbox"><div class="mu2">Live details appear when the match starts.</div></div>',sc:SP,ov:O,rs:R,info:I};
+ if(!P[LVT])LVT="live";
+ return h+'<div class="lvtabs">'+T.map(function(x){return'<button data-lvt="'+x[0]+'" class="'+(x[0]===LVT?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div>'+P[LVT]}
 function liveRender(){var sel=$("lvm"),cur=sel.value;
  sel.innerHTML='<option value="">- select a match -</option>'+FX.map(function(f,k){return'<option value="'+k+'">Match '+(k+1)+' ['+esc(stg(f))+']: '+esc(TEAMS[f.a])+' vs '+esc(TEAMS[f.b])+'</option>'}).join("");
  if(cur&&FX[+cur])sel.value=cur;
  if(!$("l").classList.contains("hide")){var kv=sel.value,det=kv!=="";
   $("lvbar").innerHTML='<button data-lvback class="'+(det?"":"on")+'">MATCHES</button>'+FX.map(function(f,k){return'<button data-lv="'+k+'" class="'+(String(k)===kv?"on":"")+'">'+esc(TEAMS[f.a])+' vs '+esc(TEAMS[f.b])+' - '+esc(status(k))+'</button>'}).join("");
   $("lvhome").classList.toggle("hide",det);$("lvdet").classList.toggle("hide",!det);
-  if(det)$("lvdet").innerHTML=lvDetail(+kv);else{var sp={};Array.prototype.forEach.call($("lvhome").querySelectorAll(".cbtrack"),function(t){sp[t.id]=t.scrollLeft});$("lvhome").innerHTML=lvHome();Object.keys(sp).forEach(function(id){var t=$(id);if(t)t.scrollLeft=sp[id]})}}
- pagesRender()}
+  if(det){celebWatch(+kv);$("lvdet").innerHTML=lvDetail(+kv)}else{BLB={};var sp={};Array.prototype.forEach.call($("lvhome").querySelectorAll(".cbtrack"),function(t){sp[t.id]=t.scrollLeft});$("lvhome").innerHTML=lvHome();Object.keys(sp).forEach(function(id){var t=$(id);if(t)t.scrollLeft=sp[id]})}}
+ if($("l").classList.contains("hide"))BLB={};pagesRender()}
 $("lvm").onchange=function(){render()};
 $("l").onclick=function(e){var t=e.target;if(!t.closest)return;
  var sl=t.closest("[data-slide]");if(sl){var tr=$(sl.getAttribute("data-slide"));if(tr){var end=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;tr.scrollTo?tr.scrollTo({left:end?0:tr.scrollLeft+Math.max(tr.clientWidth*0.8,260),behavior:"smooth"}):(tr.scrollLeft+=300)}return}
- if(t.closest("[data-lvback]")){$("lvm").value="";LVCN=30;render();window.scrollTo(0,0);return}
- var m=t.closest("[data-lv]");if(m){$("lvm").value=m.getAttribute("data-lv");LVCN=30;render();window.scrollTo(0,0);return}
+ if(t.closest("[data-lvback]")){$("lvm").value="";LVCN=30;LVT="live";render();window.scrollTo(0,0);return}
+ var tb=t.closest("[data-lvt]");if(tb){LVT=tb.getAttribute("data-lvt");render();return}
+ var m=t.closest("[data-lv]");if(m){$("lvm").value=m.getAttribute("data-lv");LVCN=30;LVT="live";render();window.scrollTo(0,0);return}
  if(t.closest("[data-lvmore]")){LVCN+=30;render()}};
 function tScore(k,t){var f=FX[k],n,g;for(n=1;n<=2;n++){g=inn(k,n);if(g&&g.bat===t){var T=sTot(g);return T.r+"/"+T.w}}return(t===f.a?f.ra:f.rb)||"-"}
 function resCard(k){var f=FX[k];return'<div class="mc" data-lv="'+k+'" style="cursor:pointer"><small>Match '+(k+1)+', '+esc(stg(f))+'</small>'+[f.a,f.b].map(function(t){return'<div class="mr"><span>'+tl(t)+'</span><b>'+esc(tScore(k,t))+'</b></div>'}).join("")+'<div class="mres">'+esc(how(k))+'</div></div>'}
@@ -1670,7 +1699,7 @@ function plRender(){var q=PLQ.trim().toLowerCase(),qd=q.replace(/\D/g,""),sold={
  var LB={a:"Approved",p:"Pending",r:"Rejected"};
  $("alc2").textContent=S.players.length;var o=(typeof ORG!=="undefined")&&ORG,RC={"Batsman":"rb","Bowler":"rw","All Rounder":"rr"};
  $("plgrid").innerHTML=ids.slice(0,PLN).map(function(i){var p=S.players[i],rc=RC[p.role]||"rr";
-  return'<div class="ecard '+rc+'" data-pi="'+i+'">'+avh(p.name,true)+'<div class="emid"><b>'+esc(p.name)+'</b><div class="emeta"><span class="rchip '+rc+'">'+esc(p.role||"-")+'</span><span>#'+(i+1)+'</span>'+(p.place?'<span>&#128205; '+esc(p.place)+'</span>':"")+'</div></div>'+(o?'<span class="eact"><button class="pen" data-ph="'+i+'" title="Change photo">&#128247;</button><button class="btn s" data-ep="'+i+'">Edit</button><button class="btn s" data-r="'+i+'">Remove</button></span>':"")+'</div>'}).join("")||'<div class="mu" style="padding:14px 4px">No players found.</div>';
+  return'<div class="ecard '+rc+'" data-pi="'+i+'">'+avh(p.name,true)+'<div class="emid"><b>'+esc(p.name)+'</b><div class="emeta"><span class="rchip '+rc+'">'+esc(p.role||"-")+'</span><span>#'+(i+1)+'</span>'+(p.place?'<span>&#128205; '+esc(p.place)+'</span>':"")+'</div><div class="edet2"><span>&#128222; '+esc(fp(p))+'</span><span>&#129706; '+esc(fa(p.aadhar))+'</span>'+(shirt(p)?'<span>&#128085; '+esc(shirt(p))+'</span>':"")+'<span class="chip st-'+pst(p)+'">'+LB[pst(p)]+'</span></div></div>'+(o?'<span class="eact"><button class="pen" data-ph="'+i+'" title="Change photo">&#128247;</button><button class="btn s" data-ep="'+i+'">Edit</button><button class="btn s" data-r="'+i+'">Remove</button></span>':"")+'</div>'}).join("")||'<div class="mu" style="padding:14px 4px">No players found.</div>';
  $("plmore").style.display=ids.length>PLN?"inline-block":"none"}
 $("plq").oninput=function(){PLQ=this.value;PLN=60;plRender()};
 $("plmore").onclick=function(){PLN+=60;plRender()};
@@ -1775,8 +1804,8 @@ function dlRows(k){var R=[];
   FX.forEach(function(f,i){if(f.started||f.r){R.push([]);cardRows(i).forEach(function(r){R.push(r)})}})}
  if(k==="c"){R.push(["No.","Stage","Team 1","Team 2","Venue","Date / time","Status / result"]);
   FX.forEach(function(f,i){R.push([i+1,stg(f),TEAMS[f.a],TEAMS[f.b],f.venue||"",(f.dt||"").replace("T"," "),status(i)])});if(!FX.length)R.push(["-","No matches yet","","","","",""])}
- if(k==="el"){var LB={a:"Approved",p:"Pending",r:"Rejected"};R.push(["No.","Player name","Player type","Place","Phone","Status"]);
-  S.players.forEach(function(p,i){R.push([i+1,p.name,p.role||"",p.place||"",fp(p),LB[pst(p)]])});if(!S.players.length)R.push(["-","No players yet","","","",""])}
+ if(k==="el"){var LB={a:"Approved",p:"Pending",r:"Rejected"};R.push(["No.","Player name","Player type","Place","Phone","Aadhaar","T-shirt","Status"]);
+  S.players.forEach(function(p,i){R.push([i+1,p.name,p.role||"",p.place||"",fp(p),fa(p.aadhar),shirt(p),LB[pst(p)]])});if(!S.players.length)R.push(["-","No players yet","","","","","",""])}
  return R}
 function dlTeam(i){var t=TEAMS[i],own=OWN[i]||"",l=S.purchases.filter(function(p){return p.team===t}),ic=(S.icons||[]).filter(function(x){return x.team===t}),R=[],n=0,c=function(r){return l.concat(ic).filter(function(p){return p.role===r}).length};
  R.push(["Team: "+t+(own?"   |   Owner: "+own:"")]);R.push(["No.","Member","Type","Player type","Price"]);
@@ -1810,7 +1839,7 @@ function syncPull(force){if(!sbOn())return Promise.resolve();
  return fetch(SBT()+"?k=eq._v&select=v",{headers:sbH()}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){var v=(a&&a[0]&&a[0].v)||0;
   if(!force&&firstDone&&v===lastV){setSync("ok");return}
   return fetch(SBT()+"?select=k,v",{headers:sbH()}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){var R={};(rows||[]).forEach(function(x){R[x.k]=x.v});
-   if(!firstDone&&!R._v){firstDone=1;SNAP={};return syncPush()}
+   if(!firstDone&&!R._v){firstDone=1;CEL.ready=true;SNAP={};return syncPush()}
    var d=syncData(),chg=false;
    Object.keys(d).forEach(function(k){var rv=R[k],nul=(rv===undefined||rv===null);if(!nul&&(k==="tm"||k==="ow"||k==="ac")&&!Array.isArray(rv)&&typeof rv==="object"){var fa2=[];for(var qi=0;qi<10;qi++)fa2[qi]=rv[qi]===undefined?(k==="ac"?false:""):rv[qi];rv=fa2}
     if(nul&&(k==="tm"||k==="ow"||k==="ac"))return;
@@ -1818,7 +1847,7 @@ function syncPull(force){if(!sbOn())return Promise.resolve();
     if(rc===lc){SNAP[k]=rc;return}
     if(firstDone&&lc!==SNAP[k])return;
     applyKey(k,rn);SNAP[k]=rc;chg=true});
-   firstDone=1;lastV=R._v||0;setSync("ok");if(chg){save();render()}})}).catch(function(){setSync("err")})}
+   firstDone=1;lastV=R._v||0;setSync("ok");if(chg){save();render()}CEL.ready=true})}).catch(function(){setSync("err");CEL.ready=true})}
 $("dbu").value=DBURL;$("dbk").value=DBKEY;
 $("dbc").onclick=function(){if(needOrg())return;var u=$("dbu").value.trim().replace(/\/+$/,""),k=$("dbk").value.trim();
  if(u&&!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)$/i.test(u)){$("dbm").textContent="That does not look like a Supabase project URL. It should look like https://abcdxyz.supabase.co";return}
@@ -1892,8 +1921,61 @@ $("eps").onclick=function(){var p=S.players[EPI],e=$("epe");if(!p)return;var cl=
 $("pgback").onclick=function(){go("p")};
 $("plgo").onclick=function(){go("el")};
 $("brandt").onclick=function(){go("p")};
+/* ===== celebrations and sounds ===== */
+var LVT="live",BLB={},CEL={n:-1,ready:false},SND=true,AC=null;
+try{SND=localStorage.getItem("mpl_snd")!=="0"}catch(e){}
+function shirt(p){return[p.tn?String(p.tn).toUpperCase():"",p.tno?"#"+p.tno:"",p.ts||""].filter(Boolean).join(" \u00b7 ")}
+function acx(){if(!SND)return null;try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==="suspended")AC.resume()}catch(e){return null}return AC}
+["pointerdown","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,function(){acx()},{passive:true})});
+function noiseBuf(a,d){var n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),o=b.getChannelData(0);for(var i=0;i<n;i++)o[i]=Math.random()*2-1;return b}
+function sndHit(six){var a=acx();if(!a)return;try{var t=a.currentTime,d=six?2.2:1.4;
+ var s=a.createBufferSource();s.buffer=noiseBuf(a,.12);var bp=a.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2200;bp.Q.value=.8;var g=a.createGain();g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.1);s.connect(bp);bp.connect(g);g.connect(a.destination);s.start(t);
+ var o=a.createOscillator(),g2=a.createGain();o.type="sine";o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(70,t+.12);g2.gain.setValueAtTime(.9,t);g2.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g2);g2.connect(a.destination);o.start(t);o.stop(t+.2);
+ var c=a.createBufferSource();c.buffer=noiseBuf(a,d);var b2=a.createBiquadFilter();b2.type="bandpass";b2.frequency.value=900;b2.Q.value=.6;var g3=a.createGain();g3.gain.setValueAtTime(.0001,t+.12);g3.gain.linearRampToValueAtTime(six?.35:.22,t+.5);g3.gain.exponentialRampToValueAtTime(.001,t+d);c.connect(b2);b2.connect(g3);g3.connect(a.destination);c.start(t+.12)}catch(e){}}
+function sndCoin(t0){var a=AC;if(!a)return;[1318.5,1760].forEach(function(f,i){var o=a.createOscillator(),g=a.createGain(),st=t0+i*.06;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,st);g.gain.exponentialRampToValueAtTime(.25,st+.01);g.gain.exponentialRampToValueAtTime(.001,st+.28);o.connect(g);g.connect(a.destination);o.start(st);o.stop(st+.3)})}
+function sndCoins(){var a=acx();if(!a)return;try{var t=a.currentTime;
+ [523.25,659.25,783.99,1046.5].forEach(function(f,i){var o=a.createOscillator(),g=a.createGain(),st=t+i*.14;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,st);g.gain.exponentialRampToValueAtTime(.3,st+.02);g.gain.exponentialRampToValueAtTime(.001,st+.4);o.connect(g);g.connect(a.destination);o.start(st);o.stop(st+.45)});
+ for(var i=0;i<34;i++)sndCoin(t+.6+Math.random()*5.2)}catch(e){}}
+function sndWicket(){var a=acx();if(!a)return;try{var t=a.currentTime;
+ [0,.07,.15].forEach(function(dt,i){var s=a.createBufferSource();s.buffer=noiseBuf(a,.09);var bp=a.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2800+i*500;bp.Q.value=1.2;var g=a.createGain();g.gain.setValueAtTime(.9,t+dt);g.gain.exponentialRampToValueAtTime(.001,t+dt+.08);s.connect(bp);bp.connect(g);g.connect(a.destination);s.start(t+dt)});
+ var o=a.createOscillator(),g2=a.createGain();o.type="sine";o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(55,t+.2);g2.gain.setValueAtTime(.9,t);g2.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g2);g2.connect(a.destination);o.start(t);o.stop(t+.3);
+ var c=a.createBufferSource();c.buffer=noiseBuf(a,1.8);var b2=a.createBiquadFilter();b2.type="bandpass";b2.frequency.value=700;b2.Q.value=.6;var g3=a.createGain();g3.gain.setValueAtTime(.0001,t+.2);g3.gain.linearRampToValueAtTime(.3,t+.6);g3.gain.exponentialRampToValueAtTime(.001,t+1.8);c.connect(b2);b2.connect(g3);g3.connect(a.destination);c.start(t+.2)}catch(e){}}
+var FXC=null,FXX=null,FXP=[],FXON=false;
+function fxInit(){if(!FXC){FXC=document.createElement("canvas");FXC.id="fxc";document.body.appendChild(FXC)}var w=window.innerWidth||800,h=window.innerHeight||600;if(FXC.width!==w)FXC.width=w;if(FXC.height!==h)FXC.height=h;try{FXX=FXX||FXC.getContext("2d")}catch(e){FXX=null}return !!FXX}
+function fxLoop(){if(!FXX){FXON=false;return}FXX.clearRect(0,0,FXC.width,FXC.height);FXP=FXP.filter(function(p){return p.l>0});
+ FXP.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.99;p.l-=p.d;FXX.globalAlpha=Math.max(p.l,0);FXX.fillStyle=p.c;FXX.beginPath();FXX.arc(p.x,p.y,p.z,0,6.283);FXX.fill()});
+ FXX.globalAlpha=1;if(FXP.length)requestAnimationFrame(fxLoop);else{FXON=false;FXX.clearRect(0,0,FXC.width,FXC.height)}}
+function burst(x,y,n){if(!fxInit())return;var cols=["#ff3b30","#ffcc00","#34c759","#0a84ff","#bf5af2","#ff9f0a","#ffffff"];
+ for(var i=0;i<n;i++){var a=Math.random()*6.283,sp=2+Math.random()*7;FXP.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,d:.008+Math.random()*.012,c:cols[Math.floor(Math.random()*cols.length)],z:2+Math.random()*3})}
+ if(!FXON){FXON=true;requestAnimationFrame(fxLoop)}}
+function crackers(count,gap){for(var i=0;i<count;i++)setTimeout(function(){burst((.12+Math.random()*.76)*(window.innerWidth||800),(.1+Math.random()*.45)*(window.innerHeight||600),70)},i*gap)}
+var BNT=null;
+function boundaryFx(six){var e=$("bnc");if(!e){e=document.createElement("div");e.id="bnc";document.body.appendChild(e)}
+ e.className="bnc "+(six?"six":"four");e.innerHTML='<div class="bn">'+(six?"6":"4")+'</div><div class="bw">'+(six?"SIX!":"FOUR!")+'</div>';
+ void e.offsetWidth;e.classList.add("go");clearTimeout(BNT);BNT=setTimeout(function(){e.className="bnc hide"},2300);
+ crackers(six?6:3,six?260:320);sndHit(six)}
+function wicketFx(b){var e=$("bnc");if(!e){e=document.createElement("div");e.id="bnc";document.body.appendChild(e)}
+ e.className="bnc out";e.innerHTML='<div class="bn">OUT!</div><div class="bw">'+esc(b.out+" - "+dis(b))+'</div>';
+ void e.offsetWidth;e.classList.add("go");clearTimeout(BNT);BNT=setTimeout(function(){e.className="bnc hide"},2300);
+ crackers(2,300);sndWicket()}
+function celebWatch(k){var f=FX[k];if(!f)return;var o=BLB[k],gs=[inn(k,1),inn(k,2)],n=[gs[0]?gs[0].balls.length:0,gs[1]?gs[1].balls.length:0];
+ if(o){[0,1].forEach(function(i){var d=n[i]-o[i];if(d>0&&d<=6){var hit=0,wb=null;for(var j=o[i];j<n[i];j++){var b=gs[i].balls[j];if(b.w){wb=b;hit=0}else if((b.ty==="n"||b.ty==="nb")&&(b.r===4||b.r===6)){hit=b.r;wb=null}}if(wb)wicketFx(wb);else if(hit)boundaryFx(hit===6)}})}
+ BLB[k]=n}
+var CELT=null;
+function celHide(){var e=$("cel");if(e)e.classList.add("hide");clearTimeout(CELT)}
+function purchaseFx(p){var e=$("cel");if(!e){e=document.createElement("div");e.id="cel";e.onclick=celHide;document.body.appendChild(e)}
+ var ti=TEAMS.indexOf(p.team),bg=ti>=0?TC[ti][0]:"#c8923a",fg=ti>=0?TC[ti][1]:"#fff",coins="";
+ for(var i=0;i<46;i++)coins+='<i class="coin" style="left:'+(Math.random()*96).toFixed(1)+'%;animation-delay:'+(Math.random()*4.6).toFixed(2)+'s;animation-duration:'+(1.6+Math.random()*1.6).toFixed(2)+'s">&#9733;</i>';
+ e.className="cel";e.innerHTML=coins+'<div class="celc"><div class="celh">&#127881; Congratulations! &#127881;</div><div class="celt" style="background:'+bg+';color:'+fg+'">'+esc(p.team)+'</div><div class="celp">bought <b>'+esc(p.name)+'</b></div><div class="celv">for '+fmt(p.price)+' pts</div></div>';
+ clearTimeout(CELT);CELT=setTimeout(celHide,6000);crackers(10,550);sndCoins()}
+function celCheck(){var n=S.purchases.length;if(CEL.n<0){CEL.n=n;return}
+ if(n>CEL.n&&CEL.ready&&n-CEL.n<=2)purchaseFx(S.purchases[n-1]);CEL.n=n}
+function sndLabel(){$("snd").innerHTML=SND?"&#128266;":"&#128263;"}
+$("snd").onclick=function(){SND=!SND;try{localStorage.setItem("mpl_snd",SND?"1":"0")}catch(e){}sndLabel();if(SND){var a=acx();if(a)sndCoin(a.currentTime)}toast(SND?"Sound ON":"Sound OFF")};
+sndLabel();
 render();
 if(sbOn()){setSync("pending");syncPull(true)}else setSync("none");
+CEL.ready=!sbOn();
 try{if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js")}catch(e){}
 </script>
 </body></html>
