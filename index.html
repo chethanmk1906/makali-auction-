@@ -1749,7 +1749,7 @@ $("bteams").onclick=function(e){if(e.target.id==="bl_out"){TSES=-1;try{sessionSt
 $("binc").onclick=function(e){var b=e.target.closest("[data-inc]");if(b)placeBid(+b.getAttribute("data-inc"))};
 $("beye").onclick=function(){var d=$("bidadm");
  if(BEYE){BEYE=false;d.classList.add("hide");d.innerHTML="";return}
- askPw("Enter Admin Password","admin",function(){BEYE=true;d.classList.remove("hide");d.innerHTML=admBids()},"Wrong password. Other teams stay hidden.")};
+ askPw("Enter Admin Password","bideye",function(){BEYE=true;d.classList.remove("hide");d.innerHTML=admBids()},"Wrong password. Other teams stay hidden.")};
 $("bsold").onclick=function(){if(!BID){bmsg("No bid yet.");return}sellNow()};
 $("breset").onclick=function(){if(needOrg())return;if(!BID){bmsg("There are no bids to reset.");return}
  var go1=function(){BID=null;BTEAM=-1;bmsg("");save();bidRender();toast("Bids reset.")};
