@@ -597,6 +597,11 @@ table{font-size:13px}
 @media(max-width:560px){.cbtrack .cbc{flex:0 0 78%}}
 
 /* v9 */
+.tmx>.tc1{cursor:pointer}.tmx .chev{display:inline-block;font-size:14px;color:#0b7a4b;transition:transform .2s;margin-left:6px}.tmx.open .chev{transform:rotate(180deg)}
+.tmx:not(.open)>.tpbtns,.tmx:not(.open)>.prow,.tmx:not(.open)>p.mu{display:none!important}
+.tmx .pdt{display:block;margin-top:4px;font-size:12.5px;color:#3b2f1d;font-weight:400}.tmx .tgh{font-size:12px;color:#5f6779;text-align:center;margin:-2px 0 8px}
+.admb{margin:10px 0}.admb h3{margin:6px 0}.admb tr.ld td{background:#e8f6ee;font-weight:700}
+.tsb{background:#e8f6ee;border:1px solid #b9dcc8;border-radius:12px;padding:8px 12px;margin:6px 0;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tsb .btn{padding:4px 10px;font-size:13px;margin:0 0 0 auto}
 .edet2{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13px;color:#3b2f1d;align-items:center}
 .lvtabs{display:flex;gap:4px;overflow-x:auto;border-bottom:3px solid #009270;margin:0 0 12px;background:#fff;border-radius:10px 10px 0 0;position:sticky;top:0;z-index:5}
 .lvtabs button{flex:none;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-3px;padding:12px 16px;font:inherit;font-weight:bold;font-size:15px;color:#444;cursor:pointer;white-space:nowrap}
@@ -620,7 +625,60 @@ table{font-size:13px}
 .coin{position:absolute;top:-40px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2a8,#f5b700 55%,#b8860b);color:#8a5a00;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.4);animation:coinfall linear infinite}
 @keyframes coinfall{0%{transform:translateY(0) rotateY(0)}100%{transform:translateY(115vh) rotateY(720deg)}}
 #tbn{order:9}
-</style></head><body data-tab="p"><div id="pw" class="pwo hide"><div class="pwb"><div id="pwt" style="font-weight:bold;margin-bottom:8px"></div><input id="pwi" type="password" autocomplete="off"><div id="pwm"></div><button class="btn" id="pwok">OK</button> <button class="btn s" id="pwc">Cancel</button></div></div>
+
+/* v11: cricket intro */
+#spl{position:fixed;inset:0;z-index:180;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Arial,Helvetica,sans-serif;cursor:pointer}
+#spl.out{animation:splOut .6s ease forwards;pointer-events:none}
+@keyframes splOut{to{opacity:0;visibility:hidden}}
+.spbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#8a1111 0%,#3a0c16 42%,#070a1c 100%)}
+.spbeam{position:absolute;top:-10%;width:34vmax;height:120%;background:linear-gradient(180deg,rgba(255,236,170,.28),rgba(255,236,170,0));clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);animation:splBeam 3s ease-in-out infinite alternate}
+.spbeam.b1{left:-8vmax;transform:rotate(-24deg)}.spbeam.b2{right:-8vmax;transform:rotate(24deg);animation-delay:.6s}
+@keyframes splBeam{from{opacity:.35}to{opacity:.9}}
+.spcrowd{position:absolute;left:0;right:0;bottom:0;height:22vh;background:radial-gradient(circle,rgba(255,214,102,.65) 1.6px,transparent 2.2px) 0 0/13px 11px;-webkit-mask-image:linear-gradient(0deg,#000,transparent);mask-image:linear-gradient(0deg,#000,transparent);animation:splTw 1.4s steps(2) infinite}
+@keyframes splTw{50%{opacity:.6}}
+#splx{position:absolute;top:14px;right:14px;z-index:5;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font:inherit;font-weight:bold;cursor:pointer}
+.spmain{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 14px}
+.spscene{position:relative;width:200px;height:230px;animation:splShake .45s 1.2s ease-out both}
+@media(max-height:640px){.spscene{transform:scale(.72);margin:-30px 0}}
+@keyframes splShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+.spst{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55))}
+.spst .stp{transform-box:fill-box;transform-origin:50% 100%;animation:splSt .6s 1.2s ease-out both}
+.spst .stp:nth-of-type(1){--r:-9deg}.spst .stp:nth-of-type(2){--r:4deg}.spst .stp:nth-of-type(3){--r:10deg}
+@keyframes splSt{0%{transform:rotate(0)}25%{transform:rotate(var(--r))}60%{transform:rotate(calc(var(--r)*-.45))}100%{transform:rotate(0)}}
+.spst .bl1,.spst .bl2{transform-box:fill-box;transform-origin:50% 50%}
+.spst .bl1{animation:splB1 1.5s 1.2s ease-out both}.spst .bl2{animation:splB2 1.5s 1.2s ease-out both}
+@keyframes splB1{0%{transform:none;opacity:1}45%{transform:translate(-70px,-130px) rotate(-260deg);opacity:1}100%{transform:translate(-140px,70px) rotate(-520deg);opacity:0}}
+@keyframes splB2{0%{transform:none;opacity:1}45%{transform:translate(75px,-150px) rotate(300deg);opacity:1}100%{transform:translate(150px,60px) rotate(560deg);opacity:0}}
+.spball{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff8f80,#d62828 45%,#7a0d0d 100%);box-shadow:inset -6px -8px 14px rgba(0,0,0,.45),0 0 34px rgba(255,70,50,.7);animation:splBall 2.1s ease-in both}
+.spball::before{content:"";position:absolute;inset:7px;border-radius:50%;border:2px dashed rgba(255,255,255,.85);border-left-color:transparent;border-right-color:transparent;transform:rotate(25deg)}
+@keyframes splBall{0%{transform:translate(-60vw,-60vh) scale(.2) rotate(0);opacity:1}57%{transform:translate(0,-90px) scale(1) rotate(1000deg)}100%{transform:translate(55vw,-70vh) scale(.5) rotate(1500deg);opacity:0}}
+.spk{position:absolute;left:50%;top:calc(50% - 90px);width:7px;height:7px;margin:-3px;border-radius:50%;background:#ffd34d;box-shadow:0 0 8px #ff9a1f;opacity:0;animation:splSpk .9s 1.2s ease-out both}
+@keyframes splSpk{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+.spfl{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none;animation:splFl .55s 1.2s ease-out both}
+@keyframes splFl{0%{opacity:0}12%{opacity:.85}100%{opacity:0}}
+.splg{max-width:min(240px,52vw);max-height:22vh;object-fit:contain;border-radius:14px;animation:splPop .7s 2s cubic-bezier(.2,1.4,.4,1) both}
+.spbig{font:900 clamp(56px,17vw,124px)/1 "Arial Black",Impact,sans-serif;letter-spacing:.08em;padding-left:.08em;background:linear-gradient(180deg,#fff7c2,#f5b700 55%,#b8700a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.65));animation:splPop .8s 1.95s cubic-bezier(.2,1.4,.4,1) both}
+.spsub{font-weight:800;font-size:clamp(14px,3.8vw,24px);letter-spacing:.16em;text-transform:uppercase;color:#ffe9a8;animation:splUp .6s 2.55s ease-out both}
+.sptag{font-weight:700;font-size:clamp(11px,2.8vw,16px);letter-spacing:.42em;text-transform:uppercase;color:#fff;opacity:.85;animation:splUp .6s 2.95s ease-out both}
+@keyframes splPop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes splUp{0%{transform:translateY(16px);opacity:0}100%{transform:none;opacity:1}}
+.sphint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;letter-spacing:.12em;opacity:.55}
+</style></head><body data-tab="p">
+<div id="spl" aria-hidden="true"><div class="spbg"></div><div class="spbeam b1"></div><div class="spbeam b2"></div><div class="spcrowd"></div>
+<button id="splx" type="button">Skip &#8250;</button>
+<div class="spmain"><div class="spscene" id="spsc"><svg class="spst" viewBox="0 0 200 230"><defs><linearGradient id="spw" x1="0" x2="1"><stop offset="0" stop-color="#f3d6a0"/><stop offset=".5" stop-color="#d9a55a"/><stop offset="1" stop-color="#a8702b"/></linearGradient></defs><ellipse cx="100" cy="226" rx="86" ry="7" fill="rgba(0,0,0,.45)"/><rect class="stp" x="45" y="30" width="18" height="196" rx="9" fill="url(#spw)"/><rect class="stp" x="85" y="30" width="18" height="196" rx="9" fill="url(#spw)"/><rect class="stp" x="125" y="30" width="18" height="196" rx="9" fill="url(#spw)"/><rect class="bl1" x="48" y="20" width="46" height="8" rx="4" fill="#f3d6a0"/><rect class="bl2" x="96" y="20" width="46" height="8" rx="4" fill="#f3d6a0"/></svg><div class="spball"></div></div>
+<img id="splg" class="splg" alt="" style="display:none"><div class="spbig" id="spbig">MPL</div><div class="spsub" id="spsub">Player Auction</div><div class="sptag">Cricket Championship</div></div>
+<div class="spfl"></div><div class="sphint">Tap anywhere to skip</div></div>
+<script>(function(){var s=document.getElementById("spl");if(!s)return;
+try{if(sessionStorage.getItem("mpl_spl")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){s.remove();return}sessionStorage.setItem("mpl_spl","1")}catch(e){}
+try{var o=JSON.parse(localStorage.getItem("auction_v3")||"{}"),b=document.getElementById("spbig"),u=document.getElementById("spsub"),g=document.getElementById("splg");
+ if(o.br)b.textContent=o.br;var t=String(o.tt||"").split(/\n+/).map(function(x){return x.trim()}).filter(Boolean);if(t.length)u.textContent=t.join(" \u2022 ");
+ var l=o.ph&&o.ph["~tlogo"];if(l&&/^data:image\//.test(l)){g.src=l;g.style.display="block"}}catch(e){}
+var sc=document.getElementById("spsc");for(var i=0;i<18;i++){var k=document.createElement("i"),a=Math.random()*6.283,d=70+Math.random()*130;k.className="spk";k.style.setProperty("--dx",Math.cos(a)*d+"px");k.style.setProperty("--dy",Math.sin(a)*d+"px");k.style.animationDelay=(1.2+Math.random()*.1)+"s";sc.appendChild(k)}
+var done=false;function end(){if(done)return;done=true;s.classList.add("out");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},650)}
+s.addEventListener("click",end);document.getElementById("splx").addEventListener("click",function(e){e.stopPropagation();end()});
+setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200);setTimeout(end,5600)})();</script>
+<div id="pw" class="pwo hide"><div class="pwb"><div id="pwt" style="font-weight:bold;margin-bottom:8px"></div><input id="pwi" type="password" autocomplete="off"><div id="pwm"></div><button class="btn" id="pwok">OK</button> <button class="btn s" id="pwc">Cancel</button></div></div>
 <div class="w">
 <header class="topbar" id="topbar">
  <div class="brandcol">
@@ -1139,7 +1197,7 @@ function orgGate(){$("alg").classList.toggle("hide",ORG);$("abody").classList.to
 function orgLogin(){var u=$("alu").value,w=$("alp").value;$("alm").textContent="Checking...";pwCheck("org",u,w,function(r){if(r===true){ORG=true;try{sessionStorage.setItem("mpl_org","1")}catch(e){}$("alp").value="";$("alu").value="";$("alus").checked=false;$("alu").type="password";$("alm").textContent="";render()}else $("alm").textContent=pwWhy(r,"Wrong user name or password.")})}
 $("alb").onclick=orgLogin;$("alp").onkeydown=function(e){if(e.key==="Enter")orgLogin()};$("alus").onchange=function(){$("alu").type=this.checked?"text":"password"};
 function needOrg(){if(ORG||ADM)return false;toast("Only the organiser can do this. Log in from the Auction menu first.");return true}
-$("lo").onclick=function(){ORG=false;SCLOG=false;try{sessionStorage.removeItem("mpl_org");sessionStorage.removeItem("mpl_sc")}catch(e){}["alu","alp","slu","slp"].forEach(function(i){$(i).value=""});$("alus").checked=false;$("alu").type="password";$("slus").checked=false;$("slu").type="password";ADMPEND="";PENDK=-1;go("act");toast("You are logged out.")};
+$("lo").onclick=function(){ORG=false;SCLOG=false;try{sessionStorage.removeItem("mpl_org");sessionStorage.removeItem("mpl_sc");sessionStorage.removeItem("mpl_saleok")}catch(e){}SALEOK=false;["alu","alp","slu","slp"].forEach(function(i){$(i).value=""});$("alus").checked=false;$("alu").type="password";$("slus").checked=false;$("slu").type="password";ADMPEND="";PENDK=-1;go("act");toast("You are logged out.")};
 function hist(w,i,f,t){HIST.push({t:new Date().toLocaleString(),w:w+" (slot "+(i+1)+")",f:f,to:t})}
 function histRender(){$("hist").innerHTML='<thead><tr><th>When</th><th>What</th><th>Original</th><th>Edited</th></tr></thead><tbody>'+(HIST.length?HIST.slice().reverse().map(function(h){return'<tr><td>'+esc(h.t)+'</td><td>'+esc(h.w)+'</td><td>'+esc(h.f)+'</td><td>'+esc(h.to)+'</td></tr>'}).join(""):'<tr><td colspan="4">No edits yet</td></tr>')+'</tbody>'}
 function rmTeam(i){var t=TEAMS[i],m=$("svm");
@@ -1490,12 +1548,13 @@ $("ltb").onclick=function(){$("lvm").value="";go("l")};
 var TPI=-1;
 function tnRender(){$("tnames").innerHTML=""}
 function pic(k,n){return PH[k]?'<img class="av" src="'+PH[k]+'" alt="">':avh(n,true)}
-function teamHtml(i){var t=TEAMS[i],own=OWN[i]||"",g=meta(t).g,rows=S.purchases.filter(function(p){return p.team===t}),n=rows.length,M=maxOf(t),left=remain(t),slots=M-n;
+function teamHtml(i,open){var t=TEAMS[i],own=OWN[i]||"",g=meta(t).g,rows=S.purchases.filter(function(p){return p.team===t}),n=rows.length,M=maxOf(t),left=remain(t),slots=M-n;
  var star=(S.icons||[]).filter(function(x){return x.team===t}).map(function(x){return'<span class="star">&#11088; '+esc(x.name)+'</span>'}).join("");
- return'<div class="tc1" style="border-left-color:'+TC[i][0]+'"><div class="tc2">'+(PH["~logo"+i]?'<img class="av" src="'+PH["~logo"+i]+'" alt="">':"")+'<div class="tc3"><h3>'+esc(t)+'</h3><div class="own">'+(PH["~own"+i]?pic("~own"+i,own):"")+'<span>Owner: '+esc(own||"Not set")+(g?", Group "+esc(g):"")+'</span></div><div>'+n+'/'+M+' players '+star+'</div></div>'
+ var fl=ORG||TPADM;
+ return'<div class="tmx'+(open?" open":"")+'"><div class="tc1" style="border-left-color:'+TC[i][0]+'"><div class="tc2">'+(PH["~logo"+i]?'<img class="av" src="'+PH["~logo"+i]+'" alt="">':"")+'<div class="tc3"><h3>'+esc(t)+'<span class="chev">&#9662;</span></h3><div class="own">'+(PH["~own"+i]?pic("~own"+i,own):"")+'<span>Owner: '+esc(own||"Not set")+(g?", Group "+esc(g):"")+'</span></div><div>'+n+'/'+M+' players '+star+'</div></div>'
  +'<div class="tc4"><b>'+fmt(left)+' pts left</b><span>of '+fmt(budOf(t))+' pts</span><b>Max bid: '+fmt(slots>0?Math.max(left,0):0)+' pts</b></div></div><div class="bar1"><i style="width:'+Math.min(n*100/M,100)+'%"></i></div></div><div class="tpbtns"><button type="button" class="btn s" data-dlt="'+i+'">&#11015; Download team PDF</button></div>'
- +(rows.map(function(p){var k=-1;S.players.some(function(x,j){if(same(x,p)){k=j;return true}return false});
-  return'<button class="prow" data-pl="'+esc(p.name)+'" data-ti="'+i+'">'+avh(p.name,true)+'<span class="pmid"><b>'+(k>=0?"#"+(k+1)+" ":"")+esc(p.name)+'</b><em>'+esc(p.role||"-")+'</em></span><strong>'+fmt(p.price)+' pts &#8250;</strong></button>'}).join("")||'<p class="mu">No players purchased yet.</p>')}
+ +(rows.map(function(p){var k=-1;S.players.some(function(x,j){if(same(x,p)){k=j;return true}return false});var q=k>=0?S.players[k]:p,ph=(fl&&q.phone)?String(q.phone).replace(/^(\d{5})(\d{5})$/,"$1 $2"):fp(q),ad=(fl&&q.aadhar)?String(q.aadhar).replace(/(\d{4})(\d{4})(\d{4})/,"$1-$2-$3"):fa(q.aadhar),sh=shirt(q);
+  return'<button class="prow" data-pl="'+esc(p.name)+'" data-ti="'+i+'">'+avh(p.name,true)+'<span class="pmid"><b>'+(k>=0?"#"+(k+1)+" ":"")+esc(p.name)+'</b><em>'+esc(p.role||"-")+'</em><span class="pdt">&#128222; '+esc(ph)+' &middot; Aadhaar '+esc(ad)+(q.place?' &middot; &#128205; '+esc(q.place):"")+(sh?' &middot; &#128085; '+esc(sh):"")+'</span></span><strong>'+fmt(p.price)+' pts &#8250;</strong></button>'}).join("")||'<p class="mu">No players purchased yet.</p>')+'</div>'}
 var TPADM=false;
 function ppOpen(name,ti){var t=TEAMS[ti],pur=S.purchases.concat(S.icons||[]).filter(function(x){return x.team===t&&x.name===name})[0];if(!pur)return;
  var k=-1;S.players.some(function(x,j){if(same(x,pur)){k=j;return true}return false});var p=k>=0?S.players[k]:pur,u=PH[pk(p.name)];
@@ -1536,7 +1595,9 @@ function tpLogin(i){TPADM=false;var c=TL["t"+i];tpOpen(TEAMS[i]);
  $("tshow").onclick=function(){showTeams(function(){tpLogin(i)})};
  $("tgo").onclick=function(){if(c){if((c.u&&$("tu").value.trim().toLowerCase()!==c.u.toLowerCase())||$("tpw").value!==c.p){$("tmsg").textContent="Wrong username or password.";return}}
   else{var n=newLogin();if(!n)return;TL["t"+i]=n;save()}tpTeam(i)}}
-function tpTeam(i){tpOpen(TEAMS[i]);$("tpb").innerHTML=teamHtml(i)+'<button class="btn" id="edt">&#9998; Edit team</button>';$("edt").onclick=function(){tfOpen(i)}}
+function tpTeam(i){tpOpen(TEAMS[i]);TSES=i;try{sessionStorage.setItem("mpl_ts",String(i))}catch(e){}
+ $("tpb").innerHTML='<div class="tsb">&#9989; Logged in as <b>'+esc(TEAMS[i])+'</b>. You can bid for this team in the Purchase player tab.<button type="button" class="btn s" id="tlo">Log out team</button></div>'+teamHtml(i,true)+'<button class="btn" id="edt">&#9998; Edit team</button>';$("edt").onclick=function(){tfOpen(i)};
+ $("tlo").onclick=function(){TSES=-1;try{sessionStorage.removeItem("mpl_ts")}catch(e){}closeMo("tp");$("home").classList.remove("tpo");bidRender();toast("Team logged out.")};bidRender()}
 function tfOpen(i,acc){var nw=i<0,slot=nw?ACT.indexOf(false):i;if(slot<0){toast("All 10 team places are used.");return}
  var t=nw?"":TEAMS[i],mt=nw?{}:meta(t),ics=nw?[]:(S.icons||[]).filter(function(x){return x.team===t}),was=ics[0]?ics[0].name:"",was2=ics[1]?ics[1].name:"";
  $("tft").innerHTML=nw?"Add Team":"&#9998;&#65039; Edit "+esc(t);
@@ -1576,10 +1637,10 @@ function tfOpen(i,acc){var nw=i<0,slot=nw?ACT.indexOf(false):i;if(slot<0){toast(
   save();render();closeMo("tfm");toast("Team saved.");if(TPADM){tpAdmin()}else{closeMo("tp");$("home").classList.remove("tpo");try{window.scrollTo(0,0)}catch(x){}}}}
 function tpAdmin(){TPADM=true;tpOpen("All teams (admin)");
  var cr=Object.keys(TL).filter(function(k){return k.charAt(0)!=="m"&&TL[k]}).map(function(k){return'<tr><td>'+esc(k.charAt(0)==="t"?TEAMS[+k.slice(1)]:"(no team yet)")+'</td><td>'+esc(TL[k].u||"-")+'</td><td>'+esc(TL[k].p)+'</td></tr>'}).join("");
- $("tpb").innerHTML='<div class="sc"><table><tr><th>Team</th><th>Username</th><th>Password</th></tr>'+(cr||'<tr><td colspan="3">No logins created yet.</td></tr>')+'</table></div><button class="btn" id="mng">Organiser tools</button>'+TEAMS.map(function(t,i){if(!ACT[i])return"";return'<div class="adm">'+teamHtml(i)+'<button class="btn" data-edit="'+i+'">Edit team</button> '+(TL["t"+i]?'<button class="btn s" data-reset="'+i+'">Reset login</button>':"")+'</div>'}).join("");$("mng").onclick=openManage}
+ $("tpb").innerHTML='<div class="sc"><table><tr><th>Team</th><th>Username</th><th>Password</th></tr>'+(cr||'<tr><td colspan="3">No logins created yet.</td></tr>')+'</table></div><div class="admb" id="admbids">'+admBids()+'</div><button class="btn" id="mng">Organiser tools</button>'+TEAMS.map(function(t,i){if(!ACT[i])return"";return'<div class="adm">'+teamHtml(i)+'<button class="btn" data-edit="'+i+'">Edit team</button> '+(TL["t"+i]?'<button class="btn s" data-reset="'+i+'">Reset login</button>':"")+'</div>'}).join("");$("mng").onclick=openManage}
 $("tnames").onclick=function(e){var b=e.target.closest("[data-tn]");if(b)tpLogin(+b.getAttribute("data-tn"))};
 $("eye").onclick=function(){askPw("Enter Admin Password","admin",tpAdmin,"Wrong password. Other teams stay hidden.")};
-$("tpb").addEventListener("click",function(e){var row=e.target.closest("[data-pl]");if(row){ppOpen(row.getAttribute("data-pl"),+row.getAttribute("data-ti"));return}var ed=e.target.getAttribute("data-edit");if(ed!==null){tfOpen(+ed);return}var r=e.target.getAttribute("data-reset"),n=e.target.getAttribute("data-unic");if(r!==null)delete TL["t"+r];else if(n!==null)S.icons.splice(+n,1);else return;save();render();tpAdmin()});
+$("tpb").addEventListener("click",function(e){var tg=e.target.closest?e.target.closest(".tmx>.tc1"):null;if(tg){tg.parentNode.classList.toggle("open");return}var row=e.target.closest("[data-pl]");if(row){ppOpen(row.getAttribute("data-pl"),+row.getAttribute("data-ti"));return}var ed=e.target.getAttribute("data-edit");if(ed!==null){tfOpen(+ed);return}var r=e.target.getAttribute("data-reset"),n=e.target.getAttribute("data-unic");if(r!==null)delete TL["t"+r];else if(n!==null)S.icons.splice(+n,1);else return;save();render();tpAdmin()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeMo("tp");closeMo("pp")}});
 new MutationObserver(function(){if($("tp").classList.contains("hide"))$("tpb").innerHTML=""}).observe($("tp"),{attributes:true});
 function ftState(){var o=!$("tp").classList.contains("hide");if(o)$("home").classList.add("tpo");$("tnames").classList.toggle("hide",o)}
@@ -1611,6 +1672,14 @@ $("tadm").addEventListener("click",function(e){var b=e.target.closest("[data-tx]
 var _og=orgGate;orgGate=function(){_og.apply(this,arguments);tbRender();tbAdmRender();plRender()};
 
 var BID=null,BTEAM=-1,LASTSALE="",BWIN=3000,SMAUTO=null;
+var TSES=-1;try{var _q=sessionStorage.getItem("mpl_ts");if(_q!==null&&_q!=="")TSES=+_q}catch(e){}
+var SALEOK=false;try{SALEOK=sessionStorage.getItem("mpl_saleok")==="1"}catch(e){}
+function canAll(){return !!(ORG||ADM)}
+function admBids(){var p=S.selected;
+ if(!p||!BID)return'<h3>Current bidding</h3><p class="mu">'+(p?esc(p.name)+": no bids yet.":"No player is in the auction now.")+'</p>';
+ var by={};BID.hist.forEach(function(x){var o=by[x.team]||(by[x.team]={n:0,tot:0,last:0});o.n++;o.tot+=x.inc;o.last=x.price});
+ var rows=TEAMS.map(function(t,i){if(!ACT[i])return"";var o=by[t],ld=BID.team===t;return'<tr'+(ld?' class="ld"':"")+'><td>'+esc(t)+(ld?" (leading)":"")+'</td><td>'+(o?o.n:"-")+'</td><td>'+(o?fmt(o.tot):"-")+'</td><td>'+(o?fmt(o.last):"-")+'</td></tr>'}).join("");
+ return'<h3>Current bidding: '+esc(p.name)+'</h3><div class="sc"><table><tr><th>Team</th><th>Raises</th><th>Points raised</th><th>Last bid</th></tr>'+rows+'</table></div>'}
 function bidLocked(){return !$("salem").classList.contains("hide")}
 function bmsg(m){$("bmsg").textContent=m||""}
 function maxBid(t){return cnt(t)>=maxOf(t)?0:Math.max(remain(t),0)}
@@ -1618,14 +1687,18 @@ function bidWhy(t){if(cnt(t)>=maxOf(t))return"Team full ("+cnt(t)+"/"+maxOf(t)+"
 function bidRender(){var p=S.selected;if(!p){BID=null;BTEAM=-1}else if(BID&&BID.n!==p.name){BID=null}
  $("bidbox").classList.toggle("hide",!p);$("blast").textContent=p?"":(LASTSALE||"");
  $("brow").style.display=ORG?"":"none";
+ var ab=$("admbids");if(ab)ab.innerHTML=admBids();
  if(!p)return;
+ var mine=!canAll()&&TSES>=0&&ACT[TSES];if(mine)BTEAM=TSES;
+ $("binc").style.display=(canAll()||mine)?"":"none";
  if(BTEAM>=0&&!(ACT[BTEAM]&&!bidWhy(TEAMS[BTEAM])))BTEAM=-1;
  $("bcur").innerHTML=BID?'<div class="bl">Highest bid</div><div class="bv"><b>'+esc(BID.team)+'</b> &nbsp;'+fmt(BID.price)+' pts</div>':'<div class="bl">No bids yet</div><div class="bv">Waiting for the first team to bid</div>';
- $("bteams").innerHTML=TEAMS.map(function(t,i){if(!ACT[i])return"";var w=bidWhy(t),lead=BID&&BID.team===t,slots=maxOf(t)-cnt(t),left=remain(t)-(lead?BID.price:0),mbd=lead?Math.max(maxBid(t)-BID.price,0):maxBid(t);
+ $("bteams").innerHTML=(!canAll()&&!mine)?'<div class="mu">Log in with your team first (Home &rarr; Final Team). After login only your own team shows here and you can raise the bid.</div>':TEAMS.map(function(t,i){if(!ACT[i])return"";if(mine&&i!==TSES)return"";var w=bidWhy(t),lead=BID&&BID.team===t,slots=maxOf(t)-cnt(t),left=remain(t)-(lead?BID.price:0),mbd=lead?Math.max(maxBid(t)-BID.price,0):maxBid(t);
   return'<button class="bt'+(BTEAM===i?" on":"")+(lead?" lead":"")+'" data-bt="'+i+'"'+(w&&!lead?" disabled":"")+'>'+esc(t)+(lead?'<small>Leading</small>':"")+'<small>'+(lead?'Bid '+fmt(BID.price)+' &middot; ':'')+fmt(left)+' pts left &middot; '+slots+' slot'+(slots===1?"":"s")+' left</small>'+'<small>'+(w&&!lead?esc(w):"Max bid "+fmt(mbd))+'</small></button>'}).join("")||'<div class="mu">Add teams in Final Team first.</div>';
  $("bhist").innerHTML=BID?BID.hist.slice(-5).reverse().map(function(x){return'<div>'+esc(x.team)+' raised +'+fmt(x.inc)+' &rarr; <b>'+fmt(x.price)+'</b></div>'}).join(""):"";bidTick()}
 function placeBid(inc){var p=S.selected;if(!p)return;
  if(bidLocked()){bmsg("Close the Confirm sale window to continue bidding.");return}
+ if(!canAll()){if(TSES<0||!ACT[TSES]){bmsg("Log in with your team first (Home, Final Team).");return}BTEAM=TSES}
  if(BTEAM<0){bmsg("Select the team name first, then click the amount.");return}
  var t=TEAMS[BTEAM],w=bidWhy(t);if(w){bmsg(t+": "+w+".");return}
  if(BID&&BID.team===t){bmsg(t+" is already the highest bidder. Another team must bid.");return}
@@ -1636,11 +1709,12 @@ function placeBid(inc){var p=S.selected;if(!p)return;
 var SMQ=null;
 function sellNow(){var p=S.selected;if(!p||!BID||BID.price<=0||!ORG||!EN)return;var b=BID,t=b.team;
  if(cnt(t)>=maxOf(t)||b.price>remain(t)||b.price>maxBid(t)){BID=null;bmsg(t+" cannot complete this purchase.");bidRender();return}
- SMQ=b.q;$("smp").textContent=p.name;$("smt").innerHTML=TEAMS.map(function(x,i){return ACT[i]?"<option>"+esc(x)+"</option>":""}).join("");$("smt").value=t;$("smr").value=b.price;smUpd();$("smw").value="";$("sme").textContent="";openMo("salem");setTimeout(function(){try{$("smw").focus()}catch(e){}},50)}
+ SMQ=b.q;$("smp").textContent=p.name;$("smt").innerHTML=TEAMS.map(function(x,i){return ACT[i]?"<option>"+esc(x)+"</option>":""}).join("");$("smt").value=t;$("smr").value=b.price;smUpd();$("smw").value="";$("sme").textContent="";var pwl=$("smw").previousElementSibling;$("smw").style.display=SALEOK?"none":"";if(pwl)pwl.style.display=SALEOK?"none":"";openMo("salem");setTimeout(function(){try{$("smw").focus()}catch(e){}},50)}
 function smUpd(){var t=$("smt").value,v=$("smr").value.trim(),n=+v;$("smm").textContent=(t&&/^\d+$/.test(v)&&TEAMS.indexOf(t)>=0)?fmt(remain(t)-n)+" pts":"-"}
 $("smt").onchange=smUpd;$("smr").oninput=smUpd;
 var sellBusy=false;
-function sellConfirm(){if(sellBusy)return;sellBusy=true;$("sme").textContent="Checking...";pwCheck("sale","",$("smw").value,function(r){sellBusy=false;if(r===true){$("sme").textContent="";sellConfirm2()}else $("sme").textContent=pwWhy(r,"Wrong password.")})}
+function saleOk(){SALEOK=true;try{sessionStorage.setItem("mpl_saleok","1")}catch(e){}}
+function sellConfirm(){if(sellBusy)return;if(SALEOK){sellConfirm2();return}sellBusy=true;$("sme").textContent="Checking...";pwCheck("sale","",$("smw").value,function(r){sellBusy=false;if(r===true){$("sme").textContent="";saleOk();sellConfirm2()}else $("sme").textContent=pwWhy(r,"Wrong password.")})}
 function sellConfirm2(){var p=S.selected,b=BID,E=function(m){$("sme").textContent=m};
  if(!p||!b||b.q!==SMQ){closeMo("salem");bmsg("The bid changed. Check the new bid and click Sold again.");bidRender();return}
  var t=$("smt").value,pv=$("smr").value.trim(),pr=+pv,ti=TEAMS.indexOf(t);
@@ -1665,7 +1739,9 @@ $("bteams").onclick=function(e){var b=e.target.closest("[data-bt]");if(!b||b.dis
 $("binc").onclick=function(e){var b=e.target.closest("[data-inc]");if(b)placeBid(+b.getAttribute("data-inc"))};
 $("bsold").onclick=function(){if(!BID){bmsg("No bid yet.");return}sellNow()};
 $("breset").onclick=function(){if(needOrg())return;if(!BID){bmsg("There are no bids to reset.");return}
- askPw("Enter password to reset the bids ("+BID.team+" - "+fmt(BID.price)+" pts)","sale",function(){BID=null;BTEAM=-1;bmsg("");save();bidRender();toast("Bids reset.")},"Wrong password.")};
+ var go1=function(){BID=null;BTEAM=-1;bmsg("");save();bidRender();toast("Bids reset.")};
+ if(SALEOK){go1();return}
+ askPw("Enter password to reset the bids ("+BID.team+" - "+fmt(BID.price)+" pts)","sale",function(){saleOk();go1()},"Wrong password.")};
 function enRender(){var lb=$("enLb");if(lb)lb.className="enpill "+(EN?"on":"off");$("pcard").classList.toggle("hide",!EN);$("puoff").classList.toggle("hide",!!EN);var c=$("enSw");if(c){c.checked=!!EN;$("enLb").textContent=EN?"ON":"OFF"}$("enoff").classList.toggle("hide",!!EN)}
 $("enSw").onchange=function(){if(needOrg()){this.checked=!!EN;return}EN=this.checked?1:0;save();render();toast(EN?"Enrolment is ON. Players can enrol.":"Enrolment is OFF. New players cannot enrol.")};
 function brandRender(){$("brandt").textContent=BRAND;document.title=BRAND+" Auction"}
