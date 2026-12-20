@@ -707,7 +707,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
  </div></div></nav>
 
 <main id="main">
-<div id="pghead" class="hide"><button class="btn" id="pgback">&#8592; Back</button><h2 id="pgttl"></h2></div>
+<div id="pghead" class="hide"><button class="btn" id="pgback">&#8592; Back</button><h2 id="pgttl"></h2><button type="button" class="btn" id="beye" title="Admin view: bids of every team" aria-label="Admin view" style="display:none;margin-left:auto;padding:8px 14px">&#128065;</button></div>
 
 <div id="home">
 <div id="tbn" class="card hide"></div>
@@ -766,7 +766,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
 <section id="pu" class="hide">
  <div style="max-width:620px;margin:0 auto">
    <div class="card hide" id="puoff" style="text-align:center;padding:48px 14px;font-size:20px;font-weight:bold;color:#7a1d1d">You cannot purchase the player.<br>Enrolment is turned off.</div>
-   <div class="card" id="pcard"><div style="display:flex;align-items:center;gap:8px"><h2 style="flex:1;margin:0">Purchase player</h2><button type="button" class="btn s" id="beye" title="Admin view: bids of every team" aria-label="Admin view">&#128065;</button></div><div id="bidadm" class="admb hide"></div>
+   <div class="card" id="pcard"><h2>Purchase player</h2><div id="bidadm" class="admb hide"></div>
     <div id="aprof"></div><button class="btn s" id="unsel">Put back in list</button>
     <div id="blast" class="blast"></div>
     <div id="bidbox" class="hide">
@@ -980,7 +980,7 @@ function go(t){var orig=t;if(t==="f")t="home";else{ADM=false;FOPEN=false;closeMo
  $("admcur").textContent=(mod||pub)?nm[t]:"Menu";$("admb").classList.toggle("on",mod||pub);
  var cur=view==="el"?"home":view;Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(d){d.classList.toggle("on",d.getAttribute("data-nav")===cur)});
  Array.prototype.forEach.call($("admp").querySelectorAll(".ddi"),function(d){d.classList.toggle("cur",(mod||pub)&&d.getAttribute("data-adm")===t)});
- $("pghead").classList.toggle("hide",view==="home");$("pgttl").textContent=view==="act"?"Login":(nm[t]||"");
+ $("pghead").classList.toggle("hide",view==="home");$("pgttl").textContent=view==="act"?"Login":(nm[t]||"");$("beye").style.display=(t==="pu")?"":"none";
  document.body.setAttribute("data-tab",(mod||pub)?(t==="el"?"p":(t==="pu"?"a":t)):(view==="act"?"act":"p"));
  var changed=view!==CURV;CURV=view;render();
  if(changed)window.scrollTo(0,0);
