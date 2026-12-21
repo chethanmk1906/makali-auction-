@@ -600,7 +600,7 @@ table{font-size:13px}
 .tmx>.tc1{cursor:pointer}.tmx .chev{display:inline-block;font-size:14px;color:#0b7a4b;transition:transform .2s;margin-left:6px}.tmx.open .chev{transform:rotate(180deg)}
 .tmx:not(.open)>.tpbtns,.tmx:not(.open)>.prow,.tmx:not(.open)>p.mu{display:none!important}
 .tmx .pdt{display:block;margin-top:4px;font-size:12.5px;color:#3b2f1d;font-weight:400}.tmx .tgh{font-size:12px;color:#5f6779;text-align:center;margin:-2px 0 8px}
-.blf{width:100%;display:flex;flex-direction:column;gap:8px}.blf input{padding:10px;border:1px solid #e8b8ae;border-radius:10px;font:inherit}.bteams .tsb{flex:1 1 100%}
+.blw{width:100%;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.blf{width:100%;display:flex;flex-direction:column;gap:8px}.blf input{padding:10px;border:1px solid #e8b8ae;border-radius:10px;font:inherit}.bteams .tsb{flex:1 1 100%}
 .admb{margin:10px 0}.admb h3{margin:6px 0}.admb tr.ld td{background:#e8f6ee;font-weight:700}
 .tsb{background:#e8f6ee;border:1px solid #b9dcc8;border-radius:12px;padding:8px 12px;margin:6px 0;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tsb .btn{padding:4px 10px;font-size:13px;margin:0 0 0 auto}
 .edet2{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13px;color:#3b2f1d;align-items:center}
@@ -896,6 +896,10 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
 </div></div>
 
 <input type="file" id="phc" accept="image/*" class="hide">
+<div id="tlm" class="mo hide"><div class="mdl"><div class="mdh"><h2>Enter your team name</h2><button class="pen" data-mx="tlm" title="Close">&#10005;</button></div>
+ <form id="blf" class="blf" autocomplete="off"><div class="mu">Type your team name (or login username) and your team password. After that only your team is shown on this phone and you can raise the bid. Other teams stay hidden.</div>
+ <input id="bl_u" type="text" placeholder="Team name or username" autocomplete="username"><input id="bl_p" type="password" placeholder="Team password" autocomplete="current-password">
+ <div id="bl_m" class="terr"></div><div class="btnrow" style="display:flex;gap:8px"><button type="submit" class="btn" id="bl_go">Add my team</button><button type="button" class="btn s" data-mx="tlm">Cancel</button></div></form></div></div>
 <div id="salem" class="mo hide"><div class="mdl"><div class="mdh"><h2>Confirm sale</h2><button class="pen" data-mx="salem" title="Close">&#10005;</button></div>
  <div class="smrow"><span>Player name</span><b id="smp"></b></div>
  <div class="smrow"><span>Purchased team name</span><select id="smt" style="width:55%;font-weight:bold"></select></div>
@@ -1198,7 +1202,7 @@ function orgGate(){$("alg").classList.toggle("hide",ORG);$("abody").classList.to
 function orgLogin(){var u=$("alu").value,w=$("alp").value;$("alm").textContent="Checking...";pwCheck("org",u,w,function(r){if(r===true){ORG=true;try{sessionStorage.setItem("mpl_org","1")}catch(e){}$("alp").value="";$("alu").value="";$("alus").checked=false;$("alu").type="password";$("alm").textContent="";render()}else $("alm").textContent=pwWhy(r,"Wrong user name or password.")})}
 $("alb").onclick=orgLogin;$("alp").onkeydown=function(e){if(e.key==="Enter")orgLogin()};$("alus").onchange=function(){$("alu").type=this.checked?"text":"password"};
 function needOrg(){if(ORG||ADM)return false;toast("Only the organiser can do this. Log in from the Auction menu first.");return true}
-$("lo").onclick=function(){ORG=false;SCLOG=false;try{sessionStorage.removeItem("mpl_org");sessionStorage.removeItem("mpl_sc");sessionStorage.removeItem("mpl_saleok")}catch(e){}SALEOK=false;["alu","alp","slu","slp"].forEach(function(i){$(i).value=""});$("alus").checked=false;$("alu").type="password";$("slus").checked=false;$("slu").type="password";ADMPEND="";PENDK=-1;go("act");toast("You are logged out.")};
+$("lo").onclick=function(){ORG=false;SCLOG=false;try{sessionStorage.removeItem("mpl_org");sessionStorage.removeItem("mpl_sc");sessionStorage.removeItem("mpl_saleok");sessionStorage.removeItem("mpl_beye")}catch(e){}SALEOK=false;BEYE=false;["alu","alp","slu","slp"].forEach(function(i){$(i).value=""});$("alus").checked=false;$("alu").type="password";$("slus").checked=false;$("slu").type="password";ADMPEND="";PENDK=-1;go("act");toast("You are logged out.")};
 function hist(w,i,f,t){HIST.push({t:new Date().toLocaleString(),w:w+" (slot "+(i+1)+")",f:f,to:t})}
 function histRender(){$("hist").innerHTML='<thead><tr><th>When</th><th>What</th><th>Original</th><th>Edited</th></tr></thead><tbody>'+(HIST.length?HIST.slice().reverse().map(function(h){return'<tr><td>'+esc(h.t)+'</td><td>'+esc(h.w)+'</td><td>'+esc(h.f)+'</td><td>'+esc(h.to)+'</td></tr>'}).join(""):'<tr><td colspan="4">No edits yet</td></tr>')+'</tbody>'}
 function rmTeam(i){var t=TEAMS[i],m=$("svm");
@@ -1674,9 +1678,10 @@ var _og=orgGate;orgGate=function(){_og.apply(this,arguments);tbRender();tbAdmRen
 
 var BID=null,BTEAM=-1,LASTSALE="",BWIN=5000,SMAUTO=null;
 var TSES=-1;try{var _q=sessionStorage.getItem("mpl_ts");if(_q!==null&&_q!=="")TSES=+_q}catch(e){}
-var BEYE=false;
+var BEYE=false;try{BEYE=sessionStorage.getItem("mpl_beye")==="1"}catch(e){}
+var TLASK="";
 var SALEOK=false;try{SALEOK=sessionStorage.getItem("mpl_saleok")==="1"}catch(e){}
-function canAll(){return !!(ORG||ADM)}
+function canAll(){return !!BEYE}
 function admBids(){var p=S.selected;
  if(!p||!BID)return'<h3>Current bidding</h3><p class="mu">'+(p?esc(p.name)+": no bids yet.":"No player is in the auction now.")+'</p>';
  var by={};BID.hist.forEach(function(x){var o=by[x.team]||(by[x.team]={n:0,tot:0,last:0});o.n++;o.tot+=x.inc;o.last=x.price});
@@ -1688,14 +1693,15 @@ function maxBid(t){return cnt(t)>=maxOf(t)?0:Math.max(remain(t),0)}
 function bidWhy(t){if(cnt(t)>=maxOf(t))return"Team full ("+cnt(t)+"/"+maxOf(t)+" players)";if(remain(t)<1000)return"No points left";var mb=maxBid(t);if(mb<1000)return"Not enough points for a player";if(BID&&BID.team!==t&&mb<BID.price+1000)return"Cannot outbid (max "+fmt(mb)+")";return""}
 function bidRender(){var p=S.selected;if(!p){BID=null;BTEAM=-1}else if(BID&&BID.n!==p.name){BID=null}
  $("bidbox").classList.toggle("hide",!p);$("blast").textContent=p?"":(LASTSALE||"");
- $("brow").style.display=ORG?"":"none";
- var ab=$("admbids");if(ab)ab.innerHTML=admBids();if(BEYE)$("bidadm").innerHTML=admBids();
+ $("brow").style.display=BEYE?"":"none";
+ var ab=$("admbids");if(ab)ab.innerHTML=admBids();$("bidadm").classList.toggle("hide",!BEYE);$("bidadm").innerHTML=BEYE?admBids():"";
  if(!p)return;
  var mine=!canAll()&&TSES>=0&&ACT[TSES];if(mine)BTEAM=TSES;
  $("binc").style.display=(canAll()||mine)?"":"none";
  if(BTEAM>=0&&!(ACT[BTEAM]&&!bidWhy(TEAMS[BTEAM])))BTEAM=-1;
  $("bcur").innerHTML=BID?'<div class="bl">Highest bid</div><div class="bv"><b>'+esc(BID.team)+'</b> &nbsp;'+fmt(BID.price)+' pts</div>':'<div class="bl">No bids yet</div><div class="bv">Waiting for the first team to bid</div>';
- if(!canAll()&&!mine){if(!$("blf"))$("bteams").innerHTML='<form id="blf" class="blf" autocomplete="off"><div class="mu">Add your team name (or username) and password. After that only your team shows here and you can raise the bid.</div><input id="bl_u" type="text" placeholder="Team name or username" autocomplete="username"><input id="bl_p" type="password" placeholder="Team password" autocomplete="current-password"><button type="submit" class="btn" id="bl_go">Add my team</button><div id="bl_m" class="terr"></div></form>'}
+ if(!canAll()&&!mine){$("bteams").innerHTML='<div class="blw"><div class="mu">Team names are hidden. Add your team name first, then only your team is shown and you can raise the bid.</div><button type="button" class="btn" id="bl_open">Add my team name</button></div>';
+  if(CURV==="pu"&&TLASK!==p.name){TLASK=p.name;openMo("tlm")}}
  else $("bteams").innerHTML=(mine?'<div class="tsb">&#9989; Logged in as <b>'+esc(TEAMS[TSES])+'</b><button type="button" class="btn s" id="bl_out">Log out team</button></div>':"")+TEAMS.map(function(t,i){if(!ACT[i])return"";if(mine&&i!==TSES)return"";var w=bidWhy(t),lead=BID&&BID.team===t,slots=maxOf(t)-cnt(t),left=remain(t)-(lead?BID.price:0),mbd=lead?Math.max(maxBid(t)-BID.price,0):maxBid(t);
   return'<button class="bt'+(BTEAM===i?" on":"")+(lead?" lead":"")+'" data-bt="'+i+'"'+(w&&!lead?" disabled":"")+'>'+esc(t)+(lead?'<small>Leading</small>':"")+'<small>'+(lead?'Bid '+fmt(BID.price)+' &middot; ':'')+fmt(left)+' pts left &middot; '+slots+' slot'+(slots===1?"":"s")+' left</small>'+'<small>'+(w&&!lead?esc(w):"Max bid "+fmt(mbd))+'</small></button>'}).join("")||'<div class="mu">Add teams in Final Team first.</div>';
  $("bhist").innerHTML=BID?BID.hist.slice(-5).reverse().map(function(x){return'<div>'+esc(x.team)+' raised +'+fmt(x.inc)+' &rarr; <b>'+fmt(x.price)+'</b></div>'}).join(""):"";bidTick()}
@@ -1740,16 +1746,16 @@ function bidTick(){var cd=$("bcd"),sb=$("bsold");if(!cd||!sb)return;
  cd.textContent=ORG?"Highest bid: "+BID.team+" - "+fmt(BID.price)+" pts. Click Sold to confirm the sale.":"Highest bid: "+BID.team+" - "+fmt(BID.price)+" pts. Waiting for the organiser to confirm the sale.";cd.className="bcd on";sb.disabled=false;sb.textContent="Sold to "+BID.team+" - "+fmt(BID.price)+" pts"}
 function saleCancelled(){SMQ=null}
 setInterval(bidTick,250);
-$("bteams").addEventListener("submit",function(e){e.preventDefault();var u=$("bl_u").value.trim(),w=$("bl_p").value,k=u?accKey(u):null,M=function(m){$("bl_m").textContent=m};
+$("blf").addEventListener("submit",function(e){e.preventDefault();var u=$("bl_u").value.trim(),w=$("bl_p").value,k=u?accKey(u):null,M=function(m){$("bl_m").textContent=m};
  if(!k){TEAMS.forEach(function(t,i){if(ACT[i]&&t.toLowerCase()===u.toLowerCase()&&TL["t"+i])k="t"+i})}
  if(!u||!w)return M("Enter the team name and password.");
  if(!k||k.charAt(0)!=="t"||!TL[k]||TL[k].p!==w||!ACT[+k.slice(1)])return M("Wrong team name or password.");
- TSES=+k.slice(1);try{sessionStorage.setItem("mpl_ts",String(TSES))}catch(x){}bidRender()});
-$("bteams").onclick=function(e){if(e.target.id==="bl_out"){TSES=-1;try{sessionStorage.removeItem("mpl_ts")}catch(x){}bidRender();return}var b=e.target.closest("[data-bt]");if(!b||b.disabled)return;BTEAM=+b.getAttribute("data-bt");bmsg("");bidRender()};
+ TSES=+k.slice(1);try{sessionStorage.setItem("mpl_ts",String(TSES))}catch(x){}$("bl_u").value="";$("bl_p").value="";M("");closeMo("tlm");bidRender()});
+$("bteams").onclick=function(e){if(e.target.id==="bl_open"){$("bl_m").textContent="";openMo("tlm");return}if(e.target.id==="bl_out"){TSES=-1;try{sessionStorage.removeItem("mpl_ts")}catch(x){}bidRender();return}var b=e.target.closest("[data-bt]");if(!b||b.disabled)return;BTEAM=+b.getAttribute("data-bt");bmsg("");bidRender()};
 $("binc").onclick=function(e){var b=e.target.closest("[data-inc]");if(b)placeBid(+b.getAttribute("data-inc"))};
-$("beye").onclick=function(){var d=$("bidadm");
- if(BEYE){BEYE=false;d.classList.add("hide");d.innerHTML="";return}
- askPw("Enter Admin Password","bideye",function(){BEYE=true;d.classList.remove("hide");d.innerHTML=admBids()},"Wrong password. Other teams stay hidden.")};
+$("beye").onclick=function(){
+ if(BEYE){BEYE=false;try{sessionStorage.removeItem("mpl_beye")}catch(x){}bidRender();toast("Admin view closed. Teams are hidden again.");return}
+ askPw("Enter Admin Password","bideye",function(){BEYE=true;try{sessionStorage.setItem("mpl_beye","1")}catch(x){}bidRender()},"Wrong password.")};
 $("bsold").onclick=function(){if(!BID){bmsg("No bid yet.");return}sellNow()};
 $("breset").onclick=function(){if(needOrg())return;if(!BID){bmsg("There are no bids to reset.");return}
  var go1=function(){BID=null;BTEAM=-1;bmsg("");save();bidRender();toast("Bids reset.")};
