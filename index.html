@@ -459,7 +459,7 @@ button.prow strong{color:#0b7a4b;white-space:nowrap}
 #pcard select{width:100%}.smrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e3e6ee;color:#1d2330}.smrow span{color:#667}.smrow b{font-size:18px;text-align:right}
 .blast{margin-top:10px;color:#1d8a4e;font-weight:bold}
 .bcur{background:#fff;border:2px solid #c0392b;border-radius:12px;padding:10px 12px;margin-top:12px;text-align:center}.bcur .bl{font-size:12px;color:#7a4a44}.bcur .bv{font-size:22px;color:#3a1410}
-.bcd{min-height:22px;margin-top:6px;text-align:center;font-weight:bold;color:#7a4a44}.bcd.on{color:#c0392b}
+.bcd{min-height:22px;margin-top:6px;text-align:center;font-weight:bold;color:#7a4a44}.bcd.on{color:#c0392b}.bcn{font-size:46px;line-height:1.1;margin-top:2px}.bcn.w{font-size:20px}
 .bteams{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.bt{flex:1 1 120px;padding:10px;border:2px solid #e8b8ae;border-radius:12px;background:#fff;color:#3a1410;font:inherit;font-weight:bold;cursor:pointer;text-align:center}
 .bt small{display:block;font-weight:normal;font-size:12px;color:#7a4a44}.bt.on{border-color:#c0392b;background:#fde7e2}.bt.lead{border-color:#1d8a4e}.bt:disabled{opacity:.45;cursor:not-allowed}
 .binc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}.binc .btn{margin:0;padding:14px 4px;font-size:16px;font-weight:bold}
@@ -943,6 +943,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
  <button class="btn ok" id="smok">Confirm sale</button> <button class="btn s" data-mx="salem">Cancel</button>
 </div></div>
 <div id="pp" class="mo hide"><button class="ppx" data-mx="pp" aria-label="Close">&#10005;</button><div id="ppb"></div></div>
+<div id="rdm" class="mo hide"><div class="mdl edit" style="text-align:center"><div class="mdh"><h2>Ready to confirm</h2><button class="pen" data-mx="rdm" title="Close">&#10005;</button></div><p style="font-size:20px;font-weight:bold;margin:10px 0">This player is ready to confirm</p><p class="mu" id="rdt"></p><button class="btn" data-mx="rdm">OK</button></div></div>
 <div id="lgm" class="mo hide"><div class="mdl edit"><div class="mdh"><h2 id="lgt">Team login</h2><button class="pen" data-mx="lgm" title="Close">&#10005;</button></div><div id="lgb"></div></div></div>
 <div id="tfm" class="mo hide"><div class="mdl edit"><div class="mdh"><h2 id="tft"></h2><button class="pen" data-mx="tfm" title="Close">&#10005;</button></div><div id="tfb"></div></div></div>
 <div id="toast" class="toast hide"></div>
@@ -1822,7 +1823,7 @@ function tbAdmRender(force){var el=$("tadm");if(!el)return;var u=PH["~tlogo"]||"
 $("tadm").addEventListener("click",function(e){var b=e.target.closest("[data-tx]");if(!b)return;var k=b.getAttribute("data-tx");delete PH[k==="logo"?"~tlogo":k];save();tbRender();tbAdmRender(true)});
 var _og=orgGate;orgGate=function(){_og.apply(this,arguments);tbRender();tbAdmRender();plRender()};
 
-var BID=null,BTEAM=-1,LASTSALE="",BWIN=5000,SMAUTO=null;
+var RDQ=null,BID=null,BTEAM=-1,LASTSALE="",BWIN=5000,SMAUTO=null;
 var TSES=-1,TSWARN="";try{var _ts=sessionStorage.getItem("mpl_ts");if(_ts!==null&&/^[0-9]$/.test(_ts))TSES=+_ts}catch(e){}
 function tsNeed(i){return TSES>=0&&ACT[TSES]&&TSES!==i}
 function tsSwitch(i,note){var f=TEAMS[TSES];HIST.push({t:new Date().toLocaleString(),w:"Team switch",f:f,to:TEAMS[i]+" - "+note});TSES=i;TSWARN="";try{sessionStorage.setItem("mpl_ts",String(i))}catch(e){}save()}
@@ -1857,7 +1858,6 @@ function bidRender(){var p=S.selected;if(!p){BID=null;BTEAM=-1}else if(BID&&BID.
 function placeBid(inc){var p=S.selected;if(!p)return;
  if(bidLocked()){bmsg("Close the Confirm sale window to continue bidding.");return}
  if(!canAll()){if(TSES<0||!ACT[TSES]){bmsg("Log in with your team first (Home, Final Team).");return}BTEAM=TSES}
- if(BID&&Date.now()-BID.seen<BWIN){bmsg("Wait "+Math.ceil((BWIN-(Date.now()-BID.seen))/1000)+"s - the next raise opens 5 seconds after the last one.");return}
  if(BTEAM<0){bmsg("Select the team name first, then click the amount.");return}
  var t=TEAMS[BTEAM],w=bidWhy(t);if(w){bmsg(t+": "+w+".");return}
  if(BID&&BID.team===t){bmsg(t+" is already the highest bidder. Another team must bid.");return}
@@ -1887,11 +1887,14 @@ function sellConfirm2(){var p=S.selected,b=BID,E=function(m){$("sme").textConten
 $("smok").onclick=sellConfirm;
 $("smw").addEventListener("keydown",function(e){if(e.key==="Enter")sellConfirm()});
 function bidTick(){var cd=$("bcd"),sb=$("bsold");if(!cd||!sb)return;
- var lk=!!(S.selected&&BID&&BID.n===S.selected.name&&BWIN-(Date.now()-BID.seen)>0);$("binc").querySelectorAll("button").forEach(function(b){if(b.disabled!==lk)b.disabled=lk});
- if(!S.selected||!BID||BID.n!==S.selected.name){cd.textContent="";cd.className="bcd";sb.disabled=true;sb.textContent="Sold";return}
+ var lk=false;$("binc").querySelectorAll("button").forEach(function(b){if(b.disabled!==lk)b.disabled=lk});
+ if(!S.selected||!BID||BID.n!==S.selected.name){cd.textContent="";cd.className="bcd";sb.disabled=true;sb.textContent="Sold";if(!$("rdm").classList.contains("hide"))closeMo("rdm");return}
+ var el=Date.now()-BID.seen;if(BID.q!==RDQ&&!$("rdm").classList.contains("hide"))closeMo("rdm");
+ if(el>=BWIN+3000&&el<40000&&RDQ!==BID.q&&CURV==="pu"&&$("salem").classList.contains("hide")){RDQ=BID.q;$("rdt").textContent=S.selected.name+" - "+BID.team+" - "+fmt(BID.price)+" pts";openMo("rdm")}
  var last=BID.hist.length?BID.hist[BID.hist.length-1]:null,rem=BWIN-(Date.now()-BID.seen),said=last?last.team+" increased "+fmt(last.inc)+" points (highest bid "+fmt(BID.price)+")":"";
  if(!$("salem").classList.contains("hide")&&BID.q!==SMQ){closeMo("salem");bmsg("The bid changed. Check the new bid.")}
- if(rem>0){cd.textContent=said+" - next raise opens in "+Math.ceil(rem/1000)+"s";cd.className="bcd on";sb.disabled=true;sb.textContent="Sold (wait "+Math.ceil(rem/1000)+"s)";return}
+ if(rem>0){var cn=Math.min(5,Math.floor(el/1000)+1);cd.innerHTML=esc(said)+'<div class="bcn">'+cn+'</div>';cd.className="bcd on";sb.disabled=true;sb.textContent="Sold (wait "+Math.ceil(rem/1000)+"s)";return}
+ if(el<BWIN+3000){cd.innerHTML=esc(said)+'<div class="bcn w">Going once... '+Math.ceil((BWIN+3000-el)/1000)+'</div>';cd.className="bcd on";sb.disabled=false;sb.textContent="Sold to "+BID.team+" - "+fmt(BID.price)+" pts";return}
  cd.textContent=ORG?"Highest bid: "+BID.team+" - "+fmt(BID.price)+" pts. Click Sold to confirm the sale.":"Highest bid: "+BID.team+" - "+fmt(BID.price)+" pts. Waiting for the organiser to confirm the sale.";cd.className="bcd on";sb.disabled=false;sb.textContent="Sold to "+BID.team+" - "+fmt(BID.price)+" pts"}
 function saleCancelled(){SMQ=null}
 setInterval(bidTick,250);
