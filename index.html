@@ -437,7 +437,7 @@ button.prow strong{color:#0b7a4b;white-space:nowrap}
 #tpb table{font-size:13px;color:#1d2330}
 .enr .pcw{text-align:center;margin:8px 0 12px}.pcirc{display:flex;align-items:center;justify-content:center;width:140px;height:140px;margin:0 auto;border-radius:50%;border:2px solid #0b7a4b;background:#e0f0e8;cursor:pointer;overflow:hidden;font-size:42px;color:#0b7a4b}.pcirc img{width:100%;height:100%;object-fit:cover}
 .pct{color:#0b7a4b;font-weight:bold;font-size:14px;margin-top:8px}
-.ef{position:relative;margin-top:10px}.ef i{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-style:normal;color:#5f6d66;pointer-events:none}
+.nrow{display:flex;gap:8px;align-items:flex-start}.nrow .ef{flex:1;min-width:0}.rsel{margin-top:10px;padding:14px 8px;border:1px solid #d7e0da;border-radius:14px;font-size:14px;background:#fff;max-width:150px}.cpy{margin-left:8px;padding:2px 10px;font-size:12px}.ef{position:relative;margin-top:10px}.ef i{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-style:normal;color:#5f6d66;pointer-events:none}
 .ef input,.ef select{width:100%;padding:14px 14px 14px 44px;border:1px solid #d7e0da;border-radius:14px;font-size:16px;background:#fff}
 .fe{color:#c0392b;font-size:12px;min-height:0;margin:2px 4px 0}.tsh{margin:16px 0 0;font-size:13px;letter-spacing:.8px;color:#5f6d66;font-weight:bold}
 .enb{width:100%;border-radius:99px;padding:14px;margin-top:14px;background:#0b7a4b;color:#fff;font-weight:bold}.enb:disabled{background:#e1e3e2;color:#9aa;cursor:not-allowed}
@@ -873,7 +873,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
  <div class="mu">New players wait under Auction, Player approvals, until the organiser approves them.</div>
  <div class="pcw"><label for="phf" class="pcirc" id="pcirc"><span id="pcic">&#128247;</span></label><input id="phf" type="file" accept="image/*" class="hide"><div class="pct">Add your photo (optional, max 10 MB)</div><div id="phv"></div></div>
  <div class="ef"><i>&#128222;</i><input id="nph" inputmode="numeric" maxlength="10" placeholder="Phone number (10 digits)" autocomplete="off"></div><div class="fe" id="eph"></div>
- <div class="ef"><i>&#128100;</i><input id="nn" placeholder="Player name" autocomplete="off"></div>
+ <div class="nrow"><div class="ef"><i>&#128100;</i><input id="nn" placeholder="Player name" autocomplete="off"></div><select id="nrs" class="rsel" title="Reference (optional)"><option value="">Reference: Skip</option><option value="y">Reference: Yes</option></select></div><div class="fnote" id="nrt" style="display:none"></div>
  <div class="ef"><i>&#129706;</i><input id="nad" inputmode="numeric" maxlength="12" placeholder="Aadhaar number (12 digits)" autocomplete="off"></div><div class="fe" id="ead"></div>
  <div class="ef"><i>&#128205;</i><input id="npl" maxlength="40" placeholder="Place" autocomplete="off"></div>
  <div class="ef sel"><i>&#127951;</i><select id="rl"><option value="">Skill: Batting, bowling or all-rounder</option><option>Batsman</option><option>Bowler</option><option>All Rounder</option></select></div>
@@ -889,6 +889,12 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
   <button class="btn s" id="clr">Clear all data</button></details>
 </div></div>
 
+<div id="rfm" class="mo hide"><div class="mdl"><div class="mdh"><h2>Reference</h2><button class="pen" id="rfx" title="Close">&#10005;</button></div>
+ <div class="mu">Who referred this player? Enter the reference name and phone number.</div>
+ <label>Reference name</label><input id="rfn" maxlength="40" autocomplete="off">
+ <label>Reference phone number</label><input id="rfp" inputmode="numeric" maxlength="10" autocomplete="off">
+ <div id="rfe" style="color:#c0392b;font-size:13px;margin-top:6px"></div>
+ <div class="btnrow" style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="rfs">Save reference</button><button class="btn s" id="rfc">Skip reference</button></div></div></div>
 <div id="icm" class="mo hide"><div class="mdl">
  <div class="mdh"><h2>ICON player</h2><button class="pen" data-mx="icm" title="Close">&#10005;</button></div>
  <div class="mu">ICON players go straight to Final Teams, no price.</div>
@@ -909,6 +915,8 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
  <div class="two"><div><label>Place</label><input id="eppl" maxlength="40" autocomplete="off"></div><div><label>Player type</label><select id="eprl"><option value="">Select type</option><option>Batsman</option><option>Bowler</option><option>All Rounder</option></select></div></div>
  <div class="two"><div><label>T-shirt size</label><select id="epts"><option value="">Skip</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option></select></div><div><label>T-shirt number</label><input id="eptno" inputmode="numeric" maxlength="3" autocomplete="off"></div></div>
  <label>T-shirt name</label><input id="eptn" maxlength="15" autocomplete="off">
+ <label>Reference (optional)</label><select id="eprs"><option value="">Skip</option><option value="y">Yes, add reference</option></select>
+ <div id="eprw" style="display:none"><div class="two"><div><label>Reference name</label><input id="eprn" maxlength="40" autocomplete="off"></div><div><label>Reference phone number</label><input id="eprp" inputmode="numeric" maxlength="10" autocomplete="off"></div></div></div>
  <label>Profile details</label><textarea id="epd" maxlength="300"></textarea>
  <button class="btn" id="eps">Save</button>
  <div id="epe" style="color:#c0392b;font-size:13px;margin-top:6px"></div>
@@ -943,8 +951,8 @@ var FX=[],MN=0,MAXP=10,NOTES="",HIST=[],SC={},OVN=0,MOB=0,PH={},BRAND="MPL",PEND
 var TL={};
 var ACT=[false,false,false,false,false,false,false,false,false,false];
 var S={players:[],selected:null,purchases:[],icons:[]},AV={};
-function unpack(s){return s?s.split("\n").map(function(x){var q=x.split("|");return{name:q[0],aadhar:q[1]||"",role:q[2]||"",phone:q[3]||"",status:q[4]||"",details:q[5]||"",place:q[6]||"",ts:q[7]||"",tn:q[8]||"",tno:q[9]||""}}):[]}
-function packP(){return S.players.map(function(p){return[p.name,p.aadhar||"",p.role||"",p.phone||"",p.status||"",p.details||"",p.place||"",p.ts||"",p.tn||"",p.tno||""].join("|").replace(/\|+$/,"")}).join("\n")}
+function unpack(s){return s?s.split("\n").map(function(x){var q=x.split("|");return{name:q[0],aadhar:q[1]||"",role:q[2]||"",phone:q[3]||"",status:q[4]||"",details:q[5]||"",place:q[6]||"",ts:q[7]||"",tn:q[8]||"",tno:q[9]||"",rn:q[10]||"",rp:q[11]||""}}):[]}
+function packP(){return S.players.map(function(p){return[p.name,p.aadhar||"",p.role||"",p.phone||"",p.status||"",p.details||"",p.place||"",p.ts||"",p.tn||"",p.tno||"",p.rn||"",p.rp||""].join("|").replace(/\|+$/,"")}).join("\n")}
 function pst(p){return p.status||"a"}
 try{var r3=localStorage.getItem("auction_v3"),r2=localStorage.getItem("auction_v2");
  if(r3){var o=JSON.parse(r3);S={players:unpack(o.p),selected:o.sel,purchases:o.pu,icons:o.ic||[],unsold:o.un||[]};if(o.tm&&o.tm.length===10)TEAMS=o.tm;if(o.ow&&o.ow.length===10)OWN=o.ow;if(o.fx){FX=o.fx;MN=o.mn||0}ACT=(o.ac&&o.ac.length===10)?o.ac:ACT.map(function(){return true});HIST=o.hs||[];SC=o.sc||{};NOTES=o.nt||"";OVN=o.ov||0;MOB=o.mb||0;PH=o.ph||{};TL=o.tl||{};BRAND=o.br||"MPL";TBTXT=o.tt||"";EN=o.en===0?0:1;if(o.bd>0)BUDGET=o.bd;if(o.mp>0)MAXP=o.mp;}
@@ -1075,7 +1083,7 @@ function addNames(rows,photo,x){var role=$("rl").value,msgEl=$("msg");
    for(q=0;q<rm.length;q++){nn2=name+" "+rm[q];if(!seen[nn2.toLowerCase()])break}
    if(q>=rm.length){errs.push(name+": too many players with this name");return}
    dupn.push(name+" was added as "+nn2+" (a player named "+name+" already exists). You can change the name with Edit.");name=nn2}
-  seen[name.toLowerCase()]=1;S.players.push({name:name,aadhar:x?x.aadhar:"",role:role,phone:x?x.phone:"",details:x?x.details:"",place:x?x.place||"":"",ts:x?x.ts||"":"",tn:x?x.tn||"":"",tno:x?x.tno||"":"",status:"p"});if(photo)PH[pk(name)]=photo;ok++});
+  seen[name.toLowerCase()]=1;S.players.push({name:name,aadhar:x?x.aadhar:"",role:role,phone:x?x.phone:"",details:x?x.details:"",place:x?x.place||"":"",ts:x?x.ts||"":"",tn:x?x.tn||"":"",tno:x?x.tno||"":"",rn:x?x.rn||"":"",rp:x?x.rp||"":"",status:"p"});if(photo)PH[pk(name)]=photo;ok++});
  var saved=save();render();
  if(saved){msgEl.className=errs.length?"":"ok";msgEl.textContent=(ok?"Added "+ok+" player(s). Waiting for approval in the Action tab."+(dupn.length?"\n"+dupn.join("\n"):""):"")+(errs.length?(ok?"\n":"")+"Not added ("+errs.length+"):\n"+errs.slice(0,10).join("\n")+(errs.length>10?"\n...and "+(errs.length-10)+" more":""):"")}
  return errs.length===0}
@@ -1091,20 +1099,21 @@ $("nph").addEventListener("input",function(){var l=this.value.length;$("eph").te
 $("nad").addEventListener("input",function(){var l=this.value.length;$("ead").textContent=l&&l<12?"Aadhaar number needs exactly 12 digits ("+l+" entered).":""});
 $("phc").onchange=function(){var f=this.files&&this.files[0];if(!f||PHT<0||!S.players[PHT])return;var nm=S.players[PHT].name;readPhoto(f,function(u){if(u){PH[pk(nm)]=u;save();render()}$("phc").value=""})};
 function cleanPhone(v){var d=String(v||"").replace(/\D/g,"");if(d.length===12&&d.indexOf("91")===0)d=d.slice(2);else if(d.length===11&&d.charAt(0)==="0")d=d.slice(1);return d}
-function clearAdd(){["nn","nph","nad","npl","ntn","ntno","ta"].forEach(function(i){$(i).value=""});$("rl").value="";$("nts").value="";PHTMP="";$("phf").value="";$("pcirc").innerHTML='<span id="pcic">&#128247;</span>';$("phv").innerHTML="";$("eph").textContent=$("ead").textContent="";enrState()}
+var RFN="",RFP="";function rfShow(){var t=$("nrt");if(RFN){t.style.display="";t.textContent="Reference: "+RFN+" - "+RFP}else{t.style.display="none";t.textContent=""}$("nrs").value=RFN?"y":""}
+function clearAdd(){RFN=RFP="";$("nrs").value="";$("nrt").style.display="none";["nn","nph","nad","npl","ntn","ntno","ta"].forEach(function(i){$(i).value=""});$("rl").value="";$("nts").value="";PHTMP="";$("phf").value="";$("pcirc").innerHTML='<span id="pcic">&#128247;</span>';$("phv").innerHTML="";$("eph").textContent=$("ead").textContent="";enrState()}
 $("add1").onclick=function(){var m=$("msg"),ph=$("nph").value.replace(/\D/g,""),ad=$("nad").value.replace(/\D/g,""),cl=function(x){return $(x).value.replace(/[|\r\n]+/g," ").trim().replace(/\s+/g," ")},pl=cl("npl");m.className="";
  if(ph.length!==10){m.textContent="Phone number must be exactly 10 digits.";return}
  if(!cl("nn")){m.textContent="Enter the player name.";return}
  if(ad.length!==12){m.textContent="Aadhaar number must be exactly 12 digits.";return}
  if(!pl){m.textContent="Enter the place.";return}
- if(addNames([$("nn").value],PHTMP,{phone:ph,aadhar:ad,details:"",place:pl,ts:$("nts").value,tn:cl("ntn"),tno:$("ntno").value.replace(/\D/g,"")})){clearAdd();closeMo("apm");toast("Player added. Approve or reject it in the Action tab.")}};
+ if(addNames([$("nn").value],PHTMP,{phone:ph,aadhar:ad,details:"",place:pl,ts:$("nts").value,tn:cl("ntn"),tno:$("ntno").value.replace(/\D/g,""),rn:RFN,rp:RFP})){clearAdd();closeMo("apm");toast("Player added. Approve or reject it in the Action tab.")}};
 $("add").onclick=function(){var rows=$("ta").value.split("\n").map(function(l){return l.trim().replace(/\s*[-,;|]\s*\d[\d\s-]*$/,"")}).filter(Boolean);if(addNames(rows,"")){$("ta").value="";closeMo("apm");toast("Players added. Approve or reject them in the Action tab.")}};
 $("aq").oninput=render;
 $("aq").onfocus=function(){AF=true;render()};
 $("aq").onblur=function(){setTimeout(function(){AF=false;render()},250)};
 var PHT=-1;
 function plPop(i){var p=S.players[i];if(!p)return;var u=PH[pk(p.name)],sh=[p.tn?String(p.tn).toUpperCase():"",p.tno?"#"+p.tno:"",p.ts||""].filter(Boolean).join(" \u00b7 ");
- $("ppb").innerHTML='<div class="ppimg">'+(u?'<img src="'+u+'" alt="">':'<span>'+esc(p.name.charAt(0).toUpperCase())+'</span>')+'</div><div class="ppc"><b class="pno">#'+(i+1)+'</b><h2>'+esc(p.name)+'</h2><div><em>'+esc(p.role||"-")+'</em>'+(p.place?' <span class="pchip">&#128205; '+esc(p.place)+'</span>':"")+'</div>'+(sh?'<p>&#128085; '+esc(sh)+'</p>':"")+(ORG?'<dl class="kv" style="margin-top:8px"><dt>Phone</dt><dd>'+esc(fp(p))+'</dd><dt>Aadhaar</dt><dd>'+esc(fa(p.aadhar))+'</dd></dl>':"")+'</div>';openMo("pp")}
+ $("ppb").innerHTML='<div class="ppimg">'+(u?'<img src="'+u+'" alt="">':'<span>'+esc(p.name.charAt(0).toUpperCase())+'</span>')+'</div><div class="ppc"><b class="pno">#'+(i+1)+'</b><h2>'+esc(p.name)+'</h2><div><em>'+esc(p.role||"-")+'</em>'+(p.place?' <span class="pchip">&#128205; '+esc(p.place)+'</span>':"")+'</div>'+(sh?'<p>&#128085; '+esc(sh)+'</p>':"")+(ORG?'<dl class="kv" style="margin-top:8px"><dt>Phone</dt><dd>'+esc(fp(p))+'</dd><dt>Aadhaar</dt><dd>'+esc(fa(p.aadhar))+'</dd></dl>':"")+(ORG&&p.phone?'<button type="button" class="btn s cpy" data-cpy="'+esc(p.phone)+'">Copy player number</button>':"")+(ORG&&p.rp?'<dl class="kv" style="margin-top:8px"><dt>Reference</dt><dd>'+esc(p.rn||"-")+'</dd><dt>Reference no.</dt><dd>'+esc(p.rp)+'</dd></dl><button type="button" class="btn s cpy" data-cpy="'+esc(p.rp)+'">Copy reference number</button>':"")+'</div>';openMo("pp")}
 $("plgrid").onclick=function(e){var epb=e.target.getAttribute("data-ep");if(epb!==null){openEdit(+epb);return}var cd=e.target.closest?e.target.closest("[data-pi]"):null;if(cd&&e.target.getAttribute("data-ph")===null&&e.target.getAttribute("data-r")===null){plPop(+cd.getAttribute("data-pi"));return}var se=e.target.getAttribute("data-sel");if(se!==null){pick(+se);return}var ph=e.target.getAttribute("data-ph");if(ph!==null){var pi=+ph;PHT=pi;$("phc").click();return}var r=e.target.getAttribute("data-r");if(r===null)return;var p=S.players[+r];
  askPw("Enter the organiser password to remove "+p.name,"player",function(){var i=S.players.indexOf(p);if(i<0)return;if(S.selected&&same(p,S.selected))S.selected=null;S.players.splice(i,1);save();render()},"Only the organiser can remove players.")};
 $("ag").onclick=function(e){var li=e.target.closest("li");if(li&&li.hasAttribute("data-i"))pick(+li.getAttribute("data-i"))};
@@ -2103,7 +2112,7 @@ $("addbtn").onclick=function(){if(!EN){toast("Enrolment is off. Ask your Admin t
 document.addEventListener("click",function(e){var t=e.target,x=t.closest?t.closest("[data-mx]"):null;if(x){var mid=x.getAttribute("data-mx");closeMo(mid);if(mid==="salem")saleCancelled();return}if(t.classList&&t.classList.contains("mo")){t.classList.add("hide");if(t.id==="salem")saleCancelled()}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")["apm","icm","epm"].forEach(closeMo)});
 var EPI=-1,EPPH="";
-function openEdit(i){var p=S.players[i];if(!p)return;EPI=i;EPPH="";$("epf").value="";$("epn").textContent="#"+(i+1)+" "+p.name;$("epnm").value=p.name;$("epp").value=p.phone||"";$("epa").value=p.aadhar||"";$("epa").readOnly=!!p.aadhar;$("epal").textContent=p.aadhar?"Aadhaar is locked once saved.":"";
+function openEdit(i){var p=S.players[i];if(!p)return;EPI=i;EPPH="";$("epf").value="";$("epn").textContent="#"+(i+1)+" "+p.name;$("epnm").value=p.name;$("epp").value=p.phone||"";$("epa").value=p.aadhar||"";$("epa").readOnly=!!p.aadhar;$("eprs").value=(p.rn||p.rp)?"y":"";$("eprw").style.display=(p.rn||p.rp)?"":"none";$("eprn").value=p.rn||"";$("eprp").value=p.rp||"";$("epal").textContent=p.aadhar?"Aadhaar is locked once saved.":"";
  $("eppl").value=p.place||"";$("eprl").value=p.role||"";$("epts").value=p.ts||"";$("eptn").value=p.tn||"";$("eptno").value=p.tno||"";$("epd").value=p.details||"";$("epe").textContent="";
  var u=PH[pk(p.name)];$("epimg").innerHTML=u?'<img src="'+u+'" alt="">':'<span>&#128247;</span>';openMo("epm")}
 $("epf").onchange=function(){var f=this.files&&this.files[0];if(!f)return;if(f.size>10*1024*1024){$("epe").textContent="Photo is larger than 10 MB. Choose a smaller one.";this.value="";return}
@@ -2122,11 +2131,21 @@ $("eps").onclick=function(){var p=S.players[EPI],e=$("epe");if(!p)return;var cl=
  if(ph&&ph.length!==10){e.textContent="Phone number must be exactly 10 digits.";return}
  if(ad&&ad.length!==12){e.textContent="Aadhaar number must be exactly 12 digits.";return}
  if(ad&&!p.aadhar&&S.players.some(function(x){return x!==p&&x.aadhar===ad})){e.textContent="This Aadhaar number already belongs to another player.";return}
- if(nm!==old)renamePlayer(old,nm);
+ var rn="",rp="";if($("eprs").value==="y"){rn=cl("eprn");rp=$("eprp").value.trim()?cleanPhone($("eprp").value):"";if(rn.length<2){e.textContent="Enter the reference name, or choose Skip.";return}if(rp.length!==10){e.textContent="Reference phone number must be exactly 10 digits.";return}}
+ if(nm!==old)renamePlayer(old,nm);p.rn=rn;p.rp=rp;
  p.phone=ph;p.aadhar=ad;p.details=cl("epd");p.place=cl("eppl");p.role=$("eprl").value||p.role||"";p.ts=$("epts").value;p.tn=cl("eptn");p.tno=$("eptno").value.replace(/\D/g,"");
  S.purchases.concat(S.icons||[]).forEach(function(x){if(x.name===p.name&&p.role)x.role=p.role});
  if(EPPH)PH[pk(p.name)]=EPPH;
  save();closeMo("epm");render();toast("Details saved for "+p.name+".")};
+$("nrs").onchange=function(){if(this.value==="y"){$("rfn").value=RFN;$("rfp").value=RFP;$("rfe").textContent="";openMo("rfm")}else{RFN=RFP="";rfShow()}};
+$("rfs").onclick=function(){var n=$("rfn").value.replace(/[|\r\n]+/g," ").trim().replace(/\s+/g," "),ph=cleanPhone($("rfp").value);if(n.length<2){$("rfe").textContent="Enter the reference name.";return}if(ph.length!==10){$("rfe").textContent="Reference phone number must be exactly 10 digits.";return}RFN=n;RFP=ph;closeMo("rfm");rfShow()};
+$("rfc").onclick=function(){RFN=RFP="";closeMo("rfm");rfShow()};
+$("rfx").onclick=function(){closeMo("rfm");rfShow()};
+function cpy(t,b){var done=function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o},1200)};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){cpyOld(t);done()});return}}catch(e){}cpyOld(t);done()}
+function cpyOld(t){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a)}
+document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-cpy]"):null;if(b){e.preventDefault();cpy(b.getAttribute("data-cpy"),b)}});
+$("eprs").onchange=function(){$("eprw").style.display=this.value==="y"?"":"none"};
 $("pgback").onclick=function(){go("p")};
 $("plgo").onclick=function(){go("el")};
 $("brandt").onclick=function(){go("p")};
