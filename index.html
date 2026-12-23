@@ -684,7 +684,7 @@ table{font-size:13px}
 <button id="splx" type="button">Skip &#8250;</button>
 <div class="spmain"><div class="spscene" id="spsc"><svg class="spst" viewBox="0 0 200 230"><defs><linearGradient id="spw" x1="0" x2="1"><stop offset="0" stop-color="#f3d6a0"/><stop offset=".5" stop-color="#d9a55a"/><stop offset="1" stop-color="#a8702b"/></linearGradient></defs><ellipse cx="100" cy="226" rx="86" ry="7" fill="rgba(0,0,0,.45)"/><rect class="stp" x="45" y="30" width="18" height="196" rx="9" fill="url(#spw)"/><rect class="stp" x="85" y="30" width="18" height="196" rx="9" fill="url(#spw)"/><rect class="stp" x="125" y="30" width="18" height="196" rx="9" fill="url(#spw)"/><rect class="bl1" x="48" y="20" width="46" height="8" rx="4" fill="#f3d6a0"/><rect class="bl2" x="96" y="20" width="46" height="8" rx="4" fill="#f3d6a0"/></svg><div class="spball"></div></div>
 <img id="splg" class="splg" alt="" style="display:none"><div class="spbig" id="spbig">MPL</div><div class="spsub" id="spsub">Player Auction</div><div class="sptag">Cricket Championship</div></div>
-<div class="spfl"></div><div class="sphint">Tap anywhere to skip</div></div>
+<div class="spfl"></div><div class="sphint">&#128266; Tap anywhere for sound / to skip</div></div>
 <script>(function(){var s=document.getElementById("spl");if(!s)return;
 try{if(sessionStorage.getItem("mpl_spl")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){s.remove();return}sessionStorage.setItem("mpl_spl","1")}catch(e){}
 try{var o=JSON.parse(localStorage.getItem("auction_v3")||"{}"),b=document.getElementById("spbig"),u=document.getElementById("spsub"),g=document.getElementById("splg");
@@ -761,7 +761,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
  <div class="bar"><button class="btn dl" data-dl="a">Download Purchases</button></div>
  <div class="card" id="aset"><h2>Auction settings</h2><div class="mu">These apply to every team. Change them here only (not in Final Team).</div>
   <div class="aset2"><div><label>Total points budget (per team)</label><input id="abud" type="number" min="1" step="1000"></div><div><label>Max players (per team)</label><input id="amaxp" type="number" min="1" step="1"></div></div>
-  <button class="btn ok" id="aseto">Save settings</button><div id="asetm" class="mu"></div></div>
+  <div id="asetc" class="tsb" style="margin:8px 0;line-height:1.5"></div><button class="btn ok" id="aseto">Save settings</button><div id="asetm" class="mu"></div></div>
 <div class="card" id="tadm"></div>
  <div class="card" id="clrall"><h2>Clear all data</h2><div class="mu">Deletes every player, purchase, ICON player, team name and owner, match, score, photo and team login. The tournament banner, budget and max players stay. Needs the same password as Clear all data in Enrolled players.</div><button class="btn rej" id="clrallb">Clear all data</button><div id="clrallm" class="mu" style="margin-top:6px"></div></div>
  <div class="ag2">
@@ -1154,7 +1154,12 @@ $("pt").onclick=function(e){var t=e.target,ed=t.getAttribute("data-e"),sv=t.getA
   if(spent(p.team)-Number(p.price)+(+v)>BUDGET){m.textContent=p.team+" does not have enough points. It would be "+fmt(spent(p.team)-Number(p.price)+(+v))+" of "+fmt(BUDGET)+".";return}
   p.price=+v;EDP=-1;m.textContent="";save();render();return}
  var u=t.getAttribute("data-u");if(u===null)return;askPw("Enter password to undo this purchase","undo",function(){S.purchases.splice(+u,1);save();render()})};
-function setFill(){var a=$("abud"),b=$("amaxp");if(document.activeElement!==a)a.value=BUDGET;if(document.activeElement!==b)b.value=MAXP}
+function setCalc(){var el=$("asetc");if(!el)return;var ap=0,pe=0,rj=0;S.players.forEach(function(p){var t=pst(p);if(t==="r")rj++;else if(t==="p")pe++;else ap++});var n=ap+pe,ic=(S.icons||[]).length,tm=ACT.filter(Boolean).length,pool=Math.max(n-ic,0);
+ var h='<b>Players for the auction (calculated)</b><div>Enrolled: <b>'+S.players.length+'</b> &middot; Approved <b>'+ap+'</b> + Pending <b>'+pe+'</b> = <b>'+n+'</b> counted &middot; Rejected <b>'+rj+'</b> (not counted)</div>';
+ if(ic)h+='<div>ICON players already added to teams: <b>'+ic+'</b> &rarr; players left for auction: <b>'+pool+'</b></div>';
+ if(tm>0){var per=n/tm,pp=pool/tm;h+='<div>Teams: <b>'+tm+'</b> &rarr; <b>'+n+' &divide; '+tm+' = '+(Math.round(per*10)/10)+'</b> players per team'+(ic?' (auction only: '+pool+' &divide; '+tm+' = '+(Math.round(pp*10)/10)+')':'')+'</div><div>Enter Max players: <b>'+Math.ceil(pp)+'</b> (rounded up'+(ic?', after ICON players':'')+')</div>'}else h+='<div>Add teams in Final Team to see players per team.</div>';
+ el.innerHTML=h}
+function setFill(){setCalc();var a=$("abud"),b=$("amaxp");if(document.activeElement!==a)a.value=BUDGET;if(document.activeElement!==b)b.value=MAXP}
 $("aseto").onclick=function(){var b=+$("abud").value,m=+$("amaxp").value,E=function(x){$("asetm").style.color="#c0392b";$("asetm").textContent=x},hi=0,hc=0;
  if(needOrg())return;
  if(!(b>=1000)||b%1!==0)return E("Enter a total points budget of at least 1,000.");
@@ -2147,7 +2152,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.a
 
 /* ===== profile, action page, modals ===== */
 function curP(){var s=S.selected;if(!s)return null;for(var i=0;i<S.players.length;i++)if(same(S.players[i],s))return S.players[i];return s}
-function profHtml(p){return'<div class="aprof"><div class="prof-img">'+avh(p.name,true)+'</div><div class="ainfo"><div class="an1">'+esc(p.name)+'</div><span class="chip">'+esc(p.role||"-")+'</span><dl class="kv"><dt>Phone</dt><dd>'+esc(fp(p))+'</dd><dt>Aadhaar</dt><dd>'+esc(fa(p.aadhar))+'</dd><dt>Place</dt><dd>'+esc(p.place||"-")+'</dd>'+((p.tn||p.tno||p.ts)?'<dt>T-shirt</dt><dd>'+esc([p.tn?String(p.tn).toUpperCase():"",p.tno?"#"+p.tno:"",p.ts||""].filter(Boolean).join(" \u00b7 "))+'</dd>':"")+'</dl></div></div><div class="adl" style="margin-top:12px">Profile details</div><div class="adet">'+(p.details?esc(p.details):"No details added.")+'</div>'}
+function profHtml(p){return'<div class="aprof"><div class="prof-img">'+avh(p.name,true)+'</div><div class="ainfo"><div class="an1">'+esc(p.name)+'</div><span class="chip">'+esc(p.role||"-")+'</span><dl class="kv"><dt>Phone</dt><dd>'+esc(fp(p))+'</dd><dt>Aadhaar</dt><dd>'+esc(fa(p.aadhar))+'</dd><dt>Place</dt><dd>'+esc(p.place||"-")+'</dd>'+(ORG?'<dt>Reference</dt><dd>'+((p.rn||p.rp)?esc((p.rn||"-")+(p.rp?" - "+p.rp:"")):"Not given")+'</dd>':"")+((p.tn||p.tno||p.ts)?'<dt>T-shirt</dt><dd>'+esc([p.tn?String(p.tn).toUpperCase():"",p.tno?"#"+p.tno:"",p.ts||""].filter(Boolean).join(" \u00b7 "))+'</dd>':"")+'</dl></div></div><div class="adl" style="margin-top:12px">Profile details</div><div class="adet">'+(p.details?esc(p.details):"No details added.")+'</div>'}
 function profRender(){var p=curP();$("aprof").innerHTML=p?profHtml(p):'<div class="mu">No player is in the auction right now.</div>';$("unsel").style.display=(p&&ORG)?"":"none"}
 var AFIL="p",ACTN=24;
 function actRender(){var c={a:0,p:0,r:0};S.players.forEach(function(p){c[pst(p)]++});
@@ -2160,7 +2165,7 @@ function actRender(){var c={a:0,p:0,r:0};S.players.forEach(function(p){c[pst(p)]
  $("actlist").innerHTML=ids.slice(0,ACTN).map(function(i){var p=S.players[i],ps=pst(p),b="";
   if(ORG)b=(ps!=="a"?'<button class="btn ok" data-ap="'+i+'">Approve</button>':'')+(ps!=="r"?'<button class="btn rej" data-rj="'+i+'">Reject</button>':'')+'<button class="btn s" data-pe="'+i+'">Edit details</button>';
   else b='<div class="mu">Only the organiser can approve or reject players.</div>';
-  return'<div class="acard"><div class="achead"><div class="prof-img">'+avh(p.name,true)+'</div><div class="ainfo"><div class="an1">'+esc(p.name)+'</div><span class="chip st-'+ps+'">'+LB[ps]+'</span> <span class="chip">'+esc(p.role||"-")+'</span><dl class="kv"><dt>Phone</dt><dd>'+esc(fp(p))+'</dd><dt>Aadhaar</dt><dd>'+esc(fa(p.aadhar))+'</dd></dl></div></div><div class="adl">Player details</div><div class="adet">'+(p.details?esc(p.details):"No details added.")+'</div><div class="abtns">'+b+'</div></div>'}).join("")||'<div class="aempty">'+(AFIL==="p"?"No players are waiting for approval.":(AFIL==="a"?"No approved players yet.":"No rejected players."))+'</div>';
+  return'<div class="acard"><div class="achead"><div class="prof-img">'+avh(p.name,true)+'</div><div class="ainfo"><div class="an1">'+esc(p.name)+'</div><span class="chip st-'+ps+'">'+LB[ps]+'</span> <span class="chip">'+esc(p.role||"-")+'</span><dl class="kv"><dt>Phone</dt><dd>'+esc(fp(p))+'</dd><dt>Aadhaar</dt><dd>'+esc(fa(p.aadhar))+'</dd><dt>Place</dt><dd>'+esc(p.place||"-")+'</dd>'+(ORG?'<dt>Reference</dt><dd>'+((p.rn||p.rp)?esc((p.rn||"-")+(p.rp?" - "+p.rp:"")):"Not given")+'</dd>':"")+'</dl></div></div><div class="adl">Player details</div><div class="adet">'+(p.details?esc(p.details):"No details added.")+'</div><div class="abtns">'+b+'</div></div>'}).join("")||'<div class="aempty">'+(AFIL==="p"?"No players are waiting for approval.":(AFIL==="a"?"No approved players yet.":"No rejected players."))+'</div>';
  $("actmore").style.display=ids.length>ACTN?"inline-block":"none"}
 $("actf").onclick=function(e){var f=e.target.getAttribute("data-af");if(f){AFIL=f;ACTN=24;actRender()}};
 $("actmore").onclick=function(){ACTN+=24;actRender()};
@@ -2265,6 +2270,15 @@ function purchaseFx(p){var e=$("cel");if(!e){e=document.createElement("div");e.i
  clearTimeout(CELT);CELT=setTimeout(celHide,6000);crackers(10,550);sndCoins()}
 function celCheck(){var n=S.purchases.length;if(CEL.n<0){CEL.n=n;return}
  if(n>CEL.n&&CEL.ready&&n-CEL.n<=2)purchaseFx(S.purchases[n-1]);CEL.n=n}
+var INTRO=false,T0=Date.now();try{if(sessionStorage.getItem("mpl_intro"))INTRO=true}catch(e){}
+function sndIntro(a){try{var t=a.currentTime;
+ var s=a.createBufferSource();s.buffer=noiseBuf(a,.1);var bp=a.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2600;bp.Q.value=.9;var g=a.createGain();g.gain.setValueAtTime(1.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);s.connect(bp);bp.connect(g);g.connect(a.destination);s.start(t);
+ var o=a.createOscillator(),g2=a.createGain();o.type="sine";o.frequency.setValueAtTime(240,t);o.frequency.exponentialRampToValueAtTime(65,t+.14);g2.gain.setValueAtTime(1,t);g2.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g2);g2.connect(a.destination);o.start(t);o.stop(t+.22);
+ [[700,.5],[1500,.35],[2600,.18]].forEach(function(l){var c=a.createBufferSource();c.buffer=noiseBuf(a,2.3);var f=a.createBiquadFilter();f.type="bandpass";f.frequency.value=l[0];f.Q.value=.7;var gg=a.createGain();gg.gain.setValueAtTime(.0001,t+.15);gg.gain.linearRampToValueAtTime(l[1],t+.6);gg.gain.setValueAtTime(l[1],t+1.5);gg.gain.exponentialRampToValueAtTime(.001,t+2.3);c.connect(f);f.connect(gg);gg.connect(a.destination);c.start(t+.15)})}catch(e){}}
+function introTry(){if(INTRO||!SND||Date.now()-T0>20000)return;var a=acx();if(!a)return;var go=function(){if(INTRO)return;INTRO=true;try{sessionStorage.setItem("mpl_intro","1")}catch(e){}sndIntro(a)};
+ if(a.state==="running")go();else if(a.resume){try{a.resume().then(function(){if(a.state==="running")go()}).catch(function(){})}catch(e){}}}
+["pointerdown","keydown","touchstart","click"].forEach(function(ev){document.addEventListener(ev,introTry,{passive:true})});
+setTimeout(introTry,400);
 function sndLabel(){$("snd").innerHTML=SND?"&#128266;":"&#128263;"}
 $("snd").onclick=function(){SND=!SND;try{localStorage.setItem("mpl_snd",SND?"1":"0")}catch(e){}sndLabel();if(SND){var a=acx();if(a)sndCoin(a.currentTime)}toast(SND?"Sound ON":"Sound OFF")};
 sndLabel();
