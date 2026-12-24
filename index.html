@@ -459,7 +459,7 @@ button.prow strong{color:#0b7a4b;white-space:nowrap}
 #pcard select{width:100%}.smrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e3e6ee;color:#1d2330}.smrow span{color:#667}.smrow b{font-size:18px;text-align:right}
 .blast{margin-top:10px;color:#1d8a4e;font-weight:bold}
 .bcur{background:#fff;border:2px solid #c0392b;border-radius:12px;padding:10px 12px;margin-top:12px;text-align:center}.bcur .bl{font-size:12px;color:#7a4a44}.bcur .bv{font-size:22px;color:#3a1410}
-.bcd{min-height:22px;margin-top:6px;text-align:center;font-weight:bold;color:#7a4a44}.bcd.on{color:#c0392b}.putabs{display:flex;gap:6px;margin:0 0 10px}.putabs button{flex:1;border:1px solid #16306e;background:#fff;color:#16306e;border-radius:10px;padding:9px 4px;font-weight:bold;cursor:pointer}.putabs button.on{background:#16306e;color:#fff}.ptt{margin:10px 0 4px;font-weight:bold}.ptr{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #eadad5;font-size:14px}.spn{font-size:56px;font-weight:bold;color:#c0392b;line-height:1.1}.tlgo{position:fixed;top:8px;right:8px;z-index:55;background:#c0392b;color:#fff;border:0;border-radius:99px;padding:7px 14px;font-weight:bold;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}.tlgo.hide{display:none}.bcn{font-size:46px;line-height:1.1;margin-top:2px}.bcn.w{font-size:20px}
+.bcd{min-height:22px;margin-top:6px;text-align:center;font-weight:bold;color:#7a4a44}.bcd.on{color:#c0392b}.putabs{display:flex;gap:6px;margin:0 0 10px}.putabs button{flex:1;border:1px solid #16306e;background:#fff;color:#16306e;border-radius:10px;padding:9px 4px;font-weight:bold;cursor:pointer}.putabs button.on{background:#16306e;color:#fff}.pth{padding:12px 6px;font-weight:bold;cursor:pointer;border-top:1px solid #eadad5;text-align:left}.ptb{padding:0 6px 8px 22px}#ptm h2{margin-bottom:6px}.ptr{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #eadad5;font-size:14px}.spn{font-size:56px;font-weight:bold;color:#c0392b;line-height:1.1}.tlgo{position:fixed;top:8px;right:8px;z-index:55;background:#c0392b;color:#fff;border:0;border-radius:99px;padding:7px 14px;font-weight:bold;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}.tlgo.hide{display:none}.bcn{font-size:46px;line-height:1.1;margin-top:2px}.bcn.w{font-size:20px}
 .bteams{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.bt{flex:1 1 120px;padding:10px;border:2px solid #e8b8ae;border-radius:12px;background:#fff;color:#3a1410;font:inherit;font-weight:bold;cursor:pointer;text-align:center}
 .bt small{display:block;font-weight:normal;font-size:12px;color:#7a4a44}.bt.on{border-color:#c0392b;background:#fde7e2}.bt.lead{border-color:#1d8a4e}.bt:disabled{opacity:.45;cursor:not-allowed}
 .binc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}.binc .btn{margin:0;padding:14px 4px;font-size:16px;font-weight:bold}
@@ -783,7 +783,6 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
 <section id="pu" class="hide">
  <div style="max-width:620px;margin:0 auto">
    <div class="card hide" id="spbox" style="text-align:center"></div>
-   <div id="putabs" class="putabs"><button type="button" data-put="b" class="on">Buy player</button><button type="button" data-put="t">Team players</button><button type="button" data-put="u">Unsold</button></div>
    <div id="putb">
    <div class="card hide" id="puoff" style="text-align:center;padding:48px 14px;font-size:20px;font-weight:bold;color:#7a1d1d">You cannot purchase the player.<br>Enrolment is turned off.</div>
    <div class="card" id="pcard"><h2>Purchase player</h2><div id="bidadm" class="admb hide"></div>
@@ -800,8 +799,8 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
     </div>
    </div>
    </div>
-   <div class="card hide" id="ptm"></div>
-   <div class="card hide" id="pun"></div>
+   <div class="card" id="ptm"></div>
+   <div class="card" id="pun"></div>
  </div>
 </section>
 
@@ -1065,12 +1064,13 @@ function render(){
  $("cnt").textContent=S.players.length+" players, "+a.length+" in the auction pool"+(parts.length?" ("+parts.join(", ")+")":"");
  profRender();bidRender();
  var aq=$("aq").value.trim().toLowerCase();
- var am=a.filter(function(i){return match(S.players[i],aq)});
+ var qn=/^#?\s*\d+$/.test(aq)?+aq.replace(/\D/g,""):0;var am=a.filter(function(i){return qn?i+1===qn:match(S.players[i],aq)});
  vset("ag",am,rowSel);$("ag").style.display=am.length?"block":"none";
  $("apc").textContent=a.length;unsRender();
- $("agn").textContent=am.length?"":(a.length?"No player matches this search.":"No approved players waiting. Approve players under Player approvals above.");
+ var qp=qn&&S.players[qn-1],qw="";if(qp&&!am.length){var qs=pst(qp);qw="#"+qn+" "+qp.name+" is not in the auction pool: "+(qs==="p"?"Pending approval.":qs==="r"?"Rejected.":S.purchases.some(function(x){return x.name===qp.name})?"already sold.":(S.icons||[]).some(function(x){return x.name===qp.name})?"ICON player.":S.selected&&same(qp,S.selected)?"already selected in the Auction.":"not available.")}
+ $("agn").textContent=am.length?"":(qw||(a.length?"No player matches this search.":"No approved players waiting. Approve players under Player approvals above."));
  $("alc").textContent=S.players.length;
- plRender();etRender();actRender();ptRender();putShow();spRender();
+ plRender();etRender();actRender();ptRender();spRender();
  $("pt").innerHTML=S.purchases.map(function(p,i){return"<tr><td>"+(i+1)+"</td><td>"+avh(p.name)+esc(p.name)+"</td><td>"+esc(p.team)+"</td><td>"+(EDP===i?'<input id="pe" class="pin" type="number" min="1" step="1" value="'+esc(EDV)+'"> <button class="btn psv" data-sv="'+i+'">Save</button> <button class="btn s psv" data-cx="1">Cancel</button>':fmt(p.price)+' <button class="pen" data-e="'+i+'" title="Edit price">&#9998;</button>')+'</td><td><button class="btn s" style="margin:0" data-u="'+i+'">Undo</button></td></tr>'}).join("")||'<tr><td colspan="5" class="mu">No purchases yet</td></tr>';
  $("tm").innerHTML=TEAMS.map(function(t,ti){if(!ACT[ti])return"";
   var l=S.purchases.filter(function(p){return p.team===t}),ics=(S.icons||[]).filter(function(x){return x.team===t}),rc={"Batsman":0,"Bowler":0,"All Rounder":0};
@@ -1913,14 +1913,14 @@ $("smok").onclick=sellConfirm;
 $("smw").addEventListener("keydown",function(e){if(e.key==="Enter")sellConfirm()});
 var SPIN=null,PUT="b";try{SPIN=JSON.parse(localStorage.getItem("mpl_spin")||"null")}catch(e){}
 function spRender(){var b=$("spbox");if(!b)return;if(!SPIN){b.classList.add("hide");return}var p=S.players[SPIN.r-1],sold=p&&S.purchases.some(function(x){return x.name===p.name});b.classList.remove("hide");b.innerHTML='<div class="mu2">&#127922; Spin number (out of '+SPIN.total+')</div><div class="spn">'+SPIN.r+'</div>'+(p?'<div style="font-weight:bold;font-size:18px">'+esc(p.name)+' <span class="mu2">'+esc(p.role||"")+'</span></div>'+(sold?'<div class="mu2">Already sold</div>':""):"")}
+var PTO={};
 function ptRender(){var t=$("ptm"),u=$("pun");if(!t||!u)return;var h='<h2>Team players <span class="mu2">(view only)</span></h2>',any=false;
- for(var i=0;i<TEAMS.length;i++){if(!ACT[i])continue;any=true;var n=TEAMS[i],pl=S.purchases.filter(function(x){return x.team===n}),ic=(S.icons||[]).filter(function(x){return x.team===n}),sp=0;pl.forEach(function(x){sp+=+x.price||0});
-  h+='<div class="ptt">'+esc(n)+' <span class="chip">'+pl.length+'/'+MAXP+'</span> <span class="mu2">Spent '+fmt(sp)+' &middot; Left '+fmt(Math.max(BUDGET-sp,0))+'</span></div>'+ic.map(function(x){return'<div class="ptr"><span>'+esc(x.name)+' <span class="mu2">'+esc(x.role||"")+'</span></span><b>ICON</b></div>'}).join("")+pl.map(function(x,k){return'<div class="ptr"><span>'+(k+1)+'. '+esc(x.name)+' <span class="mu2">'+esc(x.role||"")+'</span></span><b>'+fmt(x.price)+'</b></div>'}).join("")+((pl.length||ic.length)?"":'<div class="mu2">No players yet.</div>')}
+ for(var i=0;i<TEAMS.length;i++){if(!ACT[i])continue;any=true;var n=TEAMS[i],pl=S.purchases.filter(function(x){return x.team===n}),ic=(S.icons||[]).filter(function(x){return x.team===n}),sp=0;pl.forEach(function(x){sp+=+x.price||0});var o=!!PTO["t"+i];
+  h+='<div class="pth" data-pt="t'+i+'">'+(o?"&#9662;":"&#9656;")+' '+esc(n)+' <span class="chip">'+pl.length+'/'+MAXP+'</span></div>'+(o?'<div class="ptb"><div class="mu2">Spent '+fmt(sp)+' &middot; Left '+fmt(Math.max(BUDGET-sp,0))+'</div>'+ic.map(function(x){return'<div class="ptr"><span>'+esc(x.name)+' <span class="mu2">'+esc(x.role||"")+'</span></span><b>ICON</b></div>'}).join("")+pl.map(function(x,k){return'<div class="ptr"><span>'+(k+1)+'. '+esc(x.name)+' <span class="mu2">'+esc(x.role||"")+'</span></span><b>'+fmt(x.price)+'</b></div>'}).join("")+((pl.length||ic.length)?"":'<div class="mu2">No players yet.</div>')+'</div>':"")}
  t.innerHTML=any?h:h+'<div class="mu">No teams yet.</div>';
- var un=S.unsold||[];u.innerHTML='<h2>Unsold players <span class="chip">'+un.length+'</span> <span class="mu2">(view only)</span></h2>'+(un.map(function(x,k){return'<div class="ptr"><span>'+(k+1)+'. '+esc(x.name)+'</span><span class="mu2">'+esc(x.role||"")+'</span></div>'}).join("")||'<div class="mu">No unsold players.</div>')}
-function putShow(){["b","t","u"].forEach(function(k){var el=k==="b"?$("putb"):k==="t"?$("ptm"):$("pun");el.classList.toggle("hide",PUT!==k)});Array.prototype.forEach.call($("putabs").querySelectorAll("button"),function(b){b.classList.toggle("on",b.getAttribute("data-put")===PUT)})}
-$("putabs").onclick=function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-put");if(!k)return;PUT=k;ptRender();putShow()};
-var SPBUSY=false;$("spinb").onclick=function(){if(needOrg())return;if(!EN){toast("Enrolment is off. Turn it on to use Spin.");return}var tot=S.players.length;if(!tot){toast("No enrolled players yet.");return}if(SPBUSY)return;SPBUSY=true;var v=$("spinv"),k=0,iv=setInterval(function(){v.textContent=1+Math.floor(Math.random()*tot);if(++k>=18){clearInterval(iv);var r=1+Math.floor(Math.random()*tot);v.textContent=r;SPIN={r:r,total:tot,q:Date.now()};try{localStorage.setItem("mpl_spin",JSON.stringify(SPIN))}catch(e){}save();spRender();SPBUSY=false;toast("Spin number: "+r+" - shown on the Purchase Player page.")}},110)};
+ var un=S.unsold||[],uo=!!PTO.un;u.innerHTML='<div class="pth" data-pt="un">'+(uo?"&#9662;":"&#9656;")+' Unsold players <span class="chip">'+un.length+'</span> <span class="mu2">(view only)</span></div>'+(uo?'<div class="ptb">'+(un.map(function(x,k){return'<div class="ptr"><span>'+(k+1)+'. '+esc(x.name)+'</span><span class="mu2">'+esc(x.role||"")+'</span></div>'}).join("")||'<div class="mu">No unsold players.</div>')+'</div>':"")}
+['ptm','pun'].forEach(function(id){$(id).onclick=function(e){var el=e.target.closest&&e.target.closest("[data-pt]");if(!el)return;var k=el.getAttribute("data-pt");PTO[k]=!PTO[k];ptRender()}});
+var SPBUSY=false;$("spinb").onclick=function(){if(needOrg())return;if(!EN){toast("Enrolment is off. Turn it on to use Spin.");return}var tot=S.players.length;if(!tot){toast("No enrolled players yet.");return}if(SPBUSY)return;SPBUSY=true;var v=$("spinv"),k=0,iv=setInterval(function(){v.textContent=1+Math.floor(Math.random()*tot);if(++k>=18){clearInterval(iv);var r=1+Math.floor(Math.random()*tot);v.textContent=r;SPIN={r:r,total:tot,q:Date.now()};try{localStorage.setItem("mpl_spin",JSON.stringify(SPIN))}catch(e){}save();spRender();SPBUSY=false;$("aq").value="#"+r;render();toast("Spin number: "+r+" - shown on the Purchase Player page.")}},110)};
 var SPQ=null;
 function knNum(n){n=Math.floor(+n)||0;if(n<=0)return"saasira";var U=["","ondu","eradu","mooru","naalku","aidu","aaru","elu","entu","ombattu"],T=["","hattu","ippattu","muvvattu","nalavattu","aivattu","aravattu","eppattu","embattu","tombattu"],E=["hattu","hannondu","hanneradu","hadimooru","hadinaalku","hadinaidu","hadinaaru","hadinelu","hadinentu","hontombattu"];
  function b100(x){if(x<10)return U[x];if(x<20)return E[x-10];return T[Math.floor(x/10)]+(x%10?" "+U[x%10]:"")}
@@ -1990,7 +1990,7 @@ var PLN=60,PLQ="";
 function azIdx(ids){return ids.sort(function(a,b){return String(S.players[a].name||"").localeCompare(String(S.players[b].name||""),undefined,{sensitivity:"base"})||a-b})}
 function plRender(){var q=PLQ.trim().toLowerCase(),qd=q.replace(/\D/g,""),sold={},icon={},sel=S.selected?S.selected.name.toLowerCase():"";
  S.purchases.forEach(function(p){sold[p.name.toLowerCase()]=p.team});(S.icons||[]).forEach(function(x){icon[x.name.toLowerCase()]=x.team});
- var ids=[];for(var i=0;i<S.players.length;i++){var p0=S.players[i];if(!q||p0.name.toLowerCase().indexOf(q)>=0||(p0.place||"").toLowerCase().indexOf(q)>=0||String(i+1)===q.replace(/^#/,"")||(qd&&(p0.phone||"").indexOf(qd)>=0))ids.push(i)}
+ var ids=[];for(var i=0;i<S.players.length;i++){var p0=S.players[i];if(!q||(q.charAt(0)!=="#"&&(p0.name.toLowerCase().indexOf(q)>=0||(p0.place||"").toLowerCase().indexOf(q)>=0))||String(i+1)===q.replace(/^#/,"")||(qd&&q.charAt(0)!=="#"&&(p0.phone||"").indexOf(qd)>=0))ids.push(i)}
  azIdx(ids);var gcnt={};ids.forEach(function(i){var r=S.players[i].role||"Other";gcnt[r]=(gcnt[r]||0)+1});
  $("alc").textContent=S.players.length;
  var LB={a:"Approved",p:"Pending",r:"Rejected"};
