@@ -786,7 +786,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
    <div id="putb">
    <div class="card hide" id="puoff" style="text-align:center;padding:48px 14px;font-size:20px;font-weight:bold;color:#7a1d1d">You cannot purchase the player.<br>Enrolment is turned off.</div>
    <div class="card" id="pcard"><h2>Purchase player</h2><div id="bidadm" class="admb hide"></div>
-    <div id="aprof"></div><button class="btn s" id="unsel">Put back in list</button>
+    <div id="aprof"></div><button class="btn s" id="unsel">Put it back</button>
     <div id="blast" class="blast"></div>
     <div id="bidbox" class="hide">
      <div class="bcur" id="bcur"></div><div class="bcd" id="bcd"></div>
@@ -1144,7 +1144,7 @@ function plPop(i){var p=S.players[i];if(!p)return;var u=PH[pk(p.name)],sh=[p.tn?
 $("plgrid").onclick=function(e){var epb=e.target.getAttribute("data-ep");if(epb!==null){openEdit(+epb);return}var cd=e.target.closest?e.target.closest("[data-pi]"):null;if(cd&&e.target.getAttribute("data-ph")===null&&e.target.getAttribute("data-r")===null){plPop(+cd.getAttribute("data-pi"));return}var se=e.target.getAttribute("data-sel");if(se!==null){pick(+se);return}var ph=e.target.getAttribute("data-ph");if(ph!==null){var pi=+ph;PHT=pi;$("phc").click();return}var r=e.target.getAttribute("data-r");if(r===null)return;var p=S.players[+r];
  askPw("Enter the organiser password to remove "+p.name,"player",function(){var i=S.players.indexOf(p);if(i<0)return;if(S.selected&&same(p,S.selected))S.selected=null;S.players.splice(i,1);save();render()},"Only the organiser can remove players.")};
 $("ag").onclick=function(e){var li=e.target.closest("li");if(li&&li.hasAttribute("data-i"))pick(+li.getAttribute("data-i"))};
-$("unsel").onclick=function(){if(needOrg())return;S.selected=null;BID=null;BTEAM=-1;save();render()};
+$("unsel").onclick=function(){if(!BEYE&&needOrg())return;S.selected=null;BID=null;BTEAM=-1;SPIN=null;try{localStorage.removeItem("mpl_spin")}catch(e){}save();render();toast("Player put back in the list.")};
 var clrT=null;$("clr").onclick=function(){var b=this;if(clrT){clearTimeout(clrT);clrT=null;b.textContent="Clear all data";S={players:[],selected:null,purchases:[],icons:[]};save();$("msg").textContent="";render();return}
  askPw("Enter password to clear all data","clear",function(){b.textContent="Password OK - click again to delete everything";clrT=setTimeout(function(){clrT=null;b.textContent="Clear all data"},8000)})};
 var EDP=-1,EDV="";
@@ -1977,7 +1977,7 @@ $("bunsold").onclick=function(){if(needOrg())return;var p=S.selected;if(!p){bmsg
  LASTSALE=p.name+" is marked Unsold.";S.selected=null;BID=null;BTEAM=-1;bmsg("");save();render();toast(LASTSALE)};
 $("beye").onclick=function(){
  if(BEYE){BEYE=false;try{sessionStorage.removeItem("mpl_beye")}catch(x){}bidRender();toast("Admin view closed. Teams are hidden again.");return}
- askPw("Enter Admin Password","bideye",function(){BEYE=true;try{sessionStorage.setItem("mpl_beye","1")}catch(x){}bidRender()},"Wrong password.")};
+ askPw("Enter Admin Password","bideye",function(){BEYE=true;try{sessionStorage.setItem("mpl_beye","1")}catch(x){}profRender();bidRender()},"Wrong password.")};
 $("bsold").onclick=function(){if(!BID){bmsg("No bid yet.");return}sellNow()};
 $("breset").onclick=function(){if(needOrg())return;if(!BID){bmsg("There are no bids to reset.");return}
  var go1=function(){BID=null;BTEAM=-1;bmsg("");save();bidRender();toast("Bids reset.")};
@@ -2202,7 +2202,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.a
 /* ===== profile, action page, modals ===== */
 function curP(){var s=S.selected;if(!s)return null;for(var i=0;i<S.players.length;i++)if(same(S.players[i],s))return S.players[i];return s}
 function profHtml(p){return'<div class="aprof"><div class="prof-img">'+avh(p.name,true)+'</div><div class="ainfo"><div class="an1">'+esc(p.name)+'</div><span class="chip">'+esc(p.role||"-")+'</span><dl class="kv"><dt>Phone</dt><dd>'+esc(fp(p))+'</dd><dt>Aadhaar</dt><dd>'+esc(fa(p.aadhar))+'</dd><dt>Place</dt><dd>'+esc(p.place||"-")+'</dd>'+(ORG?'<dt>Reference</dt><dd>'+((p.rn||p.rp)?esc((p.rn||"-")+(p.rp?" - "+p.rp:"")):"Not given")+'</dd>':"")+((p.tn||p.tno||p.ts)?'<dt>T-shirt</dt><dd>'+esc([p.tn?String(p.tn).toUpperCase():"",p.tno?"#"+p.tno:"",p.ts||""].filter(Boolean).join(" \u00b7 "))+'</dd>':"")+'</dl></div></div><div class="adl" style="margin-top:12px">Profile details</div><div class="adet">'+(p.details?esc(p.details):"No details added.")+'</div>'}
-function profRender(){var p=curP();$("aprof").innerHTML=p?profHtml(p):'<div class="mu">No player is in the auction right now.</div>';$("unsel").style.display=(p&&ORG)?"":"none"}
+function profRender(){var p=curP();$("aprof").innerHTML=p?profHtml(p):'<div class="mu">No player is in the auction right now.</div>';$("unsel").style.display=(p&&(ORG||BEYE))?"":"none"}
 var AFIL="p",ACTN=24;
 function actRender(){var c={a:0,p:0,r:0};S.players.forEach(function(p){c[pst(p)]++});
  $("cp").textContent=c.p;$("ca").textContent=c.a;$("cr").textContent=c.r;$("pendb").textContent=c.p;$("pendb").classList.toggle("hide",!c.p);
