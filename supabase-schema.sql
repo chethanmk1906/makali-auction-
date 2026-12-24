@@ -63,3 +63,31 @@ end $$;
 
 revoke all on function public.mpl_check(text, text, text) from public;
 grant execute on function public.mpl_check(text, text, text) to anon, authenticated;
+
+-- ============================================================
+-- CHANGE PASSWORDS FROM THE APP (Score Edit tab > eye button)
+-- Needs the admin password (stored as a hash, never in the page).
+-- ============================================================
+create or replace function public.mpl_set(adm text, tgt text, nu text, np text)
+returns boolean
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare hh text;
+begin
+  perform pg_sleep(0.3);
+  select s.h into hh from public.mpl_secrets s where s.k = 'pwadm';
+  if hh is null then return false; end if;
+  if hh <> crypt(chr(1) || coalesce(adm,''), hh) then return false; end if;
+  if tgt not in ('org','umpire','player','clear','undo','result','clearmatch','admin','bideye','sale','pwadm') then return false; end if;
+  if length(coalesce(np,'')) < 4 then return false; end if;
+  if tgt in ('org','umpire') and length(trim(coalesce(nu,''))) = 0 then return false; end if;
+  insert into public.mpl_secrets(k, h)
+  values (tgt, crypt(case when tgt in ('org','umpire') then trim(nu) else '' end || chr(1) || np, gen_salt('bf')))
+  on conflict (k) do update set h = excluded.h;
+  return true;
+end $$;
+
+revoke all on function public.mpl_set(text, text, text, text) from public;
+grant execute on function public.mpl_set(text, text, text, text) to anon, authenticated;
