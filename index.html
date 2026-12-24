@@ -723,7 +723,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
  </div></div></nav>
 
 <main id="main">
-<div id="pghead" class="hide"><button class="btn" id="pgback">&#8592; Back</button><h2 id="pgttl"></h2><button type="button" class="btn" id="beye" title="Admin view: bids of every team" aria-label="Admin view" style="display:none;margin-left:auto;padding:8px 14px">&#128065;</button><button type="button" class="btn" id="pglo" style="display:none">Logout (Organiser)</button><button type="button" class="btn" id="pgls" style="display:none">Logout (Umpire)</button></div>
+<div id="pghead" class="hide"><button class="btn" id="pgback">&#8592; Back</button><h2 id="pgttl"></h2><button type="button" class="btn" id="beye" title="Admin view: bids of every team" aria-label="Admin view" style="display:none;margin-left:auto;padding:8px 14px">&#128065;</button><button type="button" class="btn" id="pglo" style="display:none">Logout (Organiser)</button><button type="button" class="btn" id="pgls" style="display:none">Logout (Umpire)</button><button type="button" class="btn" id="pgmt" style="display:none">Logout (Match Table)</button></div>
 
 <div id="home">
 <div id="tbn" class="card hide"></div>
@@ -765,7 +765,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
 <div class="card" id="tadm"></div>
  <div class="card" id="clrall"><h2>Clear all data</h2><div class="mu">Deletes every player, purchase, ICON player, team name and owner, match, score, photo and team login. The tournament banner, budget and max players stay. Needs the same password as Clear all data in Enrolled players.</div><button class="btn rej" id="clrallb">Clear all data</button><div id="clrallm" class="mu" style="margin-top:6px"></div></div>
  <div class="ag2">
-  <div class="card"><h2>Auction player pool <span class="chip" id="apc">0</span> <button type="button" class="btn s" id="spinb" style="margin:0 0 0 6px;padding:4px 10px;font-size:13px">&#127922; Spin</button> <span id="spinv" style="font-weight:bold;color:#c0392b"></span></h2>
+  <div class="card"><h2>Auction player pool <span class="chip" id="apc">0</span> <button type="button" class="btn s" id="spinb" style="margin:0 0 0 6px;padding:4px 10px;font-size:13px">&#127922; Spin <span id="spr"></span></button> <span id="spinv" style="font-weight:bold;color:#c0392b"></span></h2>
    <div class="mu">Only approved players appear here. Approve players under Player approvals above.</div>
    <input id="aq" placeholder="Search the pool by name..." autocomplete="off" style="margin-top:8px">
    <ul class="sg" id="ag"></ul>
@@ -805,6 +805,8 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
 </section>
 
 <section id="m" class="hide">
+ <div id="mlg" class="card" style="max-width:380px"><h2>Match Table login</h2><label>User name</label><input id="mlu" type="password" autocomplete="off"><label class="sh"><input type="checkbox" id="mlus"> Show user name</label><label>Password</label><input id="mlp" type="password" autocomplete="off"><div id="mlm" class="how" style="min-height:20px;margin-top:6px"></div><button class="btn wb" id="mlb">Login</button></div>
+ <div id="mbody" class="hide">
  <div class="bar"><button class="btn" id="me">Edit matches</button><button class="btn dl" data-dl="m">Download Match Table</button></div>
  <div id="mep" class="hide" style="max-width:260px;margin-bottom:8px"><label>Matches each team plays</label><input id="mnum" type="number" min="0" max="30"></div>
  <div id="mmsg" class="how" style="margin:4px 0 8px"></div>
@@ -815,6 +817,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
  </div>
  <div class="card"><h2>Match results</h2><div class="mu2" style="margin-bottom:6px">Only finished matches are listed here.</div><div id="fxl"></div></div>
   <div class="card hide"><h2>Notes</h2><textarea id="nt" placeholder="Write notes here"></textarea></div>
+ </div>
 </section>
 
 <section id="s" class="hide">
@@ -1040,9 +1043,9 @@ var CURV="home",FOPEN=false,ADM=false;
 function go(t){var orig=t;if(t==="f")t="home";else{ADM=false;FOPEN=false;closeMo("tp");$("home").classList.remove("tpo")}
  if(t==="p"||t==="plist")t="home";
  var mod=(t==="a"||t==="f"||t==="m"||t==="s");
- if(mod&&!(ORG||SCLOG)){ADMPEND=t;t="act";mod=false}
+ if(mod&&!(ORG||SCLOG||MTLOG)){ADMPEND=t;t="act";mod=false}
  var fo=FOPEN&&ADM;$("f").classList.toggle("hide",!fo);$("home").classList.toggle("fo",fo);$("ftb").textContent=fo?"Close organiser tools":"Manage teams";
- var pub=(t==="c"||t==="l"||t==="el"||t==="elt"||t==="pu"),view=(mod||pub)?t:(t==="act"?"act":"home"),li=!!(ORG||SCLOG),nm={a:"Auction",f:"Final Team",m:"Match Table",s:"Score Edit",c:"Schedule",l:"Live Score",el:"Enrolled players",elt:"Player type details",pu:"Purchase Player"};
+ var pub=(t==="c"||t==="l"||t==="el"||t==="elt"||t==="pu"),view=(mod||pub)?t:(t==="act"?"act":"home"),li=!!(ORG||SCLOG||MTLOG),nm={a:"Auction",f:"Final Team",m:"Match Table",s:"Score Edit",c:"Schedule",l:"Live Score",el:"Enrolled players",elt:"Player type details",pu:"Purchase Player"};
  if(mod)ADMSEL=t;
  $("home").classList.toggle("hide",view!=="home");$("act").classList.toggle("hide",view!=="act");
  ["a","m","s"].forEach(function(k){$(k).classList.toggle("hide",!(mod&&k===t))});
@@ -1271,16 +1274,20 @@ function askPw(t,exp,cb,wm){pwCb=cb;pwExp=exp;pwWm=wm||"Wrong password";$("pwt")
 function pwDone(){if(pwBusy)return;pwBusy=true;$("pwm").textContent="Checking...";pwCheck(pwExp,"",$("pwi").value,function(r){pwBusy=false;if(r===true){$("pw").classList.add("hide");$("pwi").value="";var f=pwCb;pwCb=null;if(f)f()}else $("pwm").textContent=pwWhy(r,pwWm)})}
 $("pwok").onclick=pwDone;$("pwc").onclick=function(){$("pw").classList.add("hide");pwCb=null};
 $("pwi").onkeydown=function(e){if(e.key==="Enter")pwDone()};
+var MTLOG=false;try{MTLOG=sessionStorage.getItem("mpl_mt")==="1"}catch(e){}
+function mtGate(){var a=$("mlg");if(!a)return;a.classList.toggle("hide",MTLOG);$("mbody").classList.toggle("hide",!MTLOG)}
+function mtLogin(){var u=$("mlu").value,w=$("mlp").value;$("mlm").textContent="Checking...";pwCheck("mt",u,w,function(r){if(r===true){MTLOG=true;try{sessionStorage.setItem("mpl_mt","1")}catch(e){}$("mlp").value="";$("mlu").value="";$("mlus").checked=false;$("mlu").type="password";$("mlm").textContent="";render()}else $("mlm").textContent=pwWhy(r,"Wrong user name or password.")})}
+function needMt(){if(MTLOG||ADM)return false;toast("Log in to Match Table first.");return true}
 var ORG=false;try{ORG=sessionStorage.getItem("mpl_org")==="1"}catch(e){}
-function orgGate(){rlUpd(CURV);$("alg").classList.toggle("hide",ORG);$("abody").classList.toggle("hide",!ORG);$("nt").readOnly=!ORG;$("lo").style.display=(ORG||SCLOG)?"":"none";$("who").textContent=(ORG&&SCLOG)?"Logged in: Organiser and Umpire":(ORG?"Logged in: Organiser":(SCLOG?"Logged in: Umpire":""))}
+function orgGate(){mtGate();rlUpd(CURV);$("alg").classList.toggle("hide",ORG);$("abody").classList.toggle("hide",!ORG);$("nt").readOnly=!ORG;$("lo").style.display=(ORG||SCLOG||MTLOG)?"":"none";$("who").textContent=[ORG?"Auction":"",MTLOG?"Match Table":"",SCLOG?"Score Edit":""].filter(Boolean).map(function(x,i,a){return x}).join(" + ").replace(/^(.+)$/,"Logged in: $1")}
 function orgLogin(){var u=$("alu").value,w=$("alp").value;$("alm").textContent="Checking...";pwCheck("org",u,w,function(r){if(r===true){ORG=true;try{sessionStorage.setItem("mpl_org","1")}catch(e){}$("alp").value="";$("alu").value="";$("alus").checked=false;$("alu").type="password";$("alm").textContent="";render()}else $("alm").textContent=pwWhy(r,"Wrong user name or password.")})}
-$("pglo").onclick=function(){roleOut("o")};$("pgls").onclick=function(){roleOut("u")};$("alb").onclick=orgLogin;$("alp").onkeydown=function(e){if(e.key==="Enter")orgLogin()};$("alus").onchange=function(){$("alu").type=this.checked?"text":"password"};
+$("pgmt").onclick=function(){roleOut("m")};$("mlb").onclick=mtLogin;$("mlp").onkeydown=function(e){if(e.key==="Enter")mtLogin()};$("mlus").onchange=function(){$("mlu").type=this.checked?"text":"password"};$("pglo").onclick=function(){roleOut("o")};$("pgls").onclick=function(){roleOut("u")};$("alb").onclick=orgLogin;$("alp").onkeydown=function(e){if(e.key==="Enter")orgLogin()};$("alus").onchange=function(){$("alu").type=this.checked?"text":"password"};
 function needOrg(){if(ORG||ADM)return false;toast("Only the organiser can do this. Log in from the Auction menu first.");return true}
-function rlUpd(v){var o=$("pglo"),u=$("pgls");if(!o||!u)return;var so=!!ORG&&(v==="act"||v==="a"||v==="m"),su=!!SCLOG&&(v==="s"||v==="act");o.style.display=so?"":"none";u.style.display=su?"":"none";if(so||su){var g=$("beye");if(g&&g.style.display==="none"){o.style.marginLeft=so?"auto":"";u.style.marginLeft=(!so&&su)?"auto":""}}}
-function roleOut(r){if(r==="o"){ORG=false;try{sessionStorage.removeItem("mpl_org");sessionStorage.removeItem("mpl_saleok");sessionStorage.removeItem("mpl_beye")}catch(e){}SALEOK=false;BEYE=false;["alu","alp"].forEach(function(i){$(i).value=""});$("alus").checked=false;$("alu").type="password"}
+function rlUpd(v){var o=$("pglo"),u=$("pgls"),m=$("pgmt");if(!o||!u||!m)return;var so=!!ORG&&(v==="act"||v==="a"),su=!!SCLOG&&(v==="s"||v==="act"),sm=!!MTLOG&&(v==="m"||v==="act");o.style.display=so?"":"none";u.style.display=su?"":"none";m.style.display=sm?"":"none";var first=true,g=$("beye");[[o,so],[m,sm],[u,su]].forEach(function(x){x[0].style.marginLeft="";if(x[1]&&first&&g&&g.style.display==="none"){x[0].style.marginLeft="auto"}if(x[1])first=false})}
+function roleOut(r){if(r==="m"){MTLOG=false;try{sessionStorage.removeItem("mpl_mt")}catch(e){}["mlu","mlp"].forEach(function(i){$(i).value=""});$("mlus").checked=false;$("mlu").type="password"}else if(r==="o"){ORG=false;try{sessionStorage.removeItem("mpl_org");sessionStorage.removeItem("mpl_saleok");sessionStorage.removeItem("mpl_beye")}catch(e){}SALEOK=false;BEYE=false;["alu","alp"].forEach(function(i){$(i).value=""});$("alus").checked=false;$("alu").type="password"}
  else{SCLOG=false;try{sessionStorage.removeItem("mpl_sc")}catch(e){}["slu","slp"].forEach(function(i){$(i).value=""});$("slus").checked=false;$("slu").type="password";PENDK=-1}
- ADMPEND="";toast(r==="o"?"Organiser logged out.":"Umpire logged out.");go((ORG||SCLOG)&&CURV!=="s"?CURV:(ORG||SCLOG)?"s":"act")}
-$("lo").onclick=function(){ORG=false;SCLOG=false;try{sessionStorage.removeItem("mpl_org");sessionStorage.removeItem("mpl_sc");sessionStorage.removeItem("mpl_saleok");sessionStorage.removeItem("mpl_beye")}catch(e){}SALEOK=false;BEYE=false;["alu","alp","slu","slp"].forEach(function(i){$(i).value=""});$("alus").checked=false;$("alu").type="password";$("slus").checked=false;$("slu").type="password";ADMPEND="";PENDK=-1;go("act");toast("You are logged out.")};
+ ADMPEND="";toast(r==="o"?"Auction organiser logged out.":r==="m"?"Match Table logged out.":"Score Edit logged out.");go((ORG||SCLOG||MTLOG)?CURV==="act"?"act":CURV:"act")}
+$("lo").onclick=function(){ORG=false;SCLOG=false;MTLOG=false;try{sessionStorage.removeItem("mpl_mt")}catch(e){}try{sessionStorage.removeItem("mpl_org");sessionStorage.removeItem("mpl_sc");sessionStorage.removeItem("mpl_saleok");sessionStorage.removeItem("mpl_beye")}catch(e){}SALEOK=false;BEYE=false;["alu","alp","slu","slp"].forEach(function(i){$(i).value=""});$("alus").checked=false;$("alu").type="password";$("slus").checked=false;$("slu").type="password";ADMPEND="";PENDK=-1;go("act");toast("You are logged out.")};
 function hist(w,i,f,t){HIST.push({t:new Date().toLocaleString(),w:w+" (slot "+(i+1)+")",f:f,to:t})}
 function histRender(){$("hist").innerHTML='<thead><tr><th>When</th><th>What</th><th>Original</th><th>Edited</th></tr></thead><tbody>'+(HIST.length?HIST.slice().reverse().map(function(h){return'<tr><td>'+esc(h.t)+'</td><td>'+esc(h.w)+'</td><td>'+esc(h.f)+'</td><td>'+esc(h.to)+'</td></tr>'}).join(""):'<tr><td colspan="4">No edits yet</td></tr>')+'</tbody>'}
 function rmTeam(i){var t=TEAMS[i],m=$("svm");
@@ -1304,7 +1311,7 @@ function genFx(n){var fx=[],t=[];for(var i=0;i<TEAMS.length;i++)if(ACT[i])t.push
   for(var q=0;q<m/2;q++)if(arr[q]>=0&&arr[m-1-q]>=0)fx.push({a:arr[q],b:arr[m-1-q],st:"League"})}
  return fx}
 var pendM=false;
-$("me").onclick=function(){if(needOrg())return;var p=$("mep"),m=$("mmsg");
+$("me").onclick=function(){if(needMt())return;var p=$("mep"),m=$("mmsg");
  if(p.classList.contains("hide")){$("mnum").value=MN||"";p.classList.remove("hide");this.textContent="Save matches";m.textContent="Type how many matches each team plays, then click Save matches.";return}
  var n=parseInt($("mnum").value,10);
  if(isNaN(n)||n<0||n>30){m.textContent="Enter a number from 0 to 30.";return}
@@ -1918,7 +1925,7 @@ function sellConfirm2(){var p=S.selected,b=BID,E=function(m){$("sme").textConten
 $("smok").onclick=sellConfirm;
 $("smw").addEventListener("keydown",function(e){if(e.key==="Enter")sellConfirm()});
 var SPIN=null,PUT="b";try{SPIN=JSON.parse(localStorage.getItem("mpl_spin")||"null")}catch(e){}
-function spRender(){var b=$("spbox");if(!b)return;if(!SPIN){b.classList.add("hide");return}var p=S.players[SPIN.r-1],sold=p&&S.purchases.some(function(x){return x.name===p.name});b.classList.remove("hide");b.innerHTML='<div class="mu2">&#127922; Spin number (out of '+SPIN.total+')</div><div class="spn">'+SPIN.r+'</div>'+(p?'<div style="font-weight:bold;font-size:18px">'+esc(p.name)+' <span class="mu2">'+esc(p.role||"")+'</span></div>'+(sold?'<div class="mu2">Already sold</div>':""):"")}
+function spRender(){var sr=$("spr");if(sr)sr.textContent=S.players.length?"(1-"+S.players.length+")":"";var b=$("spbox");if(!b)return;if(!SPIN){b.classList.add("hide");return}var p=S.players[SPIN.r-1],sold=p&&S.purchases.some(function(x){return x.name===p.name});b.classList.remove("hide");b.innerHTML='<div class="mu2">&#127922; Spin number (out of '+SPIN.total+')</div><div class="spn">'+SPIN.r+'</div>'+(p?'<div style="font-weight:bold;font-size:18px">'+esc(p.name)+' <span class="mu2">'+esc(p.role||"")+'</span></div>'+(sold?'<div class="mu2">Already sold</div>':""):"")}
 var PTO={};
 function ptRender(){var t=$("ptm"),u=$("pun");if(!t||!u)return;var h='<h2>Team players <span class="mu2">(view only)</span></h2>',any=false;
  for(var i=0;i<TEAMS.length;i++){if(!ACT[i])continue;any=true;var n=TEAMS[i],pl=S.purchases.filter(function(x){return x.team===n}),ic=(S.icons||[]).filter(function(x){return x.team===n}),sp=0;pl.forEach(function(x){sp+=+x.price||0});var o=!!PTO["t"+i];
@@ -1926,8 +1933,8 @@ function ptRender(){var t=$("ptm"),u=$("pun");if(!t||!u)return;var h='<h2>Team p
  t.innerHTML=any?h:h+'<div class="mu">No teams yet.</div>';
  var un=S.unsold||[],uo=!!PTO.un;u.innerHTML='<div class="pth" data-pt="un">'+(uo?"&#9662;":"&#9656;")+' Unsold players <span class="chip">'+un.length+'</span> <span class="mu2">(view only)</span></div>'+(uo?'<div class="ptb">'+(un.map(function(x,k){return'<div class="ptr"><span>'+(k+1)+'. '+esc(x.name)+'</span><span class="mu2">'+esc(x.role||"")+'</span></div>'}).join("")||'<div class="mu">No unsold players.</div>')+'</div>':"")}
 ['ptm','pun'].forEach(function(id){$(id).onclick=function(e){var el=e.target.closest&&e.target.closest("[data-pt]");if(!el)return;var k=el.getAttribute("data-pt");PTO[k]=!PTO[k];ptRender()}});
-var CPL=[["org","Organiser / Auction (login also used for Final Team and Match Table)",1],["umpire","Organiser / Score Edit (scorer login)",1],["player","Enrolled players / Remove player, save or remove ICON",0],["clear","Enrolled players / Clear all data",0],["undo","Purchase / Undo purchase",0],["result","Score Edit / Edit match result",0],["clearmatch","Score Edit / Clear match",0],["admin","Home / Final Team eye button",0],["bideye","Purchase Player / eye button (bids of every team)",0],["sale","Purchase Player / Confirm sale, reset bids, remove or move purchased, add unsold to team",0],["pwadm","Score Edit / this eye button (admin password)",0]],CPADM="";
-function cpSel(){var k=$("cpk").value,x=CPL.filter(function(a){return a[0]===k})[0];$("cpn").textContent=x[1];$("cpuw").classList.toggle("hide",!x[2]);$("cpm2").textContent="";$("cpp").value="";$("cpu").value=""}
+var CPL=[["org","Organiser / Auction (login also used for Final Team tools)",1],["mt","Organiser / Match Table (login)",1],["umpire","Organiser / Score Edit (scorer login)",1],["player","Enrolled players / Remove player, save or remove ICON",0],["clear","Enrolled players / Clear all data",0],["undo","Purchase / Undo purchase",0],["result","Score Edit / Edit match result",0],["clearmatch","Score Edit / Clear match",0],["admin","Home / Final Team eye button",0],["bideye","Purchase Player / eye button (bids of every team)",0],["sale","Purchase Player / Confirm sale, reset bids, remove or move purchased, add unsold to team",0],["pwadm","Score Edit / this eye button (admin password)",0]],CPADM="";
+function cpSel(){var k=$("cpk").value,x=CPL.filter(function(a){return a[0]===k})[0];$("cpn").textContent=x[1];$("cpu").disabled=!x[2];$("cpu").placeholder=x[2]?"New user name":"Not used for this one";$("cpuw").classList.remove("hide");$("cpm2").textContent="";$("cpp").value="";$("cpu").value=""}
 $("cpeye").onclick=function(){CPADM="";$("cp1").classList.remove("hide");$("cp2").classList.add("hide");$("cpa").value="";$("cpm1").textContent="";$("cpdone").classList.add("hide");$("cpk").innerHTML=CPL.map(function(a){return'<option value="'+a[0]+'">'+esc(a[1].split(" (")[0])+'</option>'}).join("");cpSel();openMo("cpm")};
 $("cpk").onchange=cpSel;
 var CPB=false;$("cpgo").onclick=function(){if(CPB)return;var pw=$("cpa").value;if(!pw){$("cpm1").textContent="Enter the admin password.";return}CPB=true;$("cpm1").textContent="Checking...";pwCheck("pwadm","",pw,function(r){CPB=false;if(r===true){CPADM=pw;$("cpa").value="";$("cp1").classList.add("hide");$("cp2").classList.remove("hide")}else $("cpm1").textContent=pwWhy(r,"Wrong admin password")})};
@@ -2036,7 +2043,9 @@ function actLogin(){if(actBusy)return;var u=$("acu").value,p=$("acp").value,m=$(
   if(r===true){actBusy=false;ORG=true;try{sessionStorage.setItem("mpl_org","1")}catch(e){}after();return}
   if(r!==false){actBusy=false;m.textContent=pwWhy(r,"");return}
   pwCheck("umpire",u,p,function(r2){actBusy=false;
-   if(r2===true){SCLOG=true;try{sessionStorage.setItem("mpl_sc","1")}catch(e){}after()}else m.textContent=pwWhy(r2,"Wrong user name or password.")})})}
+   if(r2===true){SCLOG=true;try{sessionStorage.setItem("mpl_sc","1")}catch(e){}after();return}
+   if(r2!==false){m.textContent=pwWhy(r2,"");return}
+   actBusy=true;pwCheck("mt",u,p,function(r3){actBusy=false;if(r3===true){MTLOG=true;try{sessionStorage.setItem("mpl_mt","1")}catch(e){}after()}else m.textContent=pwWhy(r3,"Wrong user name or password.")})})})}
 $("acb").onclick=actLogin;$("acp").onkeydown=function(e){if(e.key==="Enter")actLogin()};$("acus").onchange=function(){$("acu").type=this.checked?"text":"password"};
 $("admb").onclick=function(){var p=$("admp"),open=p.classList.contains("hide");p.classList.remove("flip");p.classList.toggle("hide",!open);
  if(open){var r=p.getBoundingClientRect();if(r.top<4)p.classList.add("flip")}this.setAttribute("aria-expanded",open?"true":"false")};

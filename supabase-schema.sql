@@ -80,11 +80,11 @@ begin
   select s.h into hh from public.mpl_secrets s where s.k = 'pwadm';
   if hh is null then return false; end if;
   if hh <> crypt(chr(1) || coalesce(adm,''), hh) then return false; end if;
-  if tgt not in ('org','umpire','player','clear','undo','result','clearmatch','admin','bideye','sale','pwadm') then return false; end if;
+  if tgt not in ('org','mt','umpire','player','clear','undo','result','clearmatch','admin','bideye','sale','pwadm') then return false; end if;
   if length(coalesce(np,'')) < 4 then return false; end if;
-  if tgt in ('org','umpire') and length(trim(coalesce(nu,''))) = 0 then return false; end if;
+  if tgt in ('org','mt','umpire') and length(trim(coalesce(nu,''))) = 0 then return false; end if;
   insert into public.mpl_secrets(k, h)
-  values (tgt, crypt(case when tgt in ('org','umpire') then trim(nu) else '' end || chr(1) || np, gen_salt('bf')))
+  values (tgt, crypt(case when tgt in ('org','mt','umpire') then trim(nu) else '' end || chr(1) || np, gen_salt('bf')))
   on conflict (k) do update set h = excluded.h;
   return true;
 end $$;
