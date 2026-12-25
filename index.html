@@ -698,7 +698,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
 <div class="w">
 <header class="topbar" id="topbar">
  <div class="brandcol">
-  <div class="brand"><span id="brandt" class="brh" title="Back to Player List">MPL</span><button class="pen brpen" id="brande" title="Edit name">&#9998;</button><span id="brandi" class="hide"><input id="brandx" maxlength="24"><button class="btn psv" id="brands">Save</button></span></div>
+  <div class="brand"><span id="brandt" class="brh" title="Back to Player List">MPL</span><button class="pen brpen" id="brande" title="Edit name">&#9998;</button><button class="pen brpen" id="vsnd" title="Kannada bid voice on / off" aria-label="Bid voice on or off">&#127908;</button><span id="brandi" class="hide"><input id="brandx" maxlength="24"><button class="btn psv" id="brands">Save</button></span></div>
   <div id="sst" class="bsub"></div>
   <div id="who" class="bsub who"></div>
  </div>
@@ -1951,7 +1951,7 @@ function knNum(n){n=Math.floor(+n)||0;if(n<=0)return"saasira";var U=["","ondu","
 var KNW={saasira:"ಸಾವಿರ",ondu:"ಒಂದು",eradu:"ಎರಡು",mooru:"ಮೂರು",naalku:"ನಾಲ್ಕು",aidu:"ಐದು",aaru:"ಆರು",elu:"ಏಳು",entu:"ಎಂಟು",ombattu:"ಒಂಬತ್ತು",hattu:"ಹತ್ತು",ippattu:"ಇಪ್ಪತ್ತು",muvvattu:"ಮೂವತ್ತು",nalavattu:"ನಲವತ್ತು",aivattu:"ಐವತ್ತು",aravattu:"ಅರವತ್ತು",eppattu:"ಎಪ್ಪತ್ತು",embattu:"ಎಂಬತ್ತು",tombattu:"ತೊಂಬತ್ತು",hannondu:"ಹನ್ನೊಂದು",hanneradu:"ಹನ್ನೆರಡು",hadimooru:"ಹದಿಮೂರು",hadinaalku:"ಹದಿನಾಲ್ಕು",hadinaidu:"ಹದಿನೈದು",hadinaaru:"ಹದಿನಾರು",hadinelu:"ಹದಿನೇಳು",hadinentu:"ಹದಿನೆಂಟು",hontombattu:"ಹತ್ತೊಂಬತ್ತು",nooru:"ನೂರು",laksha:"ಲಕ್ಷ",saavira:"ಸಾವಿರ"};
 function knNumK(n){return knNum(n).split(" ").map(function(w){return KNW[w]||w}).join(" ")}
 var VCS=[];try{if(window.speechSynthesis){VCS=speechSynthesis.getVoices()||[];speechSynthesis.onvoiceschanged=function(){VCS=speechSynthesis.getVoices()||[]}}}catch(e){}
-function sayBid(team,price){try{if(!SND||!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined")return;var vs=VCS.length?VCS:(speechSynthesis.getVoices()||[]),kv=null,ev=null,i;
+function sayBid(team,price){try{if(!VCON||!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined")return;var vs=VCS.length?VCS:(speechSynthesis.getVoices()||[]),kv=null,ev=null,i;
  for(i=0;i<vs.length;i++){if(/^kn/i.test(vs[i].lang)&&!kv)kv=vs[i];if(/^en[-_]IN/i.test(vs[i].lang)&&!ev)ev=vs[i]}
  var q=[];function add(t,v,rate){var u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:"en-IN";if(v)u.voice=v;u.volume=1;u.rate=rate;u.pitch=1;q.push(u)}
  var nm=String(team).replace(/[_\-]+/g," ");
@@ -2278,6 +2278,7 @@ $("pgback").onclick=function(){go(CURV==="elt"?"el":"p")};
 $("plgo").onclick=function(){go("el")};
 $("brandt").onclick=function(){go("p")};
 /* ===== celebrations and sounds ===== */
+var VCON=false;try{VCON=localStorage.getItem("mpl_vc")==="1"}catch(e){}
 var SVP="",LVA="info",LVSC="runs",LVF={t:"",v:""},LVT=null,BLB={},CEL={n:-1,ready:false},SND=true,AC=null;
 try{SND=localStorage.getItem("mpl_snd")!=="0"}catch(e){}
 function shirt(p){return[p.tn?String(p.tn).toUpperCase():"",p.tno?"#"+p.tno:"",p.ts||""].filter(Boolean).join(" \u00b7 ")}
@@ -2336,6 +2337,9 @@ function introTry(){if(INTRO||!SND||Date.now()-T0>20000)return;var a=acx();if(!a
 ["pointerdown","keydown","touchstart","click"].forEach(function(ev){document.addEventListener(ev,introTry,{passive:true})});
 setTimeout(introTry,400);
 function sndLabel(){$("snd").innerHTML=SND?"&#128266;":"&#128263;"}
+function vcLabel(){var e=$("vsnd");e.textContent=VCON?"\uD83D\uDD0A\u0C95":"\uD83D\uDD07\u0C95";e.style.opacity=VCON?"1":".55"}
+$("vsnd").onclick=function(){VCON=!VCON;try{localStorage.setItem("mpl_vc",VCON?"1":"0")}catch(e){}vcLabel();if(VCON)sayBid("Team",1000);else{try{speechSynthesis.cancel()}catch(e){}}toast(VCON?"Bid voice ON (Kannada)":"Bid voice OFF")};
+vcLabel();
 $("snd").onclick=function(){SND=!SND;try{localStorage.setItem("mpl_snd",SND?"1":"0")}catch(e){}sndLabel();if(SND){var a=acx();if(a)sndCoin(a.currentTime)}toast(SND?"Sound ON":"Sound OFF")};
 sndLabel();
 try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}
