@@ -687,6 +687,7 @@ table{font-size:13px}
 #alg input,#mlg input,#slg input{font-size:18px;padding:14px;background:#fff;color:#111;border:1px solid #bbb}
 #alg .sh input,#mlg .sh input,#slg .sh input{width:auto;padding:0}
 #alg .btn,#mlg .btn,#slg .btn{width:100%;font-size:19px;padding:14px;margin-top:14px;background:#1f3a8a;color:#fff}
+.tli{width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid #fff;vertical-align:middle;margin-right:6px;background:#fff}
 </style></head><body data-tab="p">
 <div id="spl" aria-hidden="true"><div class="spbg"></div><div class="spbeam b1"></div><div class="spbeam b2"></div><div class="spcrowd"></div>
 <button id="splx" type="button">Skip &#8250;</button>
@@ -1201,7 +1202,7 @@ $("aseto").onclick=function(){var b=+$("abud").value,m=+$("amaxp").value,E=funct
  if(b<hi)return E("Budget cannot be below "+fmt(hi)+" points, which a team has already spent.");
  if(m<hc)return E("Max players cannot be below "+hc+", which a team already has.");
  BUDGET=b;MAXP=m;save();render();$("asetm").style.color="#0b7a4b";$("asetm").textContent="Saved: "+fmt(b)+" points budget and "+m+" max players for every team."};
-function tl(i){return'<span class="dot" style="background:'+TC[i][0]+'"></span>'+esc(TEAMS[i])}
+function tl(i){var g=PH["~logo"+i];return(g&&/^data:image\//.test(g)?'<img class="tli" src="'+g+'" alt="" style="border-color:'+TC[i][0]+'">':'<span class="dot" style="background:'+TC[i][0]+'"></span>')+esc(TEAMS[i])}
 var STG=["League","Semi-final 1","Semi-final 2","Final"];
 function stg(f){return f.st||"League"}
 function mc(i){return FX.filter(function(f){return stg(f)==="League"&&(f.a===i||f.b===i)}).length}
