@@ -389,7 +389,7 @@ body[data-tab="l"]{--bgc:#e9edf0;color:#1d2330}
 #home.hide{display:none}
 .tile{border-radius:16px;padding:14px;color:#fff;min-width:0}
 .tile h2{font-size:18px}.tile .btn{margin:0;background:#fff;color:#16306e;font-weight:bold}.tile .btn.s{background:transparent;color:#fff;border:1px solid #fff}
-#ft{background:#177a40}#lt{background:#2d1558}
+#ft{background:#177a40}#lt{background:#2d1558}#avt{background:#0b5d7a}
 #f{margin-top:12px;color:#fff}
 #f>.card{color:var(--tx)}
 #f .teams{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
@@ -472,6 +472,8 @@ button.prow strong{color:#0b7a4b;white-space:nowrap}
 /* Home tiles: show only the titles */
 #ft .fth h2,#lt>h2{cursor:pointer}
 #lt>p,#lt>#ltb{display:none}
+#avt>p,#avt>#avb{display:none}#avt>h2{cursor:pointer;font-size:24px;margin:6px 0}
+#home:not(.tpo):not(.fo) #avt{grid-column:2;grid-row:2;margin-top:0}#home:not(.tpo):not(.fo) #avt>h2{font-size:16px;font-weight:bold;margin:0;line-height:1.3}
 #ft #eye{display:none}#home.tpo #eye{display:inline-block}
 #home:not(.fo) #ft>.pbtns{display:none}
 #ft .fth h2,#lt>h2{font-size:24px;margin:6px 0}
@@ -716,6 +718,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
  <div class="ddp hide" id="admp" role="menu">
   <div class="ddi" data-adm="a" role="menuitem"><span class="ic">&#128296;</span>Auction <span class="pb hide" id="pendb">0</span></div>
   <div class="ddi" data-adm="pu" role="menuitem"><span class="ic">&#128176;</span>Purchase Player</div>
+  <div class="ddi" data-adm="av" role="menuitem"><span class="ic">&#128065;</span>Auction View</div>
   <div class="ddi" data-adm="m" role="menuitem"><span class="ic">&#128197;</span>Match Table</div>
   <div class="ddi" data-adm="s" role="menuitem"><span class="ic">&#9999;&#65039;</span>Score Edit</div>
   <div class="ddi" data-adm="c" role="menuitem"><span class="ic">&#128467;</span>Schedule</div>
@@ -739,6 +742,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
 <div class="card" style="margin-top:14px"><h2>Edit history (original and edited details kept separately)</h2><div class="sc"><table id="hist"></table></div></div></section>
 </div>
 <div id="lt" class="tile"><h2>Live Score</h2><p>Scores and previous results.</p><button class="btn" id="ltb">Open Live Score</button></div>
+<div id="avt" class="tile"><h2>Auction View</h2><p>Watch the live auction. View only.</p><button class="btn" id="avb">Open Auction View</button></div>
 
 </div>
 
@@ -801,6 +805,14 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
    </div>
    <div class="card" id="ptm"></div>
    <div class="card" id="pun"></div>
+ </div>
+</section>
+
+<section id="av" class="hide">
+ <div style="max-width:620px;margin:0 auto">
+  <div class="card" id="avmain"></div>
+  <div class="card" id="avtm"></div>
+  <div class="card" id="avun"></div>
  </div>
 </section>
 
@@ -1045,17 +1057,17 @@ function go(t){var orig=t;if(t==="f")t="home";else{ADM=false;FOPEN=false;closeMo
  var mod=(t==="a"||t==="f"||t==="m"||t==="s");
  if(mod&&!(ORG||SCLOG||MTLOG)){ADMPEND=t;t="act";mod=false}
  var fo=FOPEN&&ADM;$("f").classList.toggle("hide",!fo);$("home").classList.toggle("fo",fo);$("ftb").textContent=fo?"Close organiser tools":"Manage teams";
- var pub=(t==="c"||t==="l"||t==="el"||t==="elt"||t==="pu"),view=(mod||pub)?t:(t==="act"?"act":"home"),li=!!(ORG||SCLOG||MTLOG),nm={a:"Auction",f:"Final Team",m:"Match Table",s:"Score Edit",c:"Schedule",l:"Live Score",el:"Enrolled players",elt:"Player type details",pu:"Purchase Player"};
+ var pub=(t==="c"||t==="l"||t==="el"||t==="elt"||t==="pu"||t==="av"),view=(mod||pub)?t:(t==="act"?"act":"home"),li=!!(ORG||SCLOG||MTLOG),nm={a:"Auction",f:"Final Team",m:"Match Table",s:"Score Edit",c:"Schedule",l:"Live Score",el:"Enrolled players",elt:"Player type details",pu:"Purchase Player",av:"Auction View"};
  if(mod)ADMSEL=t;
  $("home").classList.toggle("hide",view!=="home");$("act").classList.toggle("hide",view!=="act");
  ["a","m","s"].forEach(function(k){$(k).classList.toggle("hide",!(mod&&k===t))});
- $("vc").classList.toggle("hide",view!=="c");$("el").classList.toggle("hide",view!=="el");$("elt").classList.toggle("hide",view!=="elt");$("pu").classList.toggle("hide",view!=="pu");$("l").classList.toggle("hide",view!=="l");
+ $("vc").classList.toggle("hide",view!=="c");$("el").classList.toggle("hide",view!=="el");$("elt").classList.toggle("hide",view!=="elt");$("pu").classList.toggle("hide",view!=="pu");$("av").classList.toggle("hide",view!=="av");$("l").classList.toggle("hide",view!=="l");
  $("actlogin").classList.toggle("hide",li);$("actbody").classList.toggle("hide",!li);
  $("admcur").textContent=(mod||pub)?nm[t]:"Menu";$("admb").classList.toggle("on",mod||pub);
  var cur=(view==="el"||view==="elt")?"home":view;Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(d){d.classList.toggle("on",d.getAttribute("data-nav")===cur)});
  Array.prototype.forEach.call($("admp").querySelectorAll(".ddi"),function(d){d.classList.toggle("cur",(mod||pub)&&d.getAttribute("data-adm")===t)});
  $("pghead").classList.toggle("hide",view==="home");$("pgttl").textContent=view==="act"?"Login":(nm[t]||"");$("beye").style.display=(t==="pu")?"":"none";rlUpd(view);
- document.body.setAttribute("data-tab",(mod||pub)?((t==="el"||t==="elt")?"p":(t==="pu"?"a":t)):(view==="act"?"act":"p"));
+ document.body.setAttribute("data-tab",(mod||pub)?((t==="el"||t==="elt")?"p":((t==="pu"||t==="av")?"a":t)):(view==="act"?"act":"p"));
  var changed=view!==CURV;CURV=view;try{var sv=(mod||pub)?t:"";if(t==="l"&&SVP==="polls")sv="ap";if(sv)sessionStorage.setItem("mpl_view",sv);else sessionStorage.removeItem("mpl_view")}catch(x){}render();
  if(changed)window.scrollTo(0,0);
  if(orig==="f"){try{$("ft").scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"})}catch(x){}}
@@ -1701,6 +1713,7 @@ $("tsel").onchange=function(){TF=this.value;pagesRender()};
 Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(b){b.onclick=function(){go(b.getAttribute("data-nav"))}});
 function openManage(){closeMo("tp");ADM=true;FOPEN=true;go("f")}
 $("ftb").onclick=function(){if(FOPEN&&ADM)go("p");else accLogin()};
+$("avb").onclick=function(){go("av")};$("avt").querySelector("h2").onclick=function(){go("av")};
 $("ltb").onclick=function(){$("lvm").value="";go("l")};
 var TPI=-1;
 function tnRender(){$("tnames").innerHTML=""}
@@ -1951,14 +1964,15 @@ function knNum(n){n=Math.floor(+n)||0;if(n<=0)return"saasira";var U=["","ondu","
 var KNW={saasira:"ಸಾವಿರ",ondu:"ಒಂದು",eradu:"ಎರಡು",mooru:"ಮೂರು",naalku:"ನಾಲ್ಕು",aidu:"ಐದು",aaru:"ಆರು",elu:"ಏಳು",entu:"ಎಂಟು",ombattu:"ಒಂಬತ್ತು",hattu:"ಹತ್ತು",ippattu:"ಇಪ್ಪತ್ತು",muvvattu:"ಮೂವತ್ತು",nalavattu:"ನಲವತ್ತು",aivattu:"ಐವತ್ತು",aravattu:"ಅರವತ್ತು",eppattu:"ಎಪ್ಪತ್ತು",embattu:"ಎಂಬತ್ತು",tombattu:"ತೊಂಬತ್ತು",hannondu:"ಹನ್ನೊಂದು",hanneradu:"ಹನ್ನೆರಡು",hadimooru:"ಹದಿಮೂರು",hadinaalku:"ಹದಿನಾಲ್ಕು",hadinaidu:"ಹದಿನೈದು",hadinaaru:"ಹದಿನಾರು",hadinelu:"ಹದಿನೇಳು",hadinentu:"ಹದಿನೆಂಟು",hontombattu:"ಹತ್ತೊಂಬತ್ತು",nooru:"ನೂರು",laksha:"ಲಕ್ಷ",saavira:"ಸಾವಿರ"};
 function knNumK(n){return knNum(n).split(" ").map(function(w){return KNW[w]||w}).join(" ")}
 var VCS=[];try{if(window.speechSynthesis){VCS=speechSynthesis.getVoices()||[];speechSynthesis.onvoiceschanged=function(){VCS=speechSynthesis.getVoices()||[]}}}catch(e){}
+function pickV(vs,re){var c=[],i,n;for(i=0;i<vs.length;i++)if(re.test(vs[i].lang))c.push(vs[i]);if(!c.length)return null;for(i=0;i<c.length;i++){n=c[i].name+" "+c[i].voiceURI;if(/(^|[^a-z])male|\bman\b|ravi|prabhat|hemant|madhur|kannada.*(male)|-x-(knd|end|hid)\b/i.test(n)&&!/female/i.test(n))return c[i]}for(i=0;i<c.length;i++)if(!/female|heera|kalpana|swara|neerja|aditi|priya|veena|lekha/i.test(c[i].name+" "+c[i].voiceURI))return c[i];return c[0]}
 function sayBid(team,price){try{if(!VCON||!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined")return;var vs=VCS.length?VCS:(speechSynthesis.getVoices()||[]),kv=null,ev=null,i;
- for(i=0;i<vs.length;i++){if(/^kn/i.test(vs[i].lang)&&!kv)kv=vs[i];if(/^en[-_]IN/i.test(vs[i].lang)&&!ev)ev=vs[i]}
- var q=[];function add(t,v,rate){var u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:"en-IN";if(v)u.voice=v;u.volume=1;u.rate=rate;u.pitch=1;q.push(u)}
+ kv=pickV(vs,/^kn/i);ev=pickV(vs,/^en[-_]IN/i)||pickV(vs,/^hi/i)
+ var q=[];function add(t,v,rate){var u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:"en-IN";if(v)u.voice=v;u.volume=1;u.rate=rate*.92;u.pitch=.8;q.push(u)}
  var nm=String(team).replace(/[_\-]+/g," ");
  if(kv){add(nm,ev||kv,.8);add("\u0CAE\u0CCA\u0CA4\u0CCD\u0CA4 \u0C8F\u0CB0\u0CBF\u0CB8\u0CBF\u0CA6\u0CB0\u0CC1. "+knNumK(price)+" \u0CAA\u0CBE\u0CAF\u0CBF\u0C82\u0C9F\u0CCD\u0CB8\u0CCD",kv,.8)}
  else{add(nm,ev,.75);add("raised to "+(+price)+" points",ev,.8)}
  speechSynthesis.cancel();q.forEach(function(u){speechSynthesis.speak(u)})}catch(e){}}
-function bidTick(){var lb=$("tlgo");if(lb){var sh=TSES>=0&&ACT[TSES]&&CURV!=="pu"&&!BEYE;lb.classList.toggle("hide",!sh);if(sh)lb.textContent="Logout - "+TEAMS[TSES]}if(BID&&BID.q!==SPQ){SPQ=BID.q;if(Date.now()-BID.seen<4000&&CURV==="pu"&&S.selected&&BID.n===S.selected.name)sayBid(BID.team,BID.price)}var cd=$("bcd"),sb=$("bsold");if(!cd||!sb)return;
+function bidTick(){var lb=$("tlgo");if(lb){var sh=TSES>=0&&ACT[TSES]&&CURV!=="pu"&&!BEYE;lb.classList.toggle("hide",!sh);if(sh)lb.textContent="Logout - "+TEAMS[TSES]}if(BID&&BID.q!==SPQ){SPQ=BID.q;if(Date.now()-BID.seen<4000&&(CURV==="pu"||CURV==="av")&&S.selected&&BID.n===S.selected.name)sayBid(BID.team,BID.price)}var cd=$("bcd"),sb=$("bsold");if(!cd||!sb)return;
  var lk=false;$("binc").querySelectorAll("button").forEach(function(b){if(b.disabled!==lk)b.disabled=lk});
  if(!S.selected||!BID||BID.n!==S.selected.name){cd.textContent="";cd.className="bcd";sb.disabled=true;sb.textContent="Sold";if(!$("rdm").classList.contains("hide"))closeMo("rdm");return}
  var el=Date.now()-BID.seen;if(BID.q!==RDQ&&!$("rdm").classList.contains("hide"))closeMo("rdm");
@@ -1970,6 +1984,21 @@ function bidTick(){var lb=$("tlgo");if(lb){var sh=TSES>=0&&ACT[TSES]&&CURV!=="pu
  cd.textContent=ORG?"Highest bid: "+BID.team+" - "+fmt(BID.price)+" pts. Click Sold to confirm the sale.":"Highest bid: "+BID.team+" - "+fmt(BID.price)+" pts. Waiting for the organiser to confirm the sale.";cd.className="bcd on";sb.disabled=false;sb.textContent="Sold to "+BID.team+" - "+fmt(BID.price)+" pts"}
 function saleCancelled(){SMQ=null}
 setInterval(bidTick,250);
+var AVC={};
+function avSet(id,h){if(AVC[id]!==h){AVC[id]=h;$(id).innerHTML=h}}
+function avRender(){if(CURV!=="av")return;var p=S.selected,h='<h2>Auction View <span class="mu2">(view only)</span></h2>';
+ if(p){h+=profHtml(p);
+  h+=BID?'<div class="bcur"><div class="bl">Highest bid</div><div class="bv"><b>'+esc(BID.team)+'</b> &nbsp;'+fmt(BID.price)+' pts</div></div>':'<div class="bcur"><div class="bl">No bids yet</div><div class="bv">Waiting for the first team to bid</div></div>';
+  var cd=$("bcd");if(cd&&cd.innerHTML)h+='<div class="'+cd.className+'">'+cd.innerHTML+'</div>';
+  if(BID&&BID.hist.length)h+='<div class="bhist">'+BID.hist.slice(-8).reverse().map(function(x){return'<div>'+esc(x.team)+' raised +'+fmt(x.inc)+' &rarr; <b>'+fmt(x.price)+'</b></div>'}).join("")+'</div>'}
+ else{h+='<div class="mu" style="margin:8px 0">No player is in the auction right now.</div>'}
+ var lp=S.purchases.length?S.purchases[S.purchases.length-1]:null;
+ if(lp)h+='<div class="blast" style="display:block;margin-top:10px"><b>Last sold:</b> '+esc(lp.name)+' &rarr; '+esc(lp.team)+' for '+fmt(lp.price)+' pts</div>';
+ avSet("avmain",h);
+ var a=$("ptm"),b=$("pun");if(a&&b){avSet("avtm",a.innerHTML);avSet("avun",b.innerHTML)}}
+['avtm','avun'].forEach(function(id){$(id).onclick=function(e){var el=e.target.closest&&e.target.closest("[data-pt]");if(!el)return;var k=el.getAttribute("data-pt");PTO[k]=!PTO[k];ptRender();avRender()}});
+setInterval(avRender,500);
+
 $("blf").addEventListener("submit",function(e){e.preventDefault();var u=$("bl_u").value.trim(),w=$("bl_p").value,k=u?accKey(u):null,M=function(m){$("bl_m").textContent=m};
  if(!k){TEAMS.forEach(function(t,i){if(ACT[i]&&t.toLowerCase()===u.toLowerCase()&&TL["t"+i])k="t"+i})}
  if(!u||!w)return M("Enter the team name and password.");
@@ -2203,7 +2232,7 @@ $("dbc").onclick=function(){if(needOrg())return;var u=$("dbu").value.trim().repl
  if(!sbOn()){setSync("none");$("dbm").textContent="Disconnected. Data stays on this device only.";return}
  setSync("pending");$("dbm").textContent="Connecting...";syncPull(true).then(function(){$("dbm").textContent="Done. The status line at the top shows if it is connected."})};
 setInterval(function(){syncPull(false)},5000);
-setInterval(function(){if(S.selected||CURV==="pu")syncPull(false)},1500);
+setInterval(function(){if(S.selected||CURV==="pu"||CURV==="av")syncPull(false)},1500);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)syncPull(false)});
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}})}
 
@@ -2346,7 +2375,7 @@ sndLabel();
 try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}
 window.addEventListener("pageshow",function(e){if(e.persisted)location.reload()});
 render();
-try{var _sv=sessionStorage.getItem("mpl_view");if(_sv==="ap"){SVP="polls";LVA="info";go("l")}else if(_sv&&/^(a|m|s|c|l|el|elt|pu)$/.test(_sv))go(_sv)}catch(e){}
+try{var _sv=sessionStorage.getItem("mpl_view");if(_sv==="ap"){SVP="polls";LVA="info";go("l")}else if(_sv&&/^(a|m|s|c|l|el|elt|pu|av)$/.test(_sv))go(_sv)}catch(e){}
 if(sbOn()){setSync("pending");syncPull(true)}else setSync("none");
 CEL.ready=!sbOn();
 try{if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js")}catch(e){}
