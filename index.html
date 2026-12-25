@@ -729,7 +729,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
 <div id="tbn" class="card hide"></div>
 <section id="p">
  <button class="plgo" id="plgo" aria-label="Open enrolled players"><span class="plt">Enrolled players <span class="chip" id="alc">0</span></span><b>&#8250;</b></button>
- <div class="pbtns" style="margin-top:10px"><button class="btn" id="addbtn">+ Add player</button><button class="btn s dl" data-dl="p">Download</button></div>
+ <div class="pbtns" style="margin-top:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="addbtn">+ Add player</button><select id="dlsel" aria-label="Choose download" style="flex:1;min-width:0;max-width:220px;padding:9px 6px;border:1px solid #c98a2b;border-radius:10px;background:#fffaf0;color:#8a5a12;font-weight:600"><option value="p">Player list</option><option value="el">Enrolled players</option><option value="et">Player type details</option><option value="a">Purchased players</option><option value="f">Final teams</option><option value="m">Match table</option><option value="s">Score and schedule</option><option value="c">Match schedule</option></select><button class="btn s dl" id="dlgo" data-dl="p">Download</button></div>
  <div class="mu hide" id="cnt"></div><div id="enoff" class="mu hide" style="color:#c0392b;font-weight:bold;margin-top:8px">Enrolment is off. Ask your Admin to turn it on for Auction.</div>
 </section>
 <div id="ft" class="tile"><div class="fth"><h2>Final Team</h2><button id="eye" title="Admin view" aria-label="Admin view">&#128065;</button></div><div id="tnames"></div>
@@ -2160,6 +2160,7 @@ function dlTeam(i){var t=TEAMS[i],own=OWN[i]||"",l=S.purchases.filter(function(p
  dlFile("mpl_team_"+t.replace(/[^A-Za-z0-9_-]+/g,"_")+".pdf","MPL Auction - "+t,R)}
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-dlt]"):null;if(b)dlTeam(+b.getAttribute("data-dlt"))});
 var DLN={p:"mpl_player_list.pdf",a:"mpl_auction_purchases.pdf",f:"mpl_final_teams.pdf",m:"mpl_match_table.pdf",s:"mpl_score_and_schedule.pdf",c:"mpl_schedule.pdf",el:"mpl_enrolled_players.pdf",et:"mpl_enrolled_by_type.pdf"},DLT={p:"MPL Auction - Player List",a:"MPL Auction - Purchased Players",f:"MPL Auction - Final Teams",m:"MPL Auction - Match Table",s:"MPL Auction - Score and Schedule",c:"MPL Auction - Match Schedule",el:"MPL Auction - Enrolled Players",et:"MPL Auction - Enrolled Players by Type"};
+$("dlsel").onchange=function(){$("dlgo").setAttribute("data-dl",this.value)};
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-dl]"):null;if(b){var k=b.getAttribute("data-dl");dlFile(DLN[k],DLT[k],dlRows(k))}});
 function realCfg(v){return(v&&!/YOUR-/i.test(v))?v:""}
 var DBCFG=realCfg(window.MPL_SUPABASE&&window.MPL_SUPABASE.url),KEYCFG=realCfg(window.MPL_SUPABASE&&window.MPL_SUPABASE.key),DBURL="",DBKEY="";
