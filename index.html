@@ -1948,9 +1948,16 @@ function knNum(n){n=Math.floor(+n)||0;if(n<=0)return"saasira";var U=["","ondu","
  function b100(x){if(x<10)return U[x];if(x<20)return E[x-10];return T[Math.floor(x/10)]+(x%10?" "+U[x%10]:"")}
  function b1000(x){var h=Math.floor(x/100),r=x%100,o=[];if(h)o.push(h>1?U[h]+" nooru":"nooru");if(r)o.push(b100(r));return o.join(" ")}
  var o=[],l=Math.floor(n/100000),k=Math.floor(n/1000)%100,r=n%1000;if(l)o.push(b100(l)+" laksha");if(k)o.push((k>1?b100(k)+" ":"")+"saavira");if(r)o.push(b1000(r));return o.join(" ")}
-function sayBid(team,price){try{if(!SND||!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined")return;var vs=speechSynthesis.getVoices()||[],kv=null;for(var i=0;i<vs.length;i++)if(/^kn/i.test(vs[i].lang)){kv=vs[i];break}
- var u=new SpeechSynthesisUtterance(kv?team+" \u0CA4\u0C82\u0CA1\u0CA6\u0CB5\u0CB0\u0CC1 \u0CAE\u0CCA\u0CA4\u0CCD\u0CA4 \u0C8F\u0CB0\u0CBF\u0CB8\u0CBF\u0CA6\u0CB0\u0CC1. "+price+" \u0CAA\u0CBE\u0CAF\u0CBF\u0C82\u0C9F\u0CCD\u0CB8\u0CCD":team+" tandavaru mottha erisidaru. "+knNum(price)+" points");
- u.lang=kv?kv.lang:"en-IN";if(kv)u.voice=kv;u.volume=1;u.rate=kv?.95:.85;u.pitch=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+var KNW={saasira:"ಸಾವಿರ",ondu:"ಒಂದು",eradu:"ಎರಡು",mooru:"ಮೂರು",naalku:"ನಾಲ್ಕು",aidu:"ಐದು",aaru:"ಆರು",elu:"ಏಳು",entu:"ಎಂಟು",ombattu:"ಒಂಬತ್ತು",hattu:"ಹತ್ತು",ippattu:"ಇಪ್ಪತ್ತು",muvvattu:"ಮೂವತ್ತು",nalavattu:"ನಲವತ್ತು",aivattu:"ಐವತ್ತು",aravattu:"ಅರವತ್ತು",eppattu:"ಎಪ್ಪತ್ತು",embattu:"ಎಂಬತ್ತು",tombattu:"ತೊಂಬತ್ತು",hannondu:"ಹನ್ನೊಂದು",hanneradu:"ಹನ್ನೆರಡು",hadimooru:"ಹದಿಮೂರು",hadinaalku:"ಹದಿನಾಲ್ಕು",hadinaidu:"ಹದಿನೈದು",hadinaaru:"ಹದಿನಾರು",hadinelu:"ಹದಿನೇಳು",hadinentu:"ಹದಿನೆಂಟು",hontombattu:"ಹತ್ತೊಂಬತ್ತು",nooru:"ನೂರು",laksha:"ಲಕ್ಷ",saavira:"ಸಾವಿರ"};
+function knNumK(n){return knNum(n).split(" ").map(function(w){return KNW[w]||w}).join(" ")}
+var VCS=[];try{if(window.speechSynthesis){VCS=speechSynthesis.getVoices()||[];speechSynthesis.onvoiceschanged=function(){VCS=speechSynthesis.getVoices()||[]}}}catch(e){}
+function sayBid(team,price){try{if(!SND||!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined")return;var vs=VCS.length?VCS:(speechSynthesis.getVoices()||[]),kv=null,ev=null,i;
+ for(i=0;i<vs.length;i++){if(/^kn/i.test(vs[i].lang)&&!kv)kv=vs[i];if(/^en[-_]IN/i.test(vs[i].lang)&&!ev)ev=vs[i]}
+ var q=[];function add(t,v,rate){var u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:"en-IN";if(v)u.voice=v;u.volume=1;u.rate=rate;u.pitch=1;q.push(u)}
+ var nm=String(team).replace(/[_\-]+/g," ");
+ if(kv){add(nm,ev||kv,.8);add("\u0CAE\u0CCA\u0CA4\u0CCD\u0CA4 \u0C8F\u0CB0\u0CBF\u0CB8\u0CBF\u0CA6\u0CB0\u0CC1. "+knNumK(price)+" \u0CAA\u0CBE\u0CAF\u0CBF\u0C82\u0C9F\u0CCD\u0CB8\u0CCD",kv,.8)}
+ else{add(nm,ev,.75);add("raised to "+(+price)+" points",ev,.8)}
+ speechSynthesis.cancel();q.forEach(function(u){speechSynthesis.speak(u)})}catch(e){}}
 function bidTick(){var lb=$("tlgo");if(lb){var sh=TSES>=0&&ACT[TSES]&&CURV!=="pu"&&!BEYE;lb.classList.toggle("hide",!sh);if(sh)lb.textContent="Logout - "+TEAMS[TSES]}if(BID&&BID.q!==SPQ){SPQ=BID.q;if(Date.now()-BID.seen<4000&&CURV==="pu"&&S.selected&&BID.n===S.selected.name)sayBid(BID.team,BID.price)}var cd=$("bcd"),sb=$("bsold");if(!cd||!sb)return;
  var lk=false;$("binc").querySelectorAll("button").forEach(function(b){if(b.disabled!==lk)b.disabled=lk});
  if(!S.selected||!BID||BID.n!==S.selected.name){cd.textContent="";cd.className="bcd";sb.disabled=true;sb.textContent="Sold";if(!$("rdm").classList.contains("hide"))closeMo("rdm");return}
