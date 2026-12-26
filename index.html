@@ -688,6 +688,14 @@ table{font-size:13px}
 #alg .sh input,#mlg .sh input,#slg .sh input{width:auto;padding:0}
 #alg .btn,#mlg .btn,#slg .btn{width:100%;font-size:19px;padding:14px;margin-top:14px;background:#1f3a8a;color:#fff}
 .tli{width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid #fff;vertical-align:middle;margin-right:6px;background:#fff}
+#s .stab,#s .sxr{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+#s .stab button,#s .sxr button{flex:1 1 auto;padding:9px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:bold;font-size:14px}
+#s .stab button.on,#s .sxr button.on{background:#fff;color:#0f4a4c}
+#s #sset input,#s #sset select,#s .stm0 input{min-height:38px;padding:6px 8px;font-size:15px}
+#s #sset label,#s .stm0 label{font-size:13px;margin-bottom:2px}
+#s #xa_l label,#s #xb_l label{font-size:14px}
+#s #sx+.sbtn,#s .sxr+.sbtn{margin-top:6px}
+#s #sctl .srow>div:nth-child(4){display:none}
 </style></head><body data-tab="p">
 <div id="spl" aria-hidden="true"><div class="spbg"></div><div class="spbeam b1"></div><div class="spbeam b2"></div><div class="spcrowd"></div>
 <button id="splx" type="button">Skip &#8250;</button>
@@ -847,11 +855,13 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
   <div class="card" id="rcard"><h2>Scoreboard</h2>
    <label>Match (the match schedule is below)</label><select id="sm"></select>
    <div id="scb" style="display:none">
-    <div class="srow" style="margin-top:8px"><div><label>Venue</label><input id="mvn" autocomplete="off"></div><div><label>Date and time</label><input id="mdt" type="datetime-local"></div></div>
+    <div class="srow stm0" style="margin-top:8px"><div><label>Venue</label><input id="mvn" autocomplete="off"></div><div><label>Date and time</label><input id="mdt" type="datetime-local"></div></div>
     <div id="sset" style="margin-top:8px">
-     <div class="srow"><div><label>Overs per innings</label><input id="ovn" type="number" min="1" max="50"></div><div><label>Max overs per bowler (enter manually)</label><input id="mob" type="number" min="0" max="50"></div><div><label>Toss won by (tap the team)</label><div id="tw" class="tgrp"></div></div><div><label>Elected to</label><select id="te"><option value="bat">Bat first</option><option value="bowl">Bowl first</option></select></div></div>
-     <div class="g2" style="margin-top:10px"><div><b id="xa_t"></b><div id="xa_l"></div></div><div><b id="xb_t"></b><div id="xb_l"></div></div></div>
-     <div class="mu2">The full squad of each team is listed above. Tick the players who play in this match. Players left unticked stay as substitutes (they can come in with Replace an injured player).</div>
+     <div class="stab" id="stabs"><button type="button" data-st="m" class="on">Match details</button><button type="button" data-st="q">Squad</button></div>
+     <div class="srow stm"><div><label>Overs per innings</label><input id="ovn" type="number" min="1" max="50"></div><div><label>Max overs per bowler (enter manually)</label><input id="mob" type="number" min="0" max="50"></div><div><label>Toss won by (tap the team)</label><div id="tw" class="tgrp"></div></div><div><label>Elected to</label><select id="te"><option value="bat">Bat first</option><option value="bowl">Bowl first</option></select></div></div>
+     <div class="stq" style="margin-top:8px"><label>Select team squad</label><select id="sqsel"></select></div>
+     <div class="g2 stq" style="margin-top:8px"><div><b id="xa_t"></b><div id="xa_l"></div></div><div><b id="xb_t"></b><div id="xb_l"></div></div></div>
+     <div class="mu2 stq">The full squad of each team is listed above. Tick the players who play in this match. Players left unticked stay as substitutes (they can come in with Replace an injured player).</div>
      <button class="btn wb" id="mst0" style="margin-top:8px">Start match</button>
     </div>
     <div id="sliv" style="display:none;margin-top:8px">
@@ -859,6 +869,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
      <div id="sctl">
       <div class="srow" style="margin-top:8px"><div><label>Striker</label><select id="ss"></select></div><div><label>Non-striker</label><select id="sn"></select></div><div><label>Bowler</label><select id="sw"></select></div><div><label>Ball type</label><select id="sk"><option value="n">Normal</option><option value="wd">Wide</option><option value="nb">No ball</option><option value="bye">Bye</option><option value="lb">Leg bye</option><option value="pen">Penalty runs</option></select></div></div>
       <div id="sout" class="mu2" style="margin-top:6px"></div>
+      <div class="sxr" id="sx"><button type="button" data-k="n">Normal</button><button type="button" data-k="wd">Wide</button><button type="button" data-k="nb">No ball</button><button type="button" data-k="bye">Bye</button><button type="button" data-k="lb">Leg bye</button><button type="button" data-k="pen">Penalty</button><button type="button" id="swp">&#8646; Swap</button></div>
       <div class="sbtn"><button class="btn" data-r="0">0</button><button class="btn" data-r="1">1</button><button class="btn" data-r="2">2</button><button class="btn" data-r="3">3</button><button class="btn" data-r="4">4</button><button class="btn" data-r="5">5</button><button class="btn" data-r="6">6</button><button class="btn" data-a="X" style="background:#d62828;color:#fff">Wicket</button><button class="btn" data-a="U">Undo last ball</button><button class="btn" data-a="E">End innings</button><button class="btn" data-a="P" id="pbt">Pause match</button></div>
       <div id="wkp" class="hide" style="padding:10px;background:rgba(0,0,0,.25);border-radius:10px;margin-bottom:8px"><div class="srow"><div><label>How out</label><select id="wt"><option>Bowled</option><option>Caught</option><option>LBW</option><option>Stumped</option><option>Run out</option><option>Hit wicket</option><option>Retired hurt</option><option>Retired out</option></select></div><div><label>Batsman</label><select id="wo"></select></div><div><label>Fielder</label><select id="wf"></select></div><div><label>Runs completed (run out)</label><select id="wr"><option>0</option><option>1</option><option>2</option><option>3</option></select></div></div><button class="btn wb" id="wok" style="margin-top:8px">Confirm wicket</button> <button class="btn wb" id="wcx" style="margin-top:8px">Cancel</button></div>
      </div>
@@ -1599,8 +1610,8 @@ function ordn(n){var q=["th","st","nd","rd"],v=n%100;return n+(q[(v-20)%10]||q[v
 function lvTable(){var st=standings();if(!st.length)return'<div class="mu2">No teams yet.</div>';
  return'<table class="stb"><thead><tr><th class="n">#</th><th>Teams</th><th class="n">P</th><th class="n">W</th><th class="n">L</th><th class="n">T</th><th class="n">NR</th><th class="n">PTS</th><th class="n">NRR</th></tr></thead><tbody>'+st.map(function(x,i){return'<tr><td class="n">'+(i+1)+'</td><td>'+tl(x.i)+(OWN[x.i]?'<div class="mu2">'+esc(OWN[x.i])+'</div>':'')+'</td><td class="n">'+x.p+'</td><td class="n">'+x.w+'</td><td class="n">'+x.l+'</td><td class="n">'+x.t+'</td><td class="n">'+x.nr+'</td><td class="n"><b>'+x.pt+'</b></td><td class="n">'+(x.nrr>=0?"+":"")+x.nrr.toFixed(3)+'</td></tr>'}).join("")+'</tbody></table><div class="mu2" style="margin-top:8px">Win = 2 points. NRR = net run rate.</div>'}
 function lvSched(){var vs={};FX.forEach(function(f){if(f.venue)vs[f.venue]=1});
- var h='<div class="sft"><select id="lvft"><option value="">Team: ALL</option>'+TEAMS.map(function(t,i){return ACT[i]?'<option value="'+i+'"'+(LVF.t===String(i)?" selected":"")+'>'+esc(t)+'</option>':""}).join("")+'</select><select id="lvfv"><option value="">Venue: ALL</option>'+Object.keys(vs).map(function(v){return'<option value="'+esc(v)+'"'+(LVF.v===v?" selected":"")+'>'+esc(v)+'</option>'}).join("")+'</select></div>',G={},keys=[];
- FX.forEach(function(f,k){if(LVF.t!==""&&f.a!==+LVF.t&&f.b!==+LVF.t)return;if(LVF.v&&f.venue!==LVF.v)return;var d=String(f.dt||"").slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))d="~";if(!G[d]){G[d]=[];keys.push(d)}G[d].push(k)});
+ var h='<div class="sft"><select id="lvft"><option value="">Team: ALL</option>'+TEAMS.map(function(t,i){return ACT[i]?'<option value="'+i+'"'+(LVF.t===String(i)?" selected":"")+'>'+esc(t)+'</option>':""}).join("")+'</select></div>',G={},keys=[];
+ FX.forEach(function(f,k){if(LVF.t!==""&&f.a!==+LVF.t&&f.b!==+LVF.t)return;var d=String(f.dt||"").slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))d="~";if(!G[d]){G[d]=[];keys.push(d)}G[d].push(k)});
  keys.sort();var mn=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],dn=["SUN","MON","TUE","WED","THU","FRI","SAT"];
  h+=keys.map(function(d){var dt=d==="~"?null:new Date(d+"T00:00"),hd=dt?dn[dt.getDay()]+", "+mn[dt.getMonth()]+" "+dt.getDate()+" "+dt.getFullYear():"DATE TO BE ANNOUNCED";
   return'<div class="sgrp">'+hd+'</div>'+G[d].map(function(k){var f=FX[k],p=String(f.dt||"").split("T"),tm="";if(p[1]){var hh=+p[1].slice(0,2);tm=(hh%12||12)+":"+p[1].slice(3,5)+(hh<12?" AM":" PM")}
@@ -1695,7 +1706,8 @@ function liveRender(){var sel=$("lvm"),cur=sel.value;
   var pol=!det&&SVP==="polls";$("lvtitle").style.display=pol?"none":"";$("lvbar").style.display=pol?"none":"";$("pgttl").textContent=pol?"Auction Polls":"Live Score";$("admcur").textContent=pol?"Auction Polls":"Live Score";$("lvtitle").innerHTML=serTitle();$("lvbar").innerHTML=[["","Home"],["matches","Schedule"],["table","Table"],["stats","Stats"]].map(function(x){return'<button data-lvp="'+x[0]+'" class="'+(!det&&SVP===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("");
   $("lvhome").classList.toggle("hide",det||SVP!=="");$("lvser").classList.toggle("hide",det||SVP==="");$("lvdet").classList.toggle("hide",!det);
   if(!det&&SVP!==""){var op={};Array.prototype.forEach.call($("lvser").querySelectorAll("details[open]"),function(d){op[d.getAttribute("data-id")]=1});$("lvser").innerHTML=lvSeries();Array.prototype.forEach.call($("lvser").querySelectorAll("details"),function(d){if(op[d.getAttribute("data-id")])d.open=true})}
-  if(det){celebWatch(+kv);$("lvdet").innerHTML=lvDetail(+kv)}else if(SVP===""){BLB={};var sp={};Array.prototype.forEach.call($("lvhome").querySelectorAll(".cbtrack"),function(t){sp[t.id]=t.scrollLeft});$("lvhome").innerHTML=lvHome();Object.keys(sp).forEach(function(id){var t=$(id);if(t)t.scrollLeft=sp[id]})}}
+  FX.forEach(function(f,k){if(f&&f.started&&!f.r&&!(det&&k===+kv))celebWatch(k)});
+  if(det){celebWatch(+kv);$("lvdet").innerHTML=lvDetail(+kv)}else if(SVP===""){var sp={};Array.prototype.forEach.call($("lvhome").querySelectorAll(".cbtrack"),function(t){sp[t.id]=t.scrollLeft});$("lvhome").innerHTML=lvHome();Object.keys(sp).forEach(function(id){var t=$(id);if(t)t.scrollLeft=sp[id]})}}
  if($("l").classList.contains("hide"))BLB={};pagesRender()}
 $("lvm").onchange=function(){render()};
 $("l").addEventListener("change",function(e){if(e.target.id==="lvft"){LVF.t=e.target.value;render()}else if(e.target.id==="lvfv"){LVF.v=e.target.value;render()}});
@@ -1726,7 +1738,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(b)
 function openManage(){closeMo("tp");ADM=true;FOPEN=true;go("f")}
 $("ftb").onclick=function(){if(FOPEN&&ADM)go("p");else accLogin()};
 $("avb").onclick=function(){go("av")};$("avt").querySelector("h2").onclick=function(){go("av")};
-$("ltb").onclick=function(){$("lvm").value="";go("l")};
+$("ltb").onclick=function(){SVP="";LVA="info";$("lvm").value="";go("l")};
 var TPI=-1;
 function tnRender(){$("tnames").innerHTML=""}
 function pic(k,n){return PH[k]?'<img class="av" src="'+PH[k]+'" alt="">':avh(n,true)}
@@ -1857,7 +1869,7 @@ function ftCollapse(){closeMo("tp");$("home").classList.remove("tpo")}
 function ftLoggedOut(){return !!($("tform")||$("tvb"))}
 $("ft").querySelector(".fth h2").onclick=function(){if(FOPEN&&ADM)return;if($("tp").classList.contains("hide"))accLogin();else if(ftLoggedOut())setTimeout(ftCollapse,0)};
 document.addEventListener("click",function(e){if($("tp").classList.contains("hide")||!ftLoggedOut())return;var t=e.target;if(!t.isConnected)return;if(t.closest&&t.closest("#ft,#tfm,#pp,#pw"))return;ftCollapse()});
-$("lt").querySelector("h2").onclick=function(){$("lvm").value="";go("l")};
+$("lt").querySelector("h2").onclick=function(){SVP="";LVA="info";$("lvm").value="";go("l")};
 function readBanner(file,cb){if(file.size>10*1024*1024){cb("big");return}var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){try{var W=Math.min(800,im.width),H=Math.round(im.height*W/im.width),c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,H);cb(c.toDataURL("image/jpeg",0.8))}catch(e){cb("")}};im.onerror=function(){cb("")};im.src=fr.result};fr.onerror=function(){cb("")};fr.readAsDataURL(file)}
 function tgKeys(){return Object.keys(PH).filter(function(k){return k.indexOf("~tg")===0}).sort()}
 function tbRender(){var el=$("tbn");if(!el)return;var u=PH["~tlogo"]||"",tx=(TBTXT||"").trim();
@@ -2013,6 +2025,22 @@ function avRender(){if(CURV!=="av")return;var p=S.selected,h='<h2>Auction View <
  var a=$("ptm"),b=$("pun");if(a&&b){avSet("avtm",a.innerHTML);avSet("avun",b.innerHTML)}}
 ['avtm','avun'].forEach(function(id){$(id).onclick=function(e){var el=e.target.closest&&e.target.closest("[data-pt]");if(!el)return;var k=el.getAttribute("data-pt");PTO[k]=!PTO[k];ptRender();avRender()}});
 setInterval(avRender,500);
+var STAB="m";
+function sqSync(){var ss=$("sset");if(!ss)return;if(ss.style.display==="none"){Array.prototype.forEach.call($("s").querySelectorAll(".stm0"),function(e){e.style.display=""});return}
+ var q=STAB==="q";Array.prototype.forEach.call($("s").querySelectorAll(".stq"),function(e){e.style.display=q?"":"none"});
+ Array.prototype.forEach.call($("s").querySelectorAll(".stm"),function(e){e.style.display=q?"none":""});
+ Array.prototype.forEach.call($("s").querySelectorAll(".stm0"),function(e){e.style.display=q?"none":""});
+ Array.prototype.forEach.call($("stabs").querySelectorAll("button"),function(b){b.classList.toggle("on",b.getAttribute("data-st")===STAB)});
+ var a=$("xa_t").textContent,b=$("xb_t").textContent,sel=$("sqsel"),sig=a+"|"+b;
+ if(sel.getAttribute("data-sig")!==sig){sel.setAttribute("data-sig",sig);var cur=sel.value||"a";sel.innerHTML='<option value="a">'+esc(a.split(" - ")[0]||"Team A")+'</option><option value="b">'+esc(b.split(" - ")[0]||"Team B")+'</option>';sel.value=cur}
+ if(q){var A=$("xa_t").parentNode,B=$("xb_t").parentNode;A.style.display=sel.value==="a"?"":"none";B.style.display=sel.value==="b"?"":"none";$("xa_t").parentNode.parentNode.style.gridTemplateColumns="1fr"}
+ else{$("xa_t").parentNode.style.display="";$("xb_t").parentNode.style.display=""}}
+function sxSync(){var k=$("sk")?$("sk").value:"n";Array.prototype.forEach.call($("sx").querySelectorAll("[data-k]"),function(b){b.classList.toggle("on",b.getAttribute("data-k")===k)})}
+$("stabs").onclick=function(e){var b=e.target.closest&&e.target.closest("[data-st]");if(!b)return;STAB=b.getAttribute("data-st");sqSync()};
+$("sqsel").onchange=sqSync;
+$("sx").onclick=function(e){var b=e.target.closest&&e.target.closest("[data-k]");if(b){$("sk").value=b.getAttribute("data-k");sxSync();return}if(e.target.id==="swp"){var k=+$("sm").value,g=sget(k,curInn(k)),t=g.st;g.st=g.ns;g.ns=t;save();render()}};
+setInterval(function(){if(CURV==="s"){sqSync();sxSync()}},350);
+
 
 $("blf").addEventListener("submit",function(e){e.preventDefault();var u=$("bl_u").value.trim(),w=$("bl_p").value,k=u?accKey(u):null,M=function(m){$("bl_m").textContent=m};
  if(!k){TEAMS.forEach(function(t,i){if(ACT[i]&&t.toLowerCase()===u.toLowerCase()&&TL["t"+i])k="t"+i})}
@@ -2261,7 +2289,7 @@ $("dbc").onclick=function(){if(needOrg())return;var u=$("dbu").value.trim().repl
  if(!sbOn()){setSync("none");$("dbm").textContent="Disconnected. Data stays on this device only.";return}
  setSync("pending");$("dbm").textContent="Connecting...";syncPull(true).then(function(){$("dbm").textContent="Done. The status line at the top shows if it is connected."})};
 setInterval(function(){syncPull(false)},5000);
-setInterval(function(){if(S.selected||CURV==="pu"||CURV==="av"||TSES>=0)syncPull(false)},1500);
+setInterval(function(){if(S.selected||CURV==="pu"||CURV==="av"||CURV==="l"||TSES>=0)syncPull(false)},1500);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)syncPull(false)});
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}})}
 
