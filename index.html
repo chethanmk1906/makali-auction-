@@ -871,6 +871,14 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
    <label>Match (the match schedule is below)</label><select id="sm"></select>
    <div id="scb" style="display:none">
     <div class="srow stm0" style="margin-top:8px"><div style="grid-column:1/-1"><label>Live stream link (YouTube / Facebook) - optional</label><input id="mstr" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off"></div></div>
+    <div class="srow stm0" style="margin-top:6px"><div style="grid-column:1/-1"><button type="button" class="btn" id="ytgo" style="background:#c62828;color:#fff">&#127909; Record / Go live</button>
+     <div id="ytTips" class="hide" style="margin-top:8px;font-size:13px;line-height:1.5;background:#fff3f3;border:1px solid #f1b5b5;border-radius:8px;padding:10px;color:#222">
+      <b>Use a second phone as the camera. Nothing is stored in this app.</b><br>
+      <b>Option 1 - Facebook Live (usually no subscriber limit):</b> open Facebook &rarr; <b>Live video</b> &rarr; Go live. Then <b>Share &rarr; Copy link</b>.<br>
+      <b>Option 2 - YouTube:</b> phone Go live needs 50 subscribers. Without that, record normally (YouTube app &rarr; <b>+</b> &rarr; Video, or the phone camera), upload after the match and paste that link for replay.<br>
+      Paste the link in the box above. In Live Score, <b>&#9654; WATCH</b> opens it directly.<br>
+      <span style="color:#555">The app cannot open the Go-live screen itself, it only opens the app.</span><br>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/" style="display:inline-block;margin:6px 6px 0 0;text-decoration:none">Open Facebook</a><a id="ytopen" class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/" style="display:inline-block;margin-top:6px;text-decoration:none">Open YouTube</a></div></div></div>
     <div class="srow stm0" style="margin-top:8px"><div><label>Venue</label><input id="mvn" autocomplete="off"></div><div><label>Date and time</label><input id="mdt" type="datetime-local"></div></div>
     <div id="sset" style="margin-top:8px">
      <div class="stab" id="stabs"><button type="button" data-st="m" class="on">Match details</button><button type="button" data-st="q">Squad</button></div>
@@ -1554,6 +1562,7 @@ $("mst0").onclick=function(){var k=+$("sm").value,f=FX[k],m=$("smsg"),ov=parseIn
  var xa=Object.keys(XISEL.a).filter(function(x){return XISEL.a[x]}),xb=Object.keys(XISEL.b).filter(function(x){return XISEL.b[x]});
  if(xa.length<2||xb.length<2){m.textContent="Select at least 2 players for each team.";return}
  f.ov=ov;f.mo=mo;f.toss=+TOSS;f.dec=$("te").value;f.xa=xa;f.xb=xb;f.first=f.dec==="bat"?f.toss:othr(k,f.toss);f.started=1;sget(k,1);m.textContent="";save();lastK=-1;render()};
+$("ytgo").onclick=function(){$("ytTips").classList.toggle("hide")};
 $("mstr").oninput=function(){var k=+$("sm").value;if(FX[k]){FX[k].stream=this.value.trim();save()}};
 $("mvn").oninput=function(){var k=+$("sm").value;if(FX[k]){FX[k].venue=this.value;save()}};
 $("mdt").onchange=function(){var k=+$("sm").value;if(FX[k]){FX[k].dt=this.value;save();render()}};
@@ -1743,7 +1752,7 @@ $("l").onclick=function(e){var t=e.target;if(!t.closest)return;
  var na=t.closest("[data-lva]");if(na){LVA=na.getAttribute("data-lva");render();return}
  var ns=t.closest("[data-lvs]");if(ns){LVSC=ns.getAttribute("data-lvs");render();return}
  var tb=t.closest("[data-lvt]");if(tb){LVT=tb.getAttribute("data-lvt");render();return}
- var wv=t.closest("[data-lvw]");if(wv){var wk=+wv.getAttribute("data-lvw");if($("lvm").value===String(wk)){LVST=(LVST===wk?-1:wk)}else{$("lvm").value=String(wk);LVST=wk;LVCN=30;LVT=null}render();window.scrollTo(0,0);return}
+ var wv=t.closest("[data-lvw]");if(wv){var wk=+wv.getAttribute("data-lvw"),wu=FX[wk]&&String(FX[wk].stream||"").trim();if(/^https?:\/\//i.test(wu)){window.open(wu,"_blank","noopener")}else{toast("No live stream link added for this match.")}return}
  var m=t.closest("[data-lv]");if(m){$("lvm").value=m.getAttribute("data-lv");LVCN=30;LVT=null;render();window.scrollTo(0,0);return}
  if(t.closest("[data-lvmore]")){LVCN+=30;render()}};
 function tScore(k,t){var f=FX[k],n,g;for(n=1;n<=2;n++){g=inn(k,n);if(g&&g.bat===t){var T=sTot(g);return T.r+"/"+T.w}}return(t===f.a?f.ra:f.rb)||"-"}
