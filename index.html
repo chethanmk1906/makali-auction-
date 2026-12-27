@@ -886,7 +886,7 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
      <div class="stab" id="stabs"><button type="button" data-st="m" class="on">Match details</button><button type="button" data-st="q">Squad</button></div>
      <div class="srow stm"><div><label>Overs per innings</label><input id="ovn" type="number" min="1" max="50"></div><div><label>Max overs per bowler (enter manually)</label><input id="mob" type="number" min="0" max="50"></div><div><label>Toss won by (tap the team)</label><div id="tw" class="tgrp"></div></div><div><label>Elected to</label><select id="te"><option value="bat">Bat first</option><option value="bowl">Bowl first</option></select></div></div>
      <div class="stq" style="margin-top:8px"><label>Select team squad</label><select id="sqsel"></select></div>
-     <div class="stq" style="margin-top:8px"><label>Add a player to the squad (type name or phone number)</label>
+     <div class="stq" style="margin-top:8px"><label>Add your team player to the squad (type name or phone number)</label>
       <div class="srow"><div><select id="apt"></select></div><div><input id="aps" placeholder="Name or phone number" autocomplete="off"></div></div>
       <div id="apr"></div><div id="apm" class="mu2"></div></div>
      <div class="g2 stq" style="margin-top:8px"><div><b id="xa_t"></b><div id="xa_l"></div></div><div><b id="xb_t"></b><div id="xb_l"></div></div></div>
@@ -1392,9 +1392,9 @@ function scLogin(){var u=$("slu").value,w=$("slp").value;$("slm").textContent="C
 $("slb").onclick=scLogin;$("slus").onchange=function(){$("slu").type=this.checked?"text":"password"};$("slp").onkeydown=function(e){if(e.key==="Enter")scLogin()};
 function inn(k,n){return SC[k+"-"+n]}
 function tpl(t){var n=[];if(OWN[t])n.push(OWN[t]);(S.icons||[]).forEach(function(x){if(x.team===TEAMS[t])n.push(x.name)});S.purchases.forEach(function(p){if(p.team===TEAMS[t])n.push(p.name)});return n}
-function msq(k,t){var f=FX[k],l=tpl(t).slice(),ex=(t===f.a?f.ea:f.eb)||[];ex.forEach(function(n){if(l.indexOf(n)<0)l.push(n)});return l}
-function sqList(k){var f=FX[k];if(!f)return;[["a",f.a],["b",f.b]].forEach(function(p){var l=msq(k,p[1]),ex=(p[0]==="a"?f.ea:f.eb)||[];$("x"+p[0]+"_t").textContent=TEAMS[p[1]]+" - Squad ("+l.length+" players). Tick the players who play in this match.";
- $("x"+p[0]+"_l").innerHTML=l.map(function(nm){if(XISEL[p[0]][nm]===undefined)XISEL[p[0]][nm]=true;return'<label class="sh"><input type="checkbox"'+(XISEL[p[0]][nm]?' checked':'')+' data-xi="'+p[0]+'" data-n="'+esc(nm)+'"> '+avh(nm)+esc(nm)+(ex.indexOf(nm)>=0&&tpl(p[1]).indexOf(nm)<0?' <button type="button" class="btn sm2" data-rmx="'+p[0]+'" data-n="'+esc(nm)+'" style="padding:0 8px;min-height:24px">&times;</button>':'')+'</label>'}).join("")||'<div class="mu2">No players yet</div>'});
+function msq(k,t){var f=FX[k];return((t===f.a?f.ea:f.eb)||[]).slice()}
+function sqList(k){var f=FX[k];if(!f)return;[["a",f.a],["b",f.b]].forEach(function(p){var l=msq(k,p[1]);$("x"+p[0]+"_t").textContent=TEAMS[p[1]]+" - Squad ("+l.length+" players). Tick the players who play in this match.";
+ $("x"+p[0]+"_l").innerHTML=l.map(function(nm){if(XISEL[p[0]][nm]===undefined)XISEL[p[0]][nm]=true;return'<label class="sh"><input type="checkbox"'+(XISEL[p[0]][nm]?' checked':'')+' data-xi="'+p[0]+'" data-n="'+esc(nm)+'"> '+avh(nm)+esc(nm)+' <button type="button" class="btn sm2" data-rmx="'+p[0]+'" data-n="'+esc(nm)+'" style="padding:0 8px;min-height:24px">&times;</button></label>'}).join("")||'<div class="mu2">No players added yet. Type a name or phone number above to add your team players.</div>'});
  var ap=$("apt"),cur=ap.value||"a";ap.innerHTML='<option value="a">'+esc(TEAMS[f.a])+'</option><option value="b">'+esc(TEAMS[f.b])+'</option>';ap.value=cur}
 function xiOf(k,t){var f=FX[k],l=t===f.a?f.xa:f.xb;return(l&&l.length)?l:tpl(t)}
 function sTot(g){var r=0,w=0,l=0;g.balls.forEach(function(b){r+=b.r+b.x;if(b.w)w++;l+=b.l});return{r:r,w:w,l:l,ov:Math.floor(l/6)+"."+(l%6)}}
@@ -1489,7 +1489,7 @@ function scRender(){scGate();if(!SCLOG)return;
  if(started){var sg=k+"|"+f.toss+"|"+f.dec;if(TSK!==sg&&document.activeElement!==$("tsw")&&document.activeElement!==$("tsd")){TSK=sg;$("tsw").innerHTML='<option value="">- blank (no toss) -</option>'+[f.a,f.b].map(function(t){return'<option value="'+t+'"'+(f.toss===t?' selected':'')+'>'+esc(TEAMS[t])+'</option>'}).join("");$("tsd").value=f.dec==="bowl"?"bowl":"bat"}}
   var rt=+$("rpt").value;if(rt!==f.a&&rt!==f.b)rt=f.a;$("rpt").innerHTML=[f.a,f.b].map(function(t){return'<option value="'+t+'"'+(t===rt?' selected':'')+'>'+esc(TEAMS[t])+'</option>'}).join("");
  var xi=xiOf(k,rt);$("rpo").innerHTML='<option value="">- who leaves -</option>'+xi.map(function(x){return'<option>'+esc(x)+'</option>'}).join("");
- $("rpi").innerHTML='<option value="">- who comes in -</option>'+msq(k,rt).filter(function(x){return xi.indexOf(x)<0}).map(function(x){return'<option>'+esc(x)+'</option>'}).join("");
+ $("rpi").innerHTML='<option value="">- who comes in -</option>'+tpl(rt).filter(function(x){return xi.indexOf(x)<0}).map(function(x){return'<option>'+esc(x)+'</option>'}).join("");
  $("drs").style.display="block";
  if(!started){
   if(lastK!==k)TOSS="";
@@ -1572,7 +1572,7 @@ $("mst0").onclick=function(){var k=+$("sm").value,f=FX[k],m=$("smsg"),ov=parseIn
  if(isNaN(ov)||ov<1){m.textContent="Enter the overs per innings.";return}
  if(TOSS===""){m.textContent="Select the toss winner from the dropdown.";return}
  var xa=Object.keys(XISEL.a).filter(function(x){return XISEL.a[x]}),xb=Object.keys(XISEL.b).filter(function(x){return XISEL.b[x]});
- if(xa.length<2||xb.length<2){m.textContent="Select at least 2 players for each team.";return}
+ if(xa.length<2||xb.length<2){m.textContent="Add and tick at least 2 players for each team (Squad tab).";return}
  f.ov=ov;f.mo=mo;f.toss=+TOSS;f.dec=$("te").value;f.xa=xa;f.xb=xb;f.first=f.dec==="bat"?f.toss:othr(k,f.toss);f.started=1;sget(k,1);m.textContent="";save();lastK=-1;render()};
 $("ytgo").onclick=function(){$("ytTips").classList.toggle("hide")};
 $("mstr").oninput=function(){var k=+$("sm").value;if(FX[k]){FX[k].stream=this.value.trim();save()}};
@@ -2092,16 +2092,18 @@ function sqSync(){var ss=$("sset");if(!ss)return;if(ss.style.display==="none"){A
 function sxSync(){var k=$("sk")?$("sk").value:"n";Array.prototype.forEach.call($("sx").querySelectorAll("[data-k]"),function(b){b.classList.toggle("on",b.getAttribute("data-k")===k)})}
 $("stabs").onclick=function(e){var b=e.target.closest&&e.target.closest("[data-st]");if(!b)return;STAB=b.getAttribute("data-st");sqSync()};
 $("sqsel").onchange=sqSync;
-function ownTeam(n){var l=String(n).trim().toLowerCase();for(var t=0;t<TEAMS.length;t++){if(tpl(t).some(function(x){return String(x).trim().toLowerCase()===l}))return t}return -1}
 function apFind(){var k=+$("sm").value,f=FX[k],q=$("aps").value.trim(),r=$("apr"),m=$("apm");r.innerHTML="";m.textContent="";if(!f||!q)return;
- var lq=q.toLowerCase(),dq=q.replace(/\D/g,""),inSq={};msq(k,f.a).concat(msq(k,f.b)).forEach(function(n){inSq[n]=1});var hits=[];
- S.players.forEach(function(p){var ph=String(p.phone||"").replace(/\D/g,"");if((dq.length>=3&&dq===q.replace(/[\s+-]/g,"")&&ph.indexOf(dq)>=0)||(!/^[\d\s+-]+$/.test(q)&&p.name.toLowerCase().indexOf(lq)>=0))hits.push(p)});
- r.innerHTML=hits.slice(0,8).map(function(p){var ph=String(p.phone||"").replace(/\D/g,"");return'<button type="button" class="btn sm2" data-ap="'+esc(p.name)+'" style="display:block;width:100%;text-align:left;margin-top:4px">+ '+esc(p.name)+(p.role?' ('+esc(p.role)+')':'')+(ph?' - xxxxxx'+esc(ph.slice(-4)):'')+'</button>'}).join("");
- if(!hits.length){if(/^[\d\s+-]+$/.test(q))m.textContent="No player found with this phone number.";else{r.innerHTML='<button type="button" class="btn sm2" data-ap="'+esc(q)+'" style="display:block;width:100%;text-align:left;margin-top:4px">+ Add "'+esc(q)+'" as a new player</button>'}}}
-function apAdd(n){var k=+$("sm").value,f=FX[k],m=$("apm");if(!f||!n)return;var side=$("apt").value==="b"?"b":"a",all=msq(k,f.a).concat(msq(k,f.b));
- var ow=ownTeam(n),tgt=side==="a"?f.a:f.b;if(ow>=0&&ow!==tgt){m.textContent="Add your team player only. "+n+" belongs to "+TEAMS[ow]+".";toast(m.textContent);return}
- if(all.indexOf(n)>=0){m.textContent=n+" is already in a squad.";return}
- var key=side==="a"?"ea":"eb";f[key]=(f[key]||[]);f[key].push(n);XISEL[side][n]=true;save();sqList(k);$("aps").value="";$("apr").innerHTML="";m.textContent=n+" added to "+TEAMS[side==="a"?f.a:f.b]+". Tick or untick to choose who plays."}
+ var side=$("apt").value==="b"?"b":"a",t=side==="a"?f.a:f.b,lq=q.toLowerCase(),isNum=/^[\d\s+-]+$/.test(q),dq=q.replace(/\D/g,""),added=msq(k,t),hits=[];
+ tpl(t).forEach(function(nm){if(added.indexOf(nm)>=0)return;var p=S.players.filter(function(x){return String(x.name).trim().toLowerCase()===String(nm).trim().toLowerCase()})[0],ph=p?String(p.phone||"").replace(/\D/g,""):"";
+  if(isNum?(dq.length>=3&&ph.indexOf(dq)>=0):String(nm).toLowerCase().indexOf(lq)>=0)hits.push(nm)});
+ r.innerHTML=hits.slice(0,8).map(function(nm){return'<button type="button" class="btn sm2" data-ap="'+esc(nm)+'" style="display:block;width:100%;text-align:left;margin-top:4px">+ '+esc(nm)+'</button>'}).join("");
+ if(!hits.length)m.textContent="No "+TEAMS[t]+" player found. Add your team player only."}
+function apAdd(n){var k=+$("sm").value,f=FX[k],m=$("apm");if(!f||!n)return;var side=$("apt").value==="b"?"b":"a",t=side==="a"?f.a:f.b,key=side==="a"?"ea":"eb";
+ var own=tpl(t).filter(function(x){return String(x).trim().toLowerCase()===String(n).trim().toLowerCase()})[0];
+ if(!own){m.textContent="Add your team player only. "+n+" is not a "+TEAMS[t]+" player.";toast(m.textContent);return}
+ if(msq(k,t).indexOf(own)>=0){m.textContent=own+" is already added.";return}
+ f[key]=(f[key]||[]);f[key].push(own);XISEL[side][own]=true;save();sqList(k);$("aps").value="";$("apr").innerHTML="";m.textContent=own+" added to "+TEAMS[t]+". Tick or untick to choose who plays."}
+$("apt").onchange=apFind;
 $("aps").oninput=apFind;
 $("apr").onclick=function(e){var b=e.target.closest&&e.target.closest("[data-ap]");if(b)apAdd(b.getAttribute("data-ap"))};
 $("sset").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rmx]");if(!b)return;e.preventDefault();var k=+$("sm").value,f=FX[k],sd=b.getAttribute("data-rmx"),n=b.getAttribute("data-n"),key=sd==="a"?"ea":"eb";if(f&&f[key]){f[key]=f[key].filter(function(x){return x!==n});delete XISEL[sd][n];save();sqList(k)}});
