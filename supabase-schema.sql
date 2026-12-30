@@ -249,3 +249,26 @@ end $$;
 
 revoke all on function public.mpl_delete(text, text, text, text) from public;
 grant execute on function public.mpl_delete(text, text, text, text) to anon, authenticated;
+
+-- Does this tournament still exist? (a removed tournament link shows "deleted" and stops working)
+create or replace function public.mpl_texists(code text)
+returns boolean
+language sql
+security definer
+set search_path = public
+as $$ select exists (select 1 from public.mpl_tournaments t where t.code = upper(trim(coalesce($1,'')))) $$;
+revoke all on function public.mpl_texists(text) from public;
+grant execute on function public.mpl_texists(text) to anon, authenticated;
+
+-- Nothing can be saved for a tournament that was removed (keys look like SPL~p)
+create or replace function public.mpl_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if position('~' in new.k) > 0 and not exists (select 1 from public.mpl_tournaments t where t.code = split_part(new.k, '~', 1)) then
+    raise exception 'tournament removed';
+  end if;
+  return new;
+end $$;
+drop trigger if exists mpl_guard on public.mpl_state;
+create trigger mpl_guard before insert or update on public.mpl_state
+  for each row execute function public.mpl_guard();
