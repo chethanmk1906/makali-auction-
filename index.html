@@ -1004,13 +1004,14 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
 </div></div>
 
 <input type="file" id="phc" accept="image/*" class="hide">
-<div id="tnm" class="mo hide"><div class="mdl"><div class="mdh"><h2>Tournaments</h2><button class="pen" data-mx="tnm" title="Close">&#10005;</button></div>
- <form id="tnf" class="blf" autocomplete="off"><div class="mu">Add a tournament (for example SPL). It gets its own players, teams, matches and scores. Set one user name and one password; they are used for every login and every action password (Remove player, Confirm purchase and so on) of that tournament. You can add as many tournaments as you need. Tap a tournament below to see its logins and passwords.</div>
+<div id="tnm" class="mo hide"><div class="mdl"><div class="mdh"><h2>Add tournament</h2><button class="pen" data-mx="tnm" title="Close">&#10005;</button></div>
+ <form id="tnf" class="blf" autocomplete="off">
  <input id="tn_c" type="text" maxlength="12" placeholder="Short code, for example SPL" autocomplete="off"><input id="tn_n" type="text" maxlength="60" placeholder="Full name, for example Sunrise Premier League" autocomplete="off">
  <input id="tn_u" type="text" placeholder="Username for all logins" autocomplete="off"><input id="tn_p" type="password" placeholder="One password for everything (at least 4 characters)" autocomplete="new-password">
- <div id="tn_oc" class="hide"><div class="mu" style="margin-top:6px">Confirm your MPL organiser login (the one used in the Auction tab):</div><input id="tn_ou" type="text" placeholder="MPL organiser user name" autocomplete="off"><input id="tn_op" type="password" placeholder="MPL organiser password" autocomplete="off"></div>
  <div id="tn_m" class="terr"></div><div class="btnrow" style="display:flex;gap:8px"><button type="submit" class="btn" id="tn_go">Create tournament</button><button type="button" class="btn s" data-mx="tnm">Close</button></div></form>
- <h3 style="margin:12px 0 4px">Tournaments</h3><div id="tn_l" class="mu">Loading...</div></div></div>
+ <div id="tn_org" class="hide"><h3 style="margin:12px 0 4px">All tournaments</h3>
+ <div id="tn_oc" class="hide"><input id="tn_ou" type="text" placeholder="MPL organiser user name" autocomplete="off"><input id="tn_op" type="password" placeholder="MPL organiser password" autocomplete="off"><button type="button" class="btn s" id="tn_ld">Show list</button></div>
+ <div id="tn_l" class="mu"></div></div></div></div>
 <div id="tlm" class="mo hide"><div class="mdl"><div class="mdh"><h2>Enter your team name</h2><button class="pen" data-mx="tlm" title="Close">&#10005;</button></div>
  <form id="blf" class="blf" autocomplete="off"><div class="mu">Type your team name (or login username) and your team password. After that only your team is shown on this phone and you can raise the bid. Other teams stay hidden.</div>
  <input id="bl_u" type="text" placeholder="Team name or username" autocomplete="username"><input id="bl_p" type="password" placeholder="Team password" autocomplete="current-password">
@@ -1031,7 +1032,8 @@ setTimeout(function(){try{if(window.sndHit)window.sndHit(true)}catch(e){}},1200)
  <div id="cp1"><label>Admin password</label><input id="cpa" type="password" autocomplete="off"><div id="cpm1" class="terr"></div><button class="btn" id="cpgo">Open</button></div>
  <div id="cp2" class="hide"><label>Which tab / password?</label><select id="cpk"></select><div id="cpn" style="font-weight:bold;margin:8px 0"></div>
   <div id="cpuw"><label>New user name</label><input id="cpu" type="text" autocomplete="off" maxlength="40"></div>
-  <label>New password (min 4 characters)</label><input id="cpp" type="text" autocomplete="off" maxlength="40"><div id="cpm2" class="terr"></div><button class="btn" id="cpsv">Save</button><div id="cpdone" class="tsb hide"></div></div>
+  <label>New password (min 4 characters)</label><input id="cpp" type="text" autocomplete="off" maxlength="40"><div id="cpm2" class="terr"></div><button class="btn" id="cpsv">Save</button><div id="cpdone" class="tsb hide"></div>
+  <div id="cprm" class="hide" style="margin-top:16px;border-top:1px solid #ddd;padding-top:10px"><button type="button" class="btn s" id="cprmb" style="color:#c0392b;border-color:#c0392b">Remove this tournament</button><div id="cprmm" class="terr"></div></div></div>
 </div></div>
 <div id="sam" class="mo hide"><div class="mdl edit" style="text-align:center"><div class="mdh"><h2>Team already logged in</h2><button class="pen" data-mx="sam" title="Close">&#10005;</button></div><p style="font-size:18px;font-weight:bold;margin:10px 0" id="sap"></p><button class="btn" data-mx="sam">OK</button></div></div>
 <button type="button" id="tlgo" class="tlgo hide"></button>
@@ -2046,11 +2048,18 @@ var CPL=[["org","Organiser / Auction (login also used for Final Team tools)",1],
 function cpSel(){var k=$("cpk").value,x=CPL.filter(function(a){return a[0]===k})[0];$("cpn").textContent=x[1];$("cpu").disabled=!x[2];$("cpu").placeholder=x[2]?"New user name":"Not used for this one";$("cpuw").classList.remove("hide");$("cpm2").textContent="";$("cpp").value="";$("cpu").value=""}
 $("cpeye").onclick=function(){CPADM="";$("cp1").classList.remove("hide");$("cp2").classList.add("hide");$("cpa").value="";$("cpm1").textContent="";$("cpdone").classList.add("hide");$("cpk").innerHTML=CPL.map(function(a){return'<option value="'+a[0]+'">'+esc(a[1].split(" (")[0])+'</option>'}).join("");cpSel();openMo("cpm")};
 $("cpk").onchange=cpSel;
-var CPB=false;$("cpgo").onclick=function(){if(CPB)return;var pw=$("cpa").value;if(!pw){$("cpm1").textContent="Enter the admin password.";return}CPB=true;$("cpm1").textContent="Checking...";pwCheck("pwadm","",pw,function(r){CPB=false;if(r===true){CPADM=pw;$("cpa").value="";$("cp1").classList.add("hide");$("cp2").classList.remove("hide")}else $("cpm1").textContent=pwWhy(r,"Wrong admin password")})};
+var CPB=false;$("cpgo").onclick=function(){if(CPB)return;var pw=$("cpa").value;if(!pw){$("cpm1").textContent="Enter the admin password.";return}CPB=true;$("cpm1").textContent="Checking...";pwCheck("pwadm","",pw,function(r){CPB=false;if(r===true){CPADM=pw;$("cpa").value="";$("cp1").classList.add("hide");$("cp2").classList.remove("hide");$("cprm").classList.toggle("hide",!TID)}else $("cpm1").textContent=pwWhy(r,"Wrong admin password")})};
 $("cpsv").onclick=function(){if(CPB)return;var k=$("cpk").value,x=CPL.filter(function(a){return a[0]===k})[0],u=$("cpu").value.trim(),p=$("cpp").value,m=$("cpm2");
  if(x[2]&&!u){m.textContent="Enter the new user name.";return}if(p.length<4){m.textContent="Password must be at least 4 characters.";return}
  if(!confirm("Change: "+x[1]+"?"))return;CPB=true;m.textContent="Saving...";
  fetch(DBURL+"/rest/v1/rpc/mpl_set",{method:"POST",headers:sbH(),body:JSON.stringify({adm:CPADM,tgt:TP+k,nu:x[2]?u:"",np:p})}).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(j){CPB=false;if(j===true){if(k==="pwadm")CPADM=p;m.textContent="";var d=$("cpdone");d.classList.remove("hide");d.innerHTML='&#9989; Changed: <b>'+esc(x[1].split(" (")[0])+'</b>'+(x[2]?'<div>User name: <b>'+esc(u)+'</b></div>':"")+'<div>Password: <b>'+esc(p)+'</b></div><button type="button" class="btn s" data-cpy="'+esc((x[2]?"User name: "+u+"\n":"")+"Password: "+p)+'">Copy</button>';$("cpp").value="";$("cpu").value=""}else m.textContent="Not saved. Wrong admin password or the server update is missing."}).catch(function(){CPB=false;m.textContent="Cannot reach the server, or the Supabase update (mpl_set) was not run."})};
+$("cprmb").onclick=function(){if(CPB||!TID)return;var m=$("cprmm");m.textContent="";
+ if(!confirm("Remove the tournament "+TID+" for ever? All its players, teams, matches and scores will be deleted."))return;
+ var t=prompt("Type "+TID+" to confirm.");if(t===null)return;if(String(t).trim().toUpperCase()!==TID){m.textContent="Not removed. The code did not match.";return}
+ CPB=true;m.textContent="Removing...";
+ fetch(DBURL+"/rest/v1/rpc/mpl_delete",{method:"POST",headers:sbH(),body:JSON.stringify({code:TID,ou:"",op:"",adm:CPADM})}).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(j){CPB=false;
+  if(j===true){try{Object.keys(localStorage).forEach(function(k){if(k.slice(-TS.length)===TS)localStorage.removeItem(k)});Object.keys(sessionStorage).forEach(function(k){if(k.slice(-TS.length)===TS)sessionStorage.removeItem(k)})}catch(e){}alert("Tournament "+TID+" removed.");location.href=location.origin+location.pathname}
+  else m.textContent="Not removed. Check the admin password."}).catch(function(){CPB=false;m.textContent="Could not reach the database. Run the new supabase-schema.sql once in Supabase."})};
 var SPBUSY=false;$("spinb").onclick=function(){if(needOrg())return;if(!EN){toast("Enrolment is off. Turn it on to use Spin.");return}var tot=S.players.length;if(!tot){toast("No enrolled players yet.");return}if(SPBUSY)return;SPBUSY=true;var v=$("spinv"),k=0,iv=setInterval(function(){v.textContent=1+Math.floor(Math.random()*tot);if(++k>=18){clearInterval(iv);var r=1+Math.floor(Math.random()*tot);v.textContent=r;SPIN={r:r,total:tot,q:Date.now()};try{localStorage.setItem("mpl_spin"+TS,JSON.stringify(SPIN))}catch(e){}save();spRender();SPBUSY=false;$("aq").value="#"+r;render();toast("Spin number: "+r+" - shown on the Purchase Player page.")}},110)};
 var SPQ=null;
 function knNum(n){n=Math.floor(+n)||0;if(n<=0)return"saasira";var U=["","ondu","eradu","mooru","naalku","aidu","aaru","elu","entu","ombattu"],T=["","hattu","ippattu","muvvattu","nalavattu","aivattu","aravattu","eppattu","embattu","tombattu"],E=["hattu","hannondu","hanneradu","hadimooru","hadinaalku","hadinaidu","hadinaaru","hadinelu","hadinentu","hontombattu"];
@@ -2408,19 +2417,27 @@ $("actlist").onclick=function(e){var b=e.target.closest?e.target.closest("button
  p.status="r";save();render();toast(p.name+" rejected. It will not appear in the Auction.")};
 function tnLink(c){return location.origin+location.pathname+"?t="+c}
 function tnCred(){if(ORGC)return ORGC;var u=$("tn_ou").value.trim(),p=$("tn_op").value;return(u&&p)?{u:u,p:p}:null}
-function tnList(){var el=$("tn_l");$("tn_oc").classList.toggle("hide",!!ORGC);if(!sbOn()){el.textContent="The shared database is not connected.";return}
- fetch(DBURL+"/rest/v1/mpl_tournaments?select=code,name&order=created_at",{headers:sbH()}).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(a){
-  el.innerHTML='<div class="fr"><span class="fn">'+esc(BRAND)+'</span><span class="fv">This tournament (parent)</span></div>'+((a||[]).map(function(x){return'<div class="fr"><span class="fn">'+esc(x.code)+'</span><span class="fv">'+esc(x.name||"")+' <a href="'+esc(tnLink(x.code))+'" target="_blank" rel="noopener">Open</a> <button type="button" class="btn s sm2" data-tcp="'+esc(x.code)+'">Copy link</button> <button type="button" class="btn sm2" data-tcv="'+esc(x.code)+'">Logins &amp; passwords</button><div id="tnv_'+esc(x.code)+'" class="mu"></div></span></div>'}).join("")||'<div class="mu">No other tournament yet.</div>')}).catch(function(){el.textContent="Could not load the list. Run supabase-schema.sql once in Supabase."})}
+function tnList(){var el=$("tn_l"),og=!!(ORGC||ORG||ADM);$("tn_org").classList.toggle("hide",!og);if(!og)return;$("tn_oc").classList.toggle("hide",!!ORGC);
+ var cr=tnCred();if(!cr){el.textContent="";return}if(!sbOn()){el.textContent="The shared database is not connected.";return}el.textContent="Loading...";
+ fetch(DBURL+"/rest/v1/rpc/mpl_tlist",{method:"POST",headers:sbH(),body:JSON.stringify({ou:cr.u,op:cr.p})}).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(a){
+  if(a===null){el.textContent="Wrong MPL organiser login.";return}
+  el.innerHTML='<div class="fr"><span class="fn">'+esc(BRAND)+'</span><span class="fv">This tournament (parent)</span></div>'+((a||[]).map(function(x){return'<div class="fr"><span class="fn">'+esc(x.code)+'</span><span class="fv">'+esc(x.name||"")+' <a href="'+esc(tnLink(x.code))+'" target="_blank" rel="noopener">Open</a> <button type="button" class="btn s sm2" data-tcp="'+esc(x.code)+'">Copy link</button> <button type="button" class="btn sm2" data-tcv="'+esc(x.code)+'">Logins &amp; passwords</button> <button type="button" class="btn s sm2" data-tcd="'+esc(x.code)+'" style="color:#c0392b;border-color:#c0392b">Remove</button><div id="tnv_'+esc(x.code)+'" class="mu"></div></span></div>'}).join("")||'<div class="mu">No other tournament yet.</div>')}).catch(function(){el.textContent="Could not load the list. Run supabase-schema.sql once in Supabase."})}
+if($("tn_ld"))$("tn_ld").onclick=function(){if(!$("tn_ou").value.trim()||!$("tn_op").value){$("tn_l").textContent="Enter the MPL organiser login.";return}tnList()};
 if(TID)$("tnew").style.display="none";
-$("tnew").onclick=function(){if(needOrg())return;$("tn_m").textContent="";openMo("tnm");tnList()};
-$("tnf").onsubmit=function(e){e.preventDefault();var m=$("tn_m"),c=$("tn_c").value.trim().toUpperCase(),nm=$("tn_n").value.trim(),u=$("tn_u").value.trim(),p=$("tn_p").value,cr=tnCred();m.className="terr";
+$("tnew").onclick=function(){$("tn_m").textContent="";openMo("tnm");tnList()};
+$("tnf").onsubmit=function(e){e.preventDefault();var m=$("tn_m"),c=$("tn_c").value.trim().toUpperCase(),nm=$("tn_n").value.trim(),u=$("tn_u").value.trim(),p=$("tn_p").value;m.className="terr";
  if(!sbOn()){m.textContent="The shared database is not connected.";return}
  if(!/^[A-Z0-9]{2,12}$/.test(c)||c==="MPL"){m.textContent="Short code: 2 to 12 letters or numbers, and not MPL.";return}
- if(!u){m.textContent="Enter a user name.";return}if(p.length<4){m.textContent="Password must be at least 4 characters.";return}if(!cr){m.textContent="Enter your MPL organiser login above.";return}
+ if(!u){m.textContent="Enter a user name.";return}if(p.length<4){m.textContent="Password must be at least 4 characters.";return}
  m.textContent="Creating...";
- fetch(DBURL+"/rest/v1/rpc/mpl_create",{method:"POST",headers:sbH(),body:JSON.stringify({ou:cr.u,op:cr.p,code:c,nm:nm||c,usr:u,pw:p})}).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(j){
+ fetch(DBURL+"/rest/v1/rpc/mpl_create",{method:"POST",headers:sbH(),body:JSON.stringify({code:c,nm:nm||c,usr:u,pw:p})}).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(j){
   if(j===true){m.className="";m.textContent="Created. Link: "+tnLink(c);$("tn_p").value="";$("tn_c").value="";$("tn_n").value="";$("tn_u").value="";tnList()}
-  else m.textContent="Not created. Check your MPL organiser login, and that the code is new."}).catch(function(){m.textContent="Could not reach the database. Run the new supabase-schema.sql once in Supabase."})};
+  else m.textContent="Not created. This code is already used or not allowed. Try another code, or wait a minute and try again."}).catch(function(){m.textContent="Could not reach the database. Run the new supabase-schema.sql once in Supabase."})};
+document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-tcd]"):null;if(!b)return;var c=b.getAttribute("data-tcd"),cr=tnCred(),box=$("tnv_"+c);if(!cr||!box)return;
+ if(!confirm("Remove the tournament "+c+" for ever? All its data and logins will be deleted."))return;
+ var t=prompt("Type "+c+" to confirm.");if(t===null)return;if(String(t).trim().toUpperCase()!==c){box.textContent="Not removed. The code did not match.";return}
+ box.textContent="Removing...";
+ fetch(DBURL+"/rest/v1/rpc/mpl_delete",{method:"POST",headers:sbH(),body:JSON.stringify({code:c,ou:cr.u,op:cr.p,adm:""})}).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(j){if(j===true){toast("Tournament "+c+" removed.");tnList()}else box.textContent="Not removed. Check the MPL organiser login."}).catch(function(){box.textContent="Could not reach the database."})});
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-tcv]"):null;if(!b)return;var c=b.getAttribute("data-tcv"),box=$("tnv_"+c),cr=tnCred();if(!box)return;
  if(!cr){box.textContent="Enter your MPL organiser login above first.";return}box.textContent="Loading...";
  fetch(DBURL+"/rest/v1/rpc/mpl_child_view",{method:"POST",headers:sbH(),body:JSON.stringify({ou:cr.u,op:cr.p,code:c})}).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(a){

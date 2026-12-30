@@ -58,9 +58,7 @@ create table if not exists public.mpl_tournaments (
 );
 alter table public.mpl_tournaments enable row level security;
 drop policy if exists "mpl tournaments read" on public.mpl_tournaments;
-create policy "mpl tournaments read" on public.mpl_tournaments for select to anon, authenticated using (true);
-revoke all on public.mpl_tournaments from anon, authenticated;
-grant select on public.mpl_tournaments to anon, authenticated;
+revoke all on public.mpl_tournaments from anon, authenticated;  -- private: only the functions below read it
 
 -- Logins and passwords of child tournaments are also kept here so the MPL organiser can see them
 -- (stored as plain text on purpose; only the functions below can read them, only for the MPL organiser).
@@ -142,21 +140,24 @@ grant execute on function public.mpl_set(text, text, text, text) to anon, authen
 -- One user name and one password are set for all logins and all action passwords.
 -- ============================================================
 drop function if exists public.mpl_create(text, text, text, text, text);
+drop function if exists public.mpl_create(text, text, text, text, text, text);
 
-create or replace function public.mpl_create(ou text, op text, code text, nm text, usr text, pw text)
+-- Anyone can add a tournament (other villages too); no MPL login needed.
+-- Basic protection against spam: at most 5 new tournaments per minute and 300 in total.
+create or replace function public.mpl_create(code text, nm text, usr text, pw text)
 returns boolean
 language plpgsql
 security definer
 set search_path = public, extensions
 as $$
-declare oh text; c text := upper(trim(coalesce(code,''))); u text := trim(coalesce(usr,'')); kk text;
+declare c text := upper(trim(coalesce(code,''))); u text := trim(coalesce(usr,'')); kk text;
 begin
   perform pg_sleep(0.3);
-  select s.h into oh from public.mpl_secrets s where s.k = 'org';
-  if oh is null or oh <> crypt(coalesce(ou,'') || chr(1) || coalesce(op,''), oh) then return false; end if;
   if c !~ '^[A-Z0-9]{2,12}$' or c = 'MPL' then return false; end if;
   if exists (select 1 from public.mpl_tournaments t where t.code = c) then return false; end if;
-  if length(u) = 0 or length(coalesce(pw,'')) < 4 then return false; end if;
+  if length(u) = 0 or length(u) > 40 or length(coalesce(pw,'')) < 4 or length(pw) > 60 then return false; end if;
+  if (select count(*) from public.mpl_tournaments t where t.created_at > now() - interval '1 minute') >= 5 then return false; end if;
+  if (select count(*) from public.mpl_tournaments) >= 300 then return false; end if;
   insert into public.mpl_tournaments(code, name) values (c, left(trim(coalesce(nm,c)), 60));
   foreach kk in array array['org','mt','umpire'] loop
     insert into public.mpl_secrets(k, h) values (c || '~' || kk, crypt(u || chr(1) || pw, gen_salt('bf')))
@@ -173,8 +174,26 @@ begin
   return true;
 end $$;
 
-revoke all on function public.mpl_create(text, text, text, text, text, text) from public;
-grant execute on function public.mpl_create(text, text, text, text, text, text) to anon, authenticated;
+revoke all on function public.mpl_create(text, text, text, text) from public;
+grant execute on function public.mpl_create(text, text, text, text) to anon, authenticated;
+
+-- Only the MPL organiser can list the tournaments (returns null if the login is wrong)
+create or replace function public.mpl_tlist(ou text, op text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare oh text;
+begin
+  perform pg_sleep(0.3);
+  select s.h into oh from public.mpl_secrets s where s.k = 'org';
+  if oh is null or oh <> crypt(coalesce(ou,'') || chr(1) || coalesce(op,''), oh) then return null; end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('code', t.code, 'name', t.name) order by t.created_at) from public.mpl_tournaments t), '[]'::jsonb);
+end $$;
+
+revoke all on function public.mpl_tlist(text, text) from public;
+grant execute on function public.mpl_tlist(text, text) to anon, authenticated;
 
 -- The MPL organiser can read the logins and passwords of a child tournament (returns null if the login is wrong)
 create or replace function public.mpl_child_view(ou text, op text, code text)
@@ -194,3 +213,39 @@ end $$;
 
 revoke all on function public.mpl_child_view(text, text, text) from public;
 grant execute on function public.mpl_child_view(text, text, text) to anon, authenticated;
+
+-- REMOVE A TOURNAMENT (deletes its data, logins and passwords)
+-- Allowed for: the MPL organiser login (ou/op), or the tournament's own admin password (adm), or the MPL admin password.
+create or replace function public.mpl_delete(code text, ou text, op text, adm text)
+returns boolean
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare c text := upper(trim(coalesce(code,''))); h1 text; ok boolean := false;
+begin
+  perform pg_sleep(0.3);
+  if c !~ '^[A-Z0-9]{2,12}$' or c = 'MPL' then return false; end if;
+  if not exists (select 1 from public.mpl_tournaments t where t.code = c) then return false; end if;
+  if coalesce(ou,'') <> '' then
+    select s.h into h1 from public.mpl_secrets s where s.k = 'org';
+    if h1 is not null and h1 = crypt(ou || chr(1) || coalesce(op,''), h1) then ok := true; end if;
+  end if;
+  if not ok and coalesce(adm,'') <> '' then
+    select s.h into h1 from public.mpl_secrets s where s.k = c || '~pwadm';
+    if h1 is not null and h1 = crypt(chr(1) || adm, h1) then ok := true; end if;
+    if not ok then
+      select s.h into h1 from public.mpl_secrets s where s.k = 'pwadm';
+      if h1 is not null and h1 = crypt(chr(1) || adm, h1) then ok := true; end if;
+    end if;
+  end if;
+  if not ok then return false; end if;
+  delete from public.mpl_state where k like c || '~%';
+  delete from public.mpl_secrets where k like c || '~%';
+  delete from public.mpl_child_pw where k like c || '~%';
+  delete from public.mpl_tournaments where public.mpl_tournaments.code = c;
+  return true;
+end $$;
+
+revoke all on function public.mpl_delete(text, text, text, text) from public;
+grant execute on function public.mpl_delete(text, text, text, text) to anon, authenticated;
